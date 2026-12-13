@@ -3,11 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medical PG Counseling Cutoff & Rank Finder</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
+    <meta name="description" content="Search 145,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2025.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://medmania.github.io/medicocutoff/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Medical PG Cutoff Finder">
+    <meta property="og:title" content="NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College and Course">
+    <meta property="og:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2025 and INI-CET. Free to search, updated every round.">
+    <meta property="og:url" content="https://medmania.github.io/medicocutoff/">
+    <meta property="og:image" content="https://medmania.github.io/medicocutoff/logo.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NEET PG &amp; INI-CET Cutoff Finder">
+    <meta name="twitter:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2025 and INI-CET.">
+    <meta name="twitter:image" content="https://medmania.github.io/medicocutoff/logo.svg">
+
+    <link rel="preload" href="./data_index.json" as="fetch" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- Installable app -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MedicoCutoff">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Medical PG Cutoff & Rank Finder",
+      "url": "https://medmania.github.io/medicocutoff/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en-IN",
+      "description": "Search NEET PG and INI-CET medical counselling cutoffs by rank, college, course, quota and category.",
+      "offers": { "@type": "Offer", "price": "20", "priceCurrency": "INR" }
+    }
+    </script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
@@ -90,6 +127,10 @@
 
                 <!-- Auth Bar -->
                 <div id="auth-container" class="w-full md:w-auto flex items-center justify-between md:justify-end gap-3 border-t md:border-t-0 pt-3.5 md:pt-0 border-slate-800">
+                    <button id="install-app-btn" class="hidden w-full md:w-auto bg-white/10 hover:bg-white/20 border border-teal-400/40 text-teal-100 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all items-center justify-center gap-2">
+                        Install app
+                    </button>
+
                     <button id="login-btn" onclick="openLoginModal()" class="w-full md:w-auto bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center">
                         Login / Sign Up
                     </button>
@@ -565,6 +606,9 @@
                 openLoginModal();
                 return;
             }
+            // Razorpay is loaded on demand now, not in <head>.
+            try { await ensureRazorpay(); }
+            catch (err) { alert("Could not open the payment window. Check your connection and try again."); return; }
             const options = {
                 key: RAZORPAY_KEY_ID,
                 amount: 2000,
@@ -648,7 +692,7 @@
             { pattern: /RML|RAM MANOHAR LOHIA|ABVIMS/i, cityPattern: /DELHI|NEW DELHI/i, cleanName: 'ABVIMS & Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)' },
             { pattern: /MAULANA AZAD|MAMC/i, cleanName: 'Maulana Azad Medical College, New Delhi [MAMC] (110002)' },
             { pattern: /LADY HARDINGE|LHMC/i, cleanName: 'Lady Hardinge Medical College, New Delhi [LHMC] (110001)' },
-            { pattern: /VARDHMAN|SAFDARJUNG|VMMCH|VMMC/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
+            { pattern: /VARDHMAN MAHAVIR|SAFDARJUNG HOSPITAL|VMMCH|VMMC/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
             { pattern: /UNIVERSITY COLLEGE OF MEDICAL|UCMS/i, cleanName: 'UCMS & GTB Hospital, New Delhi [UCMS] (110095)' },
             { pattern: /PGIMER/i, cityPattern: /CHANDIGARH/i, cleanName: 'PGIMER, Chandigarh [PGIMER] (160012)' },
             { pattern: /JIPMER/i, cleanName: 'JIPMER, Puducherry [JIPMER] (605006)' },
@@ -670,19 +714,24 @@
                 }
             }
 
-            const pinMatch = str.match(/\b\d{6}\b/);
-            const pinCode = pinMatch ? pinMatch[0] : null;
-
+            // A PIN code is not part of a college's identity: the same college is
+            // listed with and without one across years, which split 538 colleges
+            // into two entries each and broke year-on-year comparison.
             let clean = str
                 .replace(/\b\d{6}\b/g, '')
-                .replace(/\b(NEAR|OPP|OPPOSITE|STREET|ROAD|MARG|CAMPUS|NCT|DIST|DISTRICT|CANNAUGHT PLACE|BABA KHARAK SINGH)\b.*$/i, '')
+                .replace(/([A-Z0-9])-\s+(?=[A-Z0-9])/gi, '$1-')
+                // Address tails only. DIST/DISTRICT used to be in this list, which
+                // truncated "District Hospital, ..." to nothing and left 2,008 rows
+                // with a blank college name.
+                .replace(/\b(NEAR|OPP|OPPOSITE|STREET|ROAD|MARG|CAMPUS|NCT|CANNAUGHT PLACE|BABA KHARAK SINGH|O\/O|OFFICE OF|MEDICAL SUPERINTENDENT)\b.*$/i, '')
                 .replace(/\.+/g, '.')
                 .replace(/\s+/g, ' ')
                 .replace(/\s*,\s*/g, ', ')
                 .trim();
 
-            const segments = [...new Set(clean.split(',').map(s => s.trim()).filter(Boolean))];
-            let coreName = segments.slice(0, 2).join(', ');
+            let segments = [...new Set(clean.split(',').map(s => s.trim()).filter(Boolean))];
+            if (!segments.length) segments = [str.trim()];
+            let coreName = segments.slice(0, 2).join(', ') || 'Unknown institute';
 
             coreName = coreName
                 .replace(/\bDR\.?\b/gi, 'Dr.')
@@ -694,7 +743,7 @@
 
             const words = coreName.split(' ').filter(w => w.length > 2 && !['AND','FOR','THE','OF'].includes(w.toUpperCase()));
             const acronym = words.length >= 2 ? words.map(w => w[0].toUpperCase()).join('') : '';
-            return `${coreName}${acronym ? ` [${acronym}]` : ''}${pinCode ? ` (${pinCode})` : ''}`;
+            return `${coreName}${acronym ? ` [${acronym}]` : ''}`;
         }
 
       // 🩺 ULTRA-ROBUST COURSE NORMALIZER
@@ -890,7 +939,33 @@ const COURSE_DICTIONARY = [
     { pattern: /ORTHODONT/i, standard: 'MDS (Orthodontics)' },
     { pattern: /PEDODONT/i, standard: 'MDS (Pedodontics)' },
     { pattern: /ORAL & MAXILLOFACIAL/i, standard: 'MDS (Oral & Maxillofacial Surgery)' },
-    { pattern: /PUBLIC HEALTH DENTISTRY/i, standard: 'MDS (Public Health Dentistry)' }
+    { pattern: /PUBLIC HEALTH DENTISTRY/i, standard: 'MDS (Public Health Dentistry)' },
+
+    // -------------------------------------------------------------
+    // PDF WORD-SPLIT VARIANTS - content audit, 14 Dec 2026
+    // These fell through to the fallback and appeared as separate,
+    // unreadable options in the Course dropdown.
+    // -------------------------------------------------------------
+    { pattern: /M\.?D\.?\s*\(?\s*ANAESTHESIO\s*LOGY/i, standard: 'MD (Anaesthesiology)' },
+    { pattern: /M\.?S\.?\s*\(?\s*OPHTHALMOL\s*OGY/i, standard: 'MS (Ophthalmology)' },
+    { pattern: /M\.?D\.?\s*\(?\s*TROPICA\s*L\s*MEDICIN\s*E/i, standard: 'MD (Tropical Medicine)' },
+    { pattern: /M\.?D\.?\s*GERIATRI\s*C\s*S/i, standard: 'MD (Geriatric Medicine)' },
+    { pattern: /M\.?D\.?\s*IN\s*NUCLEAR\s*MEDICIN\s*E/i, standard: 'MD (Nuclear Medicine)' },
+    { pattern: /\(NBEMS\)\s*NUCLEAR\s*MEDICIN\s*E/i, standard: '(NBEMS) Nuclear Medicine' },
+    { pattern: /\(NBEMS\)\s*RESPIRATOR\s*Y\s*MEDICIN\s*E/i, standard: '(NBEMS) Respiratory Medicine' },
+    { pattern: /\(NBEMS\)\s*FAMILY\s*MEDICIN\s*E/i, standard: '(NBEMS-Diploma) Family Medicine' },
+    { pattern: /M\.?D\.?\s*\(?\s*FAMILY\s*MEDICIN\s*E/i, standard: 'MD (Family Medicine)' },
+
+    // -------------------------------------------------------------
+    // OTORHINOLARYNGOLOGY - one subject, four spellings
+    // -------------------------------------------------------------
+    { pattern: /^ENT$|^E\.N\.T\.?$/i, standard: 'MS (Otorhinolaryngology)' },
+    { pattern: /^OTORHINOLARYNGOLOGY(\s*\(ENT\))?$/i, standard: 'MS (Otorhinolaryngology)' },
+    { pattern: /M\.?S\.?\s*\(?\s*E\.?N\.?T\.?/i, standard: 'MS (Otorhinolaryngology)' },
+
+    // Bare course names from the INI-CET lists
+    { pattern: /^NUCLEAR\s*MEDICINE$/i, standard: 'MD (Nuclear Medicine)' },
+
 ];
 
 function normalizeCourseName(raw) {
@@ -899,6 +974,10 @@ function normalizeCourseName(raw) {
 
     // 🚀 STEP 1: OCR SPACE-COLLAPSER (Fixes broken words from PDF extraction)
     let cleaned = str
+        // "M.D." and "M.S." are written both ways in the source PDFs; without
+        // this the dictionary misses them and they survive as separate options.
+        .replace(/\bM\.\s*D\.?\b/gi, 'MD')
+        .replace(/\bM\.\s*S\.?\b/gi, 'MS')
         .replace(/OPHTHA?\s*L\s*MOLO?\s*G\s*Y?/gi, 'OPHTHALMOLOGY')
         .replace(/ANAEST?\s*H?\s*ESIOL?\s*O?\s*G\s*Y?/gi, 'ANAESTHESIOLOGY')
         .replace(/RADIO\s*-\s*DIAGNOS\s*I?\s*S?/gi, 'RADIODIAGNOSIS')
@@ -926,31 +1005,52 @@ function normalizeCourseName(raw) {
     }
 
     // STEP 3: CLEAN FALLBACK
-    return str
+    // Use the collapsed string, and restore the acronyms AFTER title-casing
+    // (title-casing used to turn "MD" into "Md.").
+    return cleaned
         .replace(/\s+/g, ' ')
-        .replace(/\bM\.?D\.?\b/gi, 'MD')
-        .replace(/\bM\.?S\.?\b/gi, 'MS')
-        .replace(/\bD\.?N\.?B\.?\b/gi, 'DNB')
-        .replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase());
+        .replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase())
+        .replace(/\bM\.?\s*D\.?\b/gi, 'MD')
+        .replace(/\bM\.?\s*S\.?\b/gi, 'MS')
+        .replace(/\bD\.?\s*N\.?\s*B\.?\b/gi, 'DNB')
+        .replace(/\b(MD|MS|DNB)\.\s/g, '$1 ');
 }
+        // Unreserved seats arrive under three labels depending on the source PDF and
+        // year: Open, General and UR. They are the same category, and keeping them
+        // apart hid 13,874 rows from anyone who filtered on Open.
+        function normalizeCategory(raw) {
+            if (!raw) return '';
+            const s = String(raw).trim();
+            if (/^(OPEN|GENERAL|UR|UNRESERVED)$/i.test(s)) return 'Open';
+            // Institute-locked quotas, not separate reservations: IP is AIIMS
+            // institutional preference, INST is JIPMER's. A candidate can only
+            // claim them at the institute they took their MBBS from.
+            if (/^IP$/i.test(s)) return 'Institutional Preference (IP)';
+            if (/^INST$/i.test(s)) return 'Institute Quota (INST)';
+            return s;
+        }
+
         const QUOTA_DICTIONARY = [
             { pattern: /INI-?CET.*INSTITUTIONAL|AIIMS.*INTERNAL|INSTITUTIONAL.*PREFERENCE/i, standard: 'INI-CET (Institutional / Internal Quota)' },
             { pattern: /JIPMER.*INTERNAL|JIPMER.*QUOTA/i, standard: 'INI-CET (JIPMER Internal Quota)' },
             { pattern: /NIMHANS.*DOMICILE|KARNATAKA.*DOMICILE/i, standard: 'INI-CET (NIMHANS Domicile Quota)' },
-            { pattern: /RURAL AREA SERVICE|RAS/i, standard: 'INI-CET (Rural Area Service - RAS Quota)' },
+            { pattern: /RURAL\s*AREA\s*SERVICE|\bRAS\b/i, standard: 'INI-CET (Rural Area Service - RAS Quota)' },
             { pattern: /INI-?CET.*OPEN|INI-?CET.*GENERAL/i, standard: 'INI-CET (Open Seat Quota)' },
             { pattern: /^INI-?CET Quota$/i, standard: 'INI-CET Open Quota' },
             { pattern: /^AI$|^ALL INDIA$/i, standard: 'All India Quota (AIQ)' },
             { pattern: /^AM$|ALIGARH MUSLIM/i, standard: 'Aligarh Muslim University (AMU) Quota' },
             { pattern: /^BH$|BANARAS HINDU/i, standard: 'Banaras Hindu University (BHU) Quota' },
-            { pattern: /^DU$|DELHI UNIVERSITY/i, standard: 'Delhi University (DU) Quota' },
-            { pattern: /^IP$|IP UNIVERSITY/i, standard: 'IP University (IPU) Quota' },
+            { pattern: /^DU$|DELHI\s*UNIVERSIT\s*Y/i, standard: 'Delhi University (DU) Quota' },
+            { pattern: /^IP$|IP\s*UNIVERSIT\s*Y/i, standard: 'IP University (IPU) Quota' },
             { pattern: /^AF$|ARMED FORCES/i, standard: 'Armed Forces Medical Services (AFMS)' },
             { pattern: /^JM$|JAIN MINORITY/i, standard: 'Jain Minority Quota' },
             { pattern: /^MM$|MUSLIM MINORITY/i, standard: 'Muslim Minority Quota' },
             { pattern: /^NR$|NON-?\s*RESIDENT/i, standard: 'Non-Resident Indian (NRI) Quota' },
-            { pattern: /^PS$|MANAGEMENT|PAID SEAT/i, standard: 'Management / Paid Seats Quota' },
+            { pattern: /^PS$|MANAGE\s*MENT|PAI\s*D\s*SEAT/i, standard: 'Management / Paid Seats Quota' },
             { pattern: /SELF-?\s*FINANCE/i, standard: 'Self-Financed Merit Quota' },
+            // "AD" is the label NEET PG 2024 Round 3 used for the same DNB seats that
+            // every other round files under DNB Quota (verified row by row).
+            { pattern: /^AD$/i, standard: 'DNB Quota' },
             { pattern: /^DNB/i, standard: 'DNB Quota' }
         ];
 
@@ -963,19 +1063,22 @@ function normalizeCourseName(raw) {
         }
 
         // ========== DATA ==========
-        const jsonFiles = [
-            'NEETPG_2022_ROUND1.json','NEETPG_2022_ROUND2.json','NEETPG_2023_STRAY_ROUND.json',
-            'NEETPG_2023_ROUND1.json','NEETPG_2023_ROUND2.json','NEETPG_2023_ROUND3.json',
-            'NEETPG_2024_ROUND1.json','NEETPG_2024_ROUND2.json','NEETPG_2024_ROUND3.json', 'NEETPG_2024_STRAY_ROUND.json',
-            'NEETPG_2025_ROUND1.json','NEETPG_2025_ROUND2.json','NEETPG_2025_ROUND3.json',
-            'INICET_2026_JULY_ROUND1.json','INICET_2026_JULY_ROUND2.json', 'INICET_2025_JANUARY_ROUND1.json',
-            'INICET_2026_JANUARY_ROUND1.json','INICET_2026_JANUARY_ROUND2.json'
-        ];
+        // The 17 cutoff files hold 54 MB. Fetching all of them before first paint made
+        // the page unusable on a phone, so the app now loads a small index
+        // (data_index.json) to fill the dropdowns, then fetches only the files the
+        // current filters actually need. Regenerate the index after any data change:
+        //     node tools/build-index.js
+        const INDEX_FILE = 'data_index.json';
+        const DEFAULT_VIEW = { exam: 'NEET PG', year: '2025', round: 'Round 3' };
 
+        let dataIndex = null;
         let allData = [];
         let filteredCoursesList = [];
         let selectedCourseValue = "";
         let allCleanColleges = [];
+        const loadedFiles = new Set();
+        const failedFiles = new Map();
+        const inFlight = new Map();
 
         const rankInput = document.getElementById('rankInput');
         const searchInput = document.getElementById('searchInput');
@@ -992,52 +1095,183 @@ function normalizeCourseName(raw) {
         const resultsCount = document.getElementById('resultsCount');
         const resetBtn = document.getElementById('resetBtn');
 
-        Promise.all(jsonFiles.map(f => fetch(`./${f}`).then(r => r.ok ? r.json() : []).catch(() => [])))
-        .then(datasets => {
-            const raw = datasets.flat();
-            allData = raw.map(item => ({
+        // ---------- helpers ----------
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+
+        const scriptCache = {};
+        function loadScript(src) {
+            if (!scriptCache[src]) {
+                scriptCache[src] = new Promise((resolve, reject) => {
+                    const el = document.createElement('script');
+                    el.src = src;
+                    el.async = true;
+                    el.onload = () => resolve();
+                    el.onerror = () => { delete scriptCache[src]; reject(new Error('Could not load ' + src)); };
+                    document.head.appendChild(el);
+                });
+            }
+            return scriptCache[src];
+        }
+        // Razorpay and Chart.js are only needed on demand, not on first paint.
+        const ensureRazorpay = () => (window.Razorpay ? Promise.resolve() : loadScript('https://checkout.razorpay.com/v1/checkout.js'));
+        const ensureChart = () => (window.Chart ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'));
+
+        function setStatus(message) {
+            if (resultsCount) resultsCount.innerText = message;
+        }
+
+        function clearDataError() {
+            const el = document.getElementById('dataErrorBanner');
+            if (el) el.remove();
+        }
+        function showDataError() {
+            clearDataError();
+            const table = tableBody.closest('table');
+            if (!table || !table.parentNode) return;
+            const el = document.createElement('div');
+            el.id = 'dataErrorBanner';
+            el.className = 'mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex flex-wrap items-center gap-3';
+            el.innerHTML = '<span>' + esc(failedFiles.size) + ' data file' + (failedFiles.size > 1 ? 's' : '') +
+                ' could not be loaded, so these results may be incomplete.</span>' +
+                '<button onclick="retryFailedFiles()" class="ml-auto font-bold underline">Retry</button>';
+            table.parentNode.insertBefore(el, table);
+        }
+        window.retryFailedFiles = function () {
+            failedFiles.clear();
+            clearDataError();
+            filterAndRender();
+        };
+
+        // ---------- loading ----------
+        function decorateRow(item) {
+            return {
                 ...item,
+                Year: String(item.Year ?? ''),
+                Round: String(item.Round ?? ''),
+                Allotted_Category: normalizeCategory(item.Allotted_Category),
                 Display_Institute: getCanonicalCollegeIdentity(item.Allotted_Institute),
                 Display_Course: normalizeCourseName(item.Course),
                 Display_Quota: normalizeQuotaName(item.Allotted_Quota)
-            }));
+            };
+        }
 
-            allCleanColleges = [...new Set(allData.map(i => i.Display_Institute).filter(Boolean))].sort();
+        function filesFor(exam, year, round) {
+            if (!dataIndex) return [];
+            return dataIndex.files.filter(f =>
+                (!exam || f.exam === exam) && (!year || f.year === year) && (!round || f.round === round));
+        }
 
-            if (allData.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-red-500">No data loaded</td></tr>`;
+        function fetchCutoffFile(meta) {
+            if (loadedFiles.has(meta.file)) return Promise.resolve();
+            if (inFlight.has(meta.file)) return inFlight.get(meta.file);
+            const job = (async () => {
+                try {
+                    const res = await fetch('./' + meta.file);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const rows = await res.json();
+                    allData.push(...rows.map(decorateRow));
+                    loadedFiles.add(meta.file);
+                    failedFiles.delete(meta.file);
+                } catch (err) {
+                    failedFiles.set(meta.file, err.message || 'network error');
+                } finally {
+                    inFlight.delete(meta.file);
+                }
+            })();
+            inFlight.set(meta.file, job);
+            return job;
+        }
+
+        async function ensureFiles(metas) {
+            const pending = metas.filter(m => !loadedFiles.has(m.file));
+            if (!pending.length) return;
+            setStatus('Loading ' + pending.length + ' data file' + (pending.length > 1 ? 's' : '') + '...');
+            await Promise.all(pending.map(fetchCutoffFile));
+        }
+
+        function sortCourses(list) {
+            const score = c => {
+                const u = String(c).toUpperCase();
+                if (u.startsWith('MD ') || u.startsWith('MS ')) return 0;
+                if (u.includes('DIPLOMA') || u.includes('DNB')) return 1;
+                return 2;
+            };
+            return [...list].sort((a, b) => score(a) - score(b) || a.localeCompare(b));
+        }
+
+        // The manifest shortcuts open ?exam=NEETPG / ?exam=INICET.
+        let startView = { ...DEFAULT_VIEW };
+        function applyStartView() {
+            const wanted = (new URLSearchParams(location.search).get('exam') || '').toUpperCase();
+            let exam = DEFAULT_VIEW.exam, year = DEFAULT_VIEW.year, round = DEFAULT_VIEW.round;
+            if (wanted.startsWith('INI')) {
+                exam = 'INI-CET';
+                const files = dataIndex.files
+                    .filter(f => f.exam === exam)
+                    .sort((a, b) => a.year.localeCompare(b.year, 'en', { numeric: true }) || a.round.localeCompare(b.round));
+                if (files.length) {
+                    year = files[files.length - 1].year;
+                    round = files[files.length - 1].round;
+                }
+            }
+            examFilter.value = exam;
+            updateCascadingDropdowns();
+            yearFilter.value = year;
+            roundFilter.value = round;
+            startView = { exam, year, round };
+        }
+
+        async function initData() {
+            try {
+                const res = await fetch('./' + INDEX_FILE);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                dataIndex = await res.json();
+            } catch (err) {
+                tableBody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-rose-600">Could not load the cutoff index (' +
+                    esc(err.message) + '). Please refresh.</td></tr>';
+                setStatus('Data unavailable');
                 return;
             }
 
+            allCleanColleges = dataIndex.institutes.slice();
+            filteredCoursesList = sortCourses(dataIndex.courses);
+
             populateExamsDropdown();
-            updateCascadingDropdowns();
+            applyStartView();
+
             renderRecentSearches();
-            filterAndRender();
             if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
-        });
+            await filterAndRender();
+        }
+
+        initData();
 
         function populateExamsDropdown() {
-            const exams = [...new Set(allData.map(i => i.Exam).filter(Boolean))].sort();
-            examFilter.innerHTML = '<option value="">All Exams</option>' + exams.map(e => `<option value="${e}">${e}</option>`).join('');
+            if (!dataIndex) return;
+            const exams = dataIndex.exams.slice().sort();
+            examFilter.innerHTML = '<option value="">All Exams</option>' +
+                exams.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
         }
 
         function updateCascadingDropdowns() {
-            let subset = allData;
-            if (examFilter.value) subset = subset.filter(i => String(i.Exam) === examFilter.value);
+            if (!dataIndex) return;
+            const exam = examFilter.value;
+            const files = dataIndex.files.filter(f => !exam || f.exam === exam);
 
-            const years = new Set(), rounds = new Set(), quotas = new Set(), categories = new Set(), courses = new Set();
-            subset.forEach(item => {
-                if (item.Year) years.add(String(item.Year));
-                if (item.Round) rounds.add(String(item.Round));
-                if (item.Display_Quota) quotas.add(item.Display_Quota);
-                if (item.Allotted_Category) categories.add(String(item.Allotted_Category));
-                if (item.Display_Course) courses.add(item.Display_Course);
-            });
+            const years = new Set(files.map(f => f.year));
+            const rounds = new Set(files.map(f => f.round));
+            const quotas = new Set(dataIndex.quotas);
+            const categories = new Set(dataIndex.categories);
+            const courses = new Set(dataIndex.courses);
 
             const refresh = (el, set, def) => {
                 const cur = el.value;
-                el.innerHTML = `<option value="">${def}</option>`;
-                [...set].sort().forEach(v => el.innerHTML += `<option value="${v}">${v}</option>`);
+                el.innerHTML = `<option value="">${def}</option>` +
+                    [...set].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
                 if (set.has(cur)) el.value = cur;
             };
 
@@ -1046,15 +1280,7 @@ function normalizeCourseName(raw) {
             refresh(quotaFilter, quotas, "All Quotas");
             refresh(categoryFilter, categories, "All Categories");
 
-            filteredCoursesList = [...courses].sort((a, b) => {
-                const score = c => {
-                    c = c.toUpperCase();
-                    if (c.startsWith('MD ') || c.startsWith('MS ')) return 0;
-                    if (c.includes('DIPLOMA') || c.includes('DNB')) return 1;
-                    return 2;
-                };
-                return score(a) - score(b) || a.localeCompare(b);
-            });
+            filteredCoursesList = sortCourses(courses);
 
             if (selectedCourseValue && !courses.has(selectedCourseValue)) {
                 selectedCourseValue = "";
@@ -1182,8 +1408,8 @@ function normalizeCourseName(raw) {
             document.getElementById('comparePanel').classList.remove('hidden');
             document.getElementById('comparePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
             populateCompareDropdowns();
-            if (cmpSelectedYears.size === 0 && allData.length) {
-                const years = [...new Set(allData.map(i => String(i.Year)).filter(Boolean))].sort().reverse();
+            if (cmpSelectedYears.size === 0 && dataIndex) {
+                const years = dataIndex.years.slice().sort().reverse();
                 years.slice(0, 3).forEach(y => cmpSelectedYears.add(y));
                 renderCmpYears();
             }
@@ -1193,26 +1419,26 @@ function normalizeCourseName(raw) {
         }
 
         function populateCompareDropdowns() {
-            if (!allData.length) return;
-            const exams = [...new Set(allData.map(i => i.Exam).filter(Boolean))].sort();
+            if (!dataIndex) return;
+            const exams = dataIndex.exams.slice().sort();
             const examEl = document.getElementById('cmpExamFilter');
             const curExam = examEl.value;
             examEl.innerHTML = '<option value="">All Exams</option>' + exams.map(e => `<option value="${e}">${e}</option>`).join('');
             if (curExam) examEl.value = curExam;
 
-            const quotas = [...new Set(allData.map(i => i.Display_Quota).filter(Boolean))].sort();
+            const quotas = dataIndex.quotas.slice().sort();
             const quotaEl = document.getElementById('cmpQuotaFilter');
             const curQ = quotaEl.value;
             quotaEl.innerHTML = '<option value="">All Quotas</option>' + quotas.map(q => `<option value="${q}">${q}</option>`).join('');
             if (curQ) quotaEl.value = curQ;
 
-            const cats = [...new Set(allData.map(i => i.Allotted_Category).filter(Boolean))].sort();
+            const cats = dataIndex.categories.slice().sort();
             const catEl = document.getElementById('cmpCategoryFilter');
             const curC = catEl.value;
             catEl.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
             if (curC) catEl.value = curC;
 
-            const rounds = [...new Set(allData.map(i => String(i.Round)).filter(Boolean))].sort();
+            const rounds = dataIndex.rounds.slice().sort();
             const rndEl = document.getElementById('cmpRoundFilter');
             const curR = rndEl.value;
             rndEl.innerHTML = '<option value="">All Rounds</option>' + rounds.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -1222,7 +1448,7 @@ function normalizeCourseName(raw) {
         }
 
         function renderCmpYears() {
-            const years = [...new Set(allData.map(i => String(i.Year)).filter(Boolean))].sort().reverse();
+            const years = dataIndex ? dataIndex.years.slice().sort().reverse() : [];
             const container = document.getElementById('cmpYearsContainer');
             container.innerHTML = years.map(y => {
                 const checked = cmpSelectedYears.has(y) ? 'checked' : '';
@@ -1343,7 +1569,7 @@ function normalizeCourseName(raw) {
             });
         })();
 
-        function runComparison() {
+        async function runComparison() {
             const status = document.getElementById('cmpStatus');
             if (cmpSelectedYears.size < 2) {
                 status.innerHTML = '<span class="text-amber-600 font-medium">Select at least 2 years to compare</span>';
@@ -1359,6 +1585,13 @@ function normalizeCourseName(raw) {
             const category = document.getElementById('cmpCategoryFilter').value;
             const round = document.getElementById('cmpRoundFilter').value;
             const years = [...cmpSelectedYears].sort();
+
+            // Pull in whichever cutoff files these years need, then compare.
+            if (dataIndex) {
+                const needed = dataIndex.files.filter(f =>
+                    (!exam || f.exam === exam) && years.includes(f.year) && (!round || f.round === round));
+                await ensureFiles(needed);
+            }
 
             let subset = allData.filter(item => {
                 if (exam && String(item.Exam) !== exam) return false;
@@ -1415,7 +1648,7 @@ function normalizeCourseName(raw) {
             const displayGroups = isPro ? groupList : groupList.slice(0, freeLimit);
 
             renderCmpTable(displayGroups, years, isPro, groupList.length);
-            renderCmpChart(displayGroups, years);
+            await renderCmpChart(displayGroups, years);
             renderCmpSummary(groupList, years);
 
             if (!isPro && groupList.length > freeLimit) {
@@ -1468,12 +1701,12 @@ function normalizeCourseName(raw) {
             groups.forEach(g => {
                 bodyHtml += `<tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 sticky left-0 bg-white z-10 border-r border-slate-100">
-                        <div class="font-semibold text-slate-800 text-xs leading-snug max-w-[220px]">${g.institute}</div>
-                        <div class="text-[11px] text-indigo-600 mt-0.5">${g.course}</div>
+                        <div class="font-semibold text-slate-800 text-xs leading-snug max-w-[220px]">${esc(g.institute)}</div>
+                        <div class="text-[11px] text-indigo-600 mt-0.5">${esc(g.course)}</div>
                     </td>
                     <td class="py-3 px-3">
-                        <div class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 inline-block mb-1">${g.quota}</div>
-                        <div class="text-[10px] bg-indigo-50 text-indigo-700 rounded px-1.5 py-0.5 inline-block">${g.category || '—'}</div>
+                        <div class="text-[10px] bg-slate-100 rounded px-1.5 py-0.5 inline-block mb-1">${esc(g.quota)}</div>
+                        <div class="text-[10px] bg-indigo-50 text-indigo-700 rounded px-1.5 py-0.5 inline-block">${esc(g.category) || '—'}</div>
                     </td>`;
                 years.forEach(y => {
                     const d = g.byYear[y];
@@ -1518,10 +1751,12 @@ function normalizeCourseName(raw) {
             body.innerHTML = bodyHtml;
         }
 
-        function renderCmpChart(groups, years) {
+        async function renderCmpChart(groups, years) {
             const canvas = document.getElementById('cmpChartCanvas');
             if (cmpChartInstance) { cmpChartInstance.destroy(); cmpChartInstance = null; }
-            if (!groups.length || years.length < 2 || typeof Chart === 'undefined') return;
+            if (!groups.length || years.length < 2) return;
+            try { await ensureChart(); } catch (err) { console.warn('Chart.js unavailable', err); return; }
+            if (typeof Chart === 'undefined') return;
 
             const chartGroups = groups.slice(0, 6);
             const colors = ['#4f46e5', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0891b2'];
@@ -1574,7 +1809,9 @@ function normalizeCourseName(raw) {
         };
 
         // ========== FILTER & RENDER ==========
-        function filterAndRender() {
+        async function filterAndRender() {
+            if (!dataIndex) return;
+
             const userRank = parseInt(rankInput.value);
             const searchVal = searchInput.value.toLowerCase().trim();
             const selectedExam = examFilter.value;
@@ -1584,10 +1821,23 @@ function normalizeCourseName(raw) {
             const selectedCategory = categoryFilter.value;
             const selectedCourse = selectedCourseValue.toLowerCase().trim();
 
+            // Fetch only the files this selection needs. Everything else stays on the server.
+            const needed = filesFor(selectedExam, selectedYear, selectedRound);
+            const missing = needed.filter(f => !loadedFiles.has(f.file) && !failedFiles.has(f.file));
+            if (missing.length) {
+                await ensureFiles(needed);
+                if (failedFiles.size) showDataError();
+            }
+            if (!needed.length) {
+                tableBody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">No cutoff data available for this combination yet.</td></tr>';
+                setStatus('No data for this selection');
+                return;
+            }
+
             const filtered = allData.filter(item => {
                 const matchesRank = isNaN(userRank) || (item.Closing_Rank && userRank <= item.Closing_Rank);
 
-                const matchesSearch = !searchVal || 
+                const matchesSearch = !searchVal ||
                     (item.Display_Institute && item.Display_Institute.toLowerCase().includes(searchVal)) ||
                     (item.Allotted_Institute && item.Allotted_Institute.toLowerCase().includes(searchVal)) ||
                     (item.Display_Course && item.Display_Course.toLowerCase().includes(searchVal)) ||
@@ -1598,10 +1848,10 @@ function normalizeCourseName(raw) {
                 const matchesRound = !selectedRound || String(item.Round) === selectedRound;
                 const matchesQuota = !selectedQuota || item.Display_Quota === selectedQuota;
                 const matchesCategory = !selectedCategory || String(item.Allotted_Category) === selectedCategory;
-                const matchesCourse = !selectedCourse || 
+                const matchesCourse = !selectedCourse ||
                     (item.Display_Course && item.Display_Course.toLowerCase().includes(selectedCourse));
 
-                return matchesRank && matchesSearch && matchesExam && matchesYear && 
+                return matchesRank && matchesSearch && matchesExam && matchesYear &&
                        matchesRound && matchesQuota && matchesCategory && matchesCourse;
             });
 
@@ -1613,12 +1863,16 @@ function normalizeCourseName(raw) {
             const totalMatches = data.length;
 
             if (totalMatches === 0) {
-                tableBody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500">No matching cutoffs found. Try adjusting filters.</td></tr>`;
+                tableBody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">No matching cutoffs found. Try adjusting filters.</td></tr>';
                 resultsCount.innerText = 'Found 0 results';
                 return;
             }
 
-            const hasAnyFilter = examFilter.value || yearFilter.value || roundFilter.value ||
+            // The default view counts as "unfiltered" for the free preview.
+            const isDefaultView = examFilter.value === startView.exam &&
+                                  yearFilter.value === startView.year &&
+                                  roundFilter.value === startView.round;
+            const hasAnyFilter = (!isDefaultView && (examFilter.value || yearFilter.value || roundFilter.value)) ||
                                  quotaFilter.value || categoryFilter.value || selectedCourseValue ||
                                  rankInput.value || searchInput.value;
 
@@ -1646,17 +1900,17 @@ function normalizeCourseName(raw) {
                 const isExactFit = !isNaN(userRank) && item.Opening_Rank && item.Closing_Rank &&
                                    userRank >= item.Opening_Rank && userRank <= item.Closing_Rank;
                 const rowBg = isExactFit ? 'bg-emerald-50/90 border-l-4 border-emerald-500' : 'hover:bg-slate-50';
-                const badge = isExactFit ? `<span class="ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">🎯 Match</span>` : '';
+                const badge = isExactFit ? '<span class="ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">Match</span>' : '';
 
                 rows += `
                     <tr class="${rowBg} transition-colors">
-                        <td class="py-3 px-4 sm:px-6"><span class="font-bold">${item.Exam || 'NEET PG'}</span><span class="block text-xs text-slate-500">${item.Year || ''}</span></td>
-                        <td class="py-3 px-4 sm:px-6 text-xs font-semibold">${item.Round || ''}</td>
-                        <td class="py-3 px-4 sm:px-6 font-medium">${item.Display_Institute}${badge}</td>
-                        <td class="py-3 px-4 sm:px-6">${item.Display_Course}</td>
+                        <td class="py-3 px-4 sm:px-6"><span class="font-bold">${esc(item.Exam || 'NEET PG')}</span><span class="block text-xs text-slate-500">${esc(item.Year)}</span></td>
+                        <td class="py-3 px-4 sm:px-6 text-xs font-semibold">${esc(item.Round)}</td>
+                        <td class="py-3 px-4 sm:px-6 font-medium">${esc(item.Display_Institute)}${badge}</td>
+                        <td class="py-3 px-4 sm:px-6">${esc(item.Display_Course)}</td>
                         <td class="py-3 px-4 sm:px-6 space-y-1">
-                            <div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">${item.Display_Quota}</span></div>
-                            <div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">${item.Allotted_Category || ''}</span></div>
+                            <div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">${esc(item.Display_Quota)}</span></div>
+                            <div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">${esc(item.Allotted_Category)}</span></div>
                         </td>
                         <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">${item.Opening_Rank ? item.Opening_Rank.toLocaleString() : '—'}</td>
                         <td class="py-3 px-4 sm:px-6 font-bold text-rose-600">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</td>
@@ -1672,7 +1926,7 @@ function normalizeCourseName(raw) {
                             <div class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-indigo-100 space-y-4">
                                 <div>
                                     <span class="inline-block bg-indigo-100 text-indigo-800 text-[11px] font-bold px-3 py-1 rounded-full border border-indigo-200">
-                                        ⚡ less than ₹0.12/ Day • Valid for 6 months.
+                                        less than ₹0.12/ Day • Valid for 6 months.
                                     </span>
                                 </div>
                                 <div class="text-3xl">☕</div>
@@ -1697,6 +1951,38 @@ function normalizeCourseName(raw) {
                 : `Showing ${Math.min(displayData.length, displayLimit).toLocaleString()} of ${totalMatches.toLocaleString()} results`;
         }
 
+        // ========== INSTALLABLE APP ==========
+        let deferredInstall = null;
+        const installBtn = document.getElementById('install-app-btn');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstall = event;
+            if (installBtn) { installBtn.classList.remove('hidden'); installBtn.classList.add('flex'); }
+        });
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredInstall) return;
+                deferredInstall.prompt();
+                await deferredInstall.userChoice;
+                deferredInstall = null;
+                installBtn.classList.add('hidden');
+                installBtn.classList.remove('flex');
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstall = null;
+            if (installBtn) { installBtn.classList.add('hidden'); installBtn.classList.remove('flex'); }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW registration failed', err));
+            });
+        }
+
         // Event listeners
         examFilter.addEventListener('change', () => { updateCascadingDropdowns(); filterAndRender(); });
         [rankInput, yearFilter, roundFilter, quotaFilter, categoryFilter].forEach(el => {
@@ -1707,14 +1993,17 @@ function normalizeCourseName(raw) {
         resetBtn.addEventListener('click', () => {
             rankInput.value = '';
             searchInput.value = '';
-            examFilter.value = '';
-            yearFilter.value = '';
-            roundFilter.value = '';
+            // Reset returns to the default view rather than "all data": clearing the
+            // exam filter would pull all 54 MB of cutoff files down again.
+            examFilter.value = DEFAULT_VIEW.exam;
+            updateCascadingDropdowns();
+            yearFilter.value = DEFAULT_VIEW.year;
+            roundFilter.value = DEFAULT_VIEW.round;
+            startView = { ...DEFAULT_VIEW };
             quotaFilter.value = '';
             categoryFilter.value = '';
             selectedCourseValue = '';
             courseInput.value = '';
-            updateCascadingDropdowns();
             filterAndRender();
         });
 
