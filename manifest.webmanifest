@@ -1,0 +1,68 @@
+{
+  "name": "MedicoCutoff — NEET PG & INI-CET Cutoff Finder",
+  "short_name": "MedicoCutoff",
+  "description": "Search 145,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category.",
+  "id": "/medicocutoff/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "medical",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "NEET PG cutoffs",
+      "short_name": "NEET PG",
+      "description": "Latest NEET PG round cutoffs",
+      "url": "./?exam=NEETPG",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "INI-CET cutoffs",
+      "short_name": "INI-CET",
+      "description": "Latest INI-CET round cutoffs",
+      "url": "./?exam=INICET",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
