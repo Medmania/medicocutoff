@@ -217,7 +217,9 @@ def main():
         compare(rows, a.diff)
 
     with open(a.out, 'w', encoding='utf-8') as f:
-        json.dump(rows, f, ensure_ascii=False, indent=1)
+        # Minified: these files are shipped to the browser, and indentation was
+        # costing about 11% of the payload.
+        json.dump(rows, f, ensure_ascii=False, separators=(',', ':'))
     print(f'  wrote {a.out}')
 
 
