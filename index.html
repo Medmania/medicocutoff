@@ -1106,6 +1106,7 @@ function normalizeCourseName(raw) {
         let filteredCoursesList = [];
         let selectedCourseValue = "";
         let allCleanColleges = [];
+        let facetedColleges = [];
         const loadedFiles = new Set();
         const failedFiles = new Map();
         const inFlight = new Map();
@@ -1310,14 +1311,10 @@ function normalizeCourseName(raw) {
 
             refresh(yearFilter, years, "All Years");
             refresh(roundFilter, rounds, "All Rounds");
-            refresh(quotaFilter, quotas, "All Quotas");
-            // Every INI-CET row sits in one quota, so the dropdown is a single option
-            // there. Say so instead of offering a filter that cannot change anything.
-            const singleQuota = quotas.size <= 1;
-            quotaFilter.disabled = singleQuota;
-            quotaFilter.title = singleQuota ? 'All seats in this exam are in one quota' : '';
-            quotaFilter.classList.toggle('opacity-50', singleQuota);
-            refresh(categoryFilter, categories, "All Categories");
+            // Quota and Category are rebuilt by refreshFacetedOptions once the rows for
+            // this selection are loaded, so they reflect every filter, not just the exam.
+            quotaFilter.innerHTML = '<option value="">All Quotas</option>';
+            categoryFilter.innerHTML = '<option value="">All Categories</option>';
 
             filteredCoursesList = sortCourses(courses);
 
@@ -1335,7 +1332,8 @@ function normalizeCourseName(raw) {
                 return;
             }
 
-            const matchedColleges = allCleanColleges.filter(name => 
+            const collegePool = facetedColleges.length ? facetedColleges : allCleanColleges;
+            const matchedColleges = collegePool.filter(name =>
                 name.toLowerCase().includes(query)
             );
 
@@ -1465,19 +1463,22 @@ function normalizeCourseName(raw) {
             examEl.innerHTML = '<option value="">All Exams</option>' + exams.map(e => `<option value="${e}">${e}</option>`).join('');
             if (curExam) examEl.value = curExam;
 
-            const quotas = dataIndex.quotas.slice().sort();
+            // Only offer what the chosen compare exam actually contains.
+            const exam = examEl.value;
+            const files = dataIndex.files.filter(f => !exam || f.exam === exam);
+            const quotas = [...new Set(files.flatMap(f => f.quotas || dataIndex.quotas))].sort();
             const quotaEl = document.getElementById('cmpQuotaFilter');
             const curQ = quotaEl.value;
             quotaEl.innerHTML = '<option value="">All Quotas</option>' + quotas.map(q => `<option value="${q}">${q}</option>`).join('');
             if (curQ) quotaEl.value = curQ;
 
-            const cats = dataIndex.categories.slice().sort();
+            const cats = [...new Set(files.flatMap(f => f.categories || dataIndex.categories))].sort();
             const catEl = document.getElementById('cmpCategoryFilter');
             const curC = catEl.value;
             catEl.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
             if (curC) catEl.value = curC;
 
-            const rounds = dataIndex.rounds.slice().sort();
+            const rounds = [...new Set(files.map(f => f.round))].sort();
             const rndEl = document.getElementById('cmpRoundFilter');
             const curR = rndEl.value;
             rndEl.innerHTML = '<option value="">All Rounds</option>' + rounds.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -1487,7 +1488,11 @@ function normalizeCourseName(raw) {
         }
 
         function renderCmpYears() {
-            const years = dataIndex ? dataIndex.years.slice().sort().reverse() : [];
+            const examEl = document.getElementById('cmpExamFilter');
+            const exam = examEl ? examEl.value : '';
+            const years = dataIndex
+                ? [...new Set(dataIndex.files.filter(f => !exam || f.exam === exam).map(f => f.year))].sort().reverse()
+                : [];
             const container = document.getElementById('cmpYearsContainer');
             container.innerHTML = years.map(y => {
                 const checked = cmpSelectedYears.has(y) ? 'checked' : '';
@@ -1848,20 +1853,86 @@ function normalizeCourseName(raw) {
         };
 
         // ========== FILTER & RENDER ==========
+        // ---------- faceted filters ----------
+        // Every dropdown offers only what still exists once the other filters are
+        // applied: pick DNB Quota and the course list drops to DNB courses, pick a
+        // course and the quota list drops to quotas that actually run it.
+        let lastFacetSignature = '';
+
+        function facetRows(exclude) {
+            const exam = examFilter.value;
+            const year = yearFilter.value;
+            const round = roundFilter.value;
+            const quota = exclude === 'quota' ? '' : quotaFilter.value;
+            const category = exclude === 'category' ? '' : categoryFilter.value;
+            const course = exclude === 'course' ? '' : selectedCourseValue.toLowerCase().trim();
+            const searchVal = searchInput.value.toLowerCase().trim();
+            const userRank = parseInt(rankInput.value);
+
+            return allData.filter(r => {
+                if (exam && String(r.Exam) !== exam) return false;
+                if (year && String(r.Year) !== year) return false;
+                if (round && String(r.Round) !== round) return false;
+                if (quota && r.Display_Quota !== quota) return false;
+                if (category && String(r.Allotted_Category) !== category) return false;
+                if (course && !(r.Display_Course || '').toLowerCase().includes(course)) return false;
+                if (searchVal &&
+                    !(r.Display_Institute || '').toLowerCase().includes(searchVal) &&
+                    !(r.Allotted_Institute || '').toLowerCase().includes(searchVal) &&
+                    !(r.Display_Course || '').toLowerCase().includes(searchVal) &&
+                    !(r.Course || '').toLowerCase().includes(searchVal)) return false;
+                if (!isNaN(userRank) && !(r.Closing_Rank && userRank <= r.Closing_Rank)) return false;
+                return true;
+            });
+        }
+
+        function rebuildSelect(el, values, allLabel, current) {
+            const set = new Set(values.filter(Boolean));
+            const keep = current && set.has(current) ? current : '';
+            el.innerHTML = `<option value="">${allLabel}</option>` +
+                [...set].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+            el.value = keep;
+            return set;
+        }
+
+        function refreshFacetedOptions() {
+            if (!dataIndex || !allData.length) return;
+
+            const signature = [examFilter.value, yearFilter.value, roundFilter.value,
+                quotaFilter.value, categoryFilter.value, selectedCourseValue,
+                searchInput.value, rankInput.value, loadedFiles.size].join('|');
+            if (signature === lastFacetSignature) return;
+            lastFacetSignature = signature;
+
+            // Quota: everything except the quota filter itself.
+            const quotaSet = rebuildSelect(quotaFilter, facetRows('quota').map(r => r.Display_Quota), 'All Quotas', quotaFilter.value);
+            const singleQuota = quotaSet.size <= 1;
+            quotaFilter.disabled = singleQuota;
+            quotaFilter.title = singleQuota ? 'All matching seats are in one quota' : '';
+            quotaFilter.classList.toggle('opacity-50', singleQuota);
+
+            // Category: everything except the category filter.
+            rebuildSelect(categoryFilter, facetRows('category').map(r => r.Allotted_Category), 'All Categories', categoryFilter.value);
+
+            // Course: everything except the course filter.
+            const courseRows = facetRows('course');
+            const courseSet = new Set(courseRows.map(r => r.Display_Course).filter(Boolean));
+            filteredCoursesList = sortCourses(courseSet);
+            if (selectedCourseValue && !courseSet.has(selectedCourseValue)) {
+                selectedCourseValue = '';
+                courseInput.value = '';
+            }
+
+            // Main search suggestions follow the same rules. The compare panel keeps
+            // using the full list, because it asks about other years on purpose.
+            facetedColleges = [...new Set(courseRows.map(r => r.Display_Institute).filter(Boolean))].sort();
+        }
+
         async function filterAndRender() {
             if (!dataIndex) return;
 
-            const userRank = parseInt(rankInput.value);
-            const searchVal = searchInput.value.toLowerCase().trim();
-            const selectedExam = examFilter.value;
-            const selectedYear = yearFilter.value;
-            const selectedRound = roundFilter.value;
-            const selectedQuota = quotaFilter.value;
-            const selectedCategory = categoryFilter.value;
-            const selectedCourse = selectedCourseValue.toLowerCase().trim();
-
             // Fetch only the files this selection needs. Everything else stays on the server.
-            const needed = filesFor(selectedExam, selectedYear, selectedRound);
+            const needed = filesFor(examFilter.value, yearFilter.value, roundFilter.value);
             const missing = needed.filter(f => !loadedFiles.has(f.file) && !failedFiles.has(f.file));
             if (missing.length) {
                 await ensureFiles(needed);
@@ -1872,6 +1943,19 @@ function normalizeCourseName(raw) {
                 setStatus('No data for this selection');
                 return;
             }
+
+            // Narrow the dropdowns to what exists, then read the values (this can clear
+            // a selection that no longer matches anything).
+            refreshFacetedOptions();
+
+            const userRank = parseInt(rankInput.value);
+            const searchVal = searchInput.value.toLowerCase().trim();
+            const selectedExam = examFilter.value;
+            const selectedYear = yearFilter.value;
+            const selectedRound = roundFilter.value;
+            const selectedQuota = quotaFilter.value;
+            const selectedCategory = categoryFilter.value;
+            const selectedCourse = selectedCourseValue.toLowerCase().trim();
 
             const filtered = allData.filter(item => {
                 const matchesRank = isNaN(userRank) || (item.Closing_Rank && userRank <= item.Closing_Rank);
