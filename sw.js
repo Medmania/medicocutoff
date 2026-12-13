@@ -7,7 +7,7 @@
  * Bump VERSION when index.html or styles.css change, so installed copies pick
  * up the new shell instead of serving a stale page forever.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = 'medicocutoff-shell-' + VERSION;
 const DATA_CACHE = 'medicocutoff-data-' + VERSION;
 
@@ -75,8 +75,14 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(DATA_CACHE);
       const cached = await cache.match(req);
-      const network = fetch(req).then((res) => {
-        if (res && res.ok) cache.put(req, res.clone());
+      const network = fetch(req).then(async (res) => {
+        if (res && res.ok) {
+          await cache.put(req, res.clone());
+          // Each cutoff file is up to 6 MB; keep the most recent few only, so an
+          // installed app cannot quietly grow to 54 MB on the device.
+          const keys = await cache.keys();
+          if (keys.length > 6) await Promise.all(keys.slice(0, keys.length - 6).map((k) => cache.delete(k)));
+        }
         return res;
       }).catch(() => null);
       return cached || (await network) || new Response('[]', { headers: { 'Content-Type': 'application/json' } });

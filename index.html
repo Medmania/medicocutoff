@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
-    <meta name="description" content="Search 145,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2025.">
+    <meta name="description" content="Search 145,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://medmania.github.io/medicocutoff/">
@@ -14,11 +14,14 @@
     <meta property="og:title" content="NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College and Course">
     <meta property="og:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2025 and INI-CET. Free to search, updated every round.">
     <meta property="og:url" content="https://medmania.github.io/medicocutoff/">
-    <meta property="og:image" content="https://medmania.github.io/medicocutoff/logo.svg">
+    <meta property="og:image" content="https://medmania.github.io/medicocutoff/icons/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MedicoCutoff - NEET PG and INI-CET cutoff finder">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NEET PG &amp; INI-CET Cutoff Finder">
     <meta name="twitter:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2025 and INI-CET.">
-    <meta name="twitter:image" content="https://medmania.github.io/medicocutoff/logo.svg">
+    <meta name="twitter:image" content="https://medmania.github.io/medicocutoff/icons/og-image.png">
 
     <link rel="preload" href="./data_index.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
@@ -158,7 +161,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
                 <div class="md:col-span-1">
                     <label class="block text-sm font-bold text-indigo-900 mb-1.5">🎯 Enter Your Rank</label>
-                    <input type="number" id="rankInput" placeholder="e.g. 2000"
+                    <input type="number" aria-label="Your NEET PG or INI-CET rank" id="rankInput" placeholder="e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
                            class="w-full p-3.5 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-bold text-lg bg-indigo-50/40">
                     <p class="text-xs text-slate-500 mt-1.5">Highlights colleges within your rank range</p>
                 </div>
@@ -214,7 +217,15 @@
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4 border-slate-100">
                 <span id="resultsCount" class="text-sm font-medium text-slate-600">Loading counseling datasets...</span>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label for="sortSelect" class="text-xs font-semibold text-slate-500 uppercase">Sort</label>
+                    <select id="sortSelect" class="text-sm bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-slate-700">
+                        <option value="fit">Best for my rank</option>
+                        <option value="closing">Closing rank: low to high</option>
+                        <option value="opening">Opening rank: low to high</option>
+                        <option value="seats">Most seats</option>
+                        <option value="college">College name: A-Z</option>
+                    </select>
                     <button id="compareBtn" onclick="openComparePanel()" class="text-sm bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold px-4 py-2 rounded-xl shadow-md flex items-center gap-2 transition active:scale-95">
                         📊 Compare Cutoffs
                     </button>
@@ -351,7 +362,7 @@
     </main>
 
     <!-- ==================== MODALS ==================== -->
-    <div id="loginGateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[55] p-4">
+    <div id="loginGateModal" role="dialog" aria-modal="true" aria-labelledby="loginGateTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[55] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
             <button onclick="closeLoginGate()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
             <div class="text-center mb-5">
@@ -373,7 +384,7 @@
         </div>
     </div>
 
-    <div id="loginModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[50] p-4">
+    <div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[50] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative">
             <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
             <div class="text-center mb-6">
@@ -426,7 +437,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
     </button>
 
-    <div id="contactModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[70] p-4">
+    <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[70] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
             <button onclick="closeContactModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
             <div class="text-center mb-5">
@@ -980,6 +991,10 @@ const COURSE_DICTIONARY = [
 
     // Bare course names from the INI-CET lists
     { pattern: /^NUCLEAR\s*MEDICINE$/i, standard: 'MD (Nuclear Medicine)' },
+    { pattern: /^BIOPHYSICS$/i, standard: 'MD (Biophysics)' },
+    { pattern: /^(MD\s*)?LAB\s*(ORATORY)?\s*MEDICINE(\s*COURSE)?$/i, standard: 'MD (Laboratory Medicine)' },
+    { pattern: /^MD\s*LABORATORY\s*MEDICINE\s*COURSE$/i, standard: 'MD (Laboratory Medicine)' },
+    { pattern: /T\.?B\.?\s*(AND|&)\s*CHEST\s*DISEASES/i, standard: 'Diploma in Tuberculosis & Chest Diseases' },
 
 ];
 
@@ -1109,6 +1124,7 @@ function normalizeCourseName(raw) {
         const tableBody = document.getElementById('tableBody');
         const resultsCount = document.getElementById('resultsCount');
         const resetBtn = document.getElementById('resetBtn');
+        const sortSelect = document.getElementById('sortSelect');
 
         // ---------- helpers ----------
         function esc(value) {
@@ -1279,8 +1295,10 @@ function normalizeCourseName(raw) {
 
             const years = new Set(files.map(f => f.year));
             const rounds = new Set(files.map(f => f.round));
-            const quotas = new Set(dataIndex.quotas);
-            const categories = new Set(dataIndex.categories);
+            // Quotas and categories differ per exam: INI-CET has one quota and no PwD
+            // rows, so showing NEET PG's list there offered filters that matched nothing.
+            const quotas = new Set(files.flatMap(f => f.quotas || dataIndex.quotas));
+            const categories = new Set(files.flatMap(f => f.categories || dataIndex.categories));
             const courses = new Set(dataIndex.courses);
 
             const refresh = (el, set, def) => {
@@ -1293,6 +1311,12 @@ function normalizeCourseName(raw) {
             refresh(yearFilter, years, "All Years");
             refresh(roundFilter, rounds, "All Rounds");
             refresh(quotaFilter, quotas, "All Quotas");
+            // Every INI-CET row sits in one quota, so the dropdown is a single option
+            // there. Say so instead of offering a filter that cannot change anything.
+            const singleQuota = quotas.size <= 1;
+            quotaFilter.disabled = singleQuota;
+            quotaFilter.title = singleQuota ? 'All seats in this exam are in one quota' : '';
+            quotaFilter.classList.toggle('opacity-50', singleQuota);
             refresh(categoryFilter, categories, "All Categories");
 
             filteredCoursesList = sortCourses(courses);
@@ -1870,18 +1894,20 @@ function normalizeCourseName(raw) {
                        matchesRound && matchesQuota && matchesCategory && matchesCourse;
             });
 
-            // File order is arbitrary. Show the seats that fit this rank first, then the
-            // most competitive ones, so the 200 rows that get rendered are the useful ones.
+            // File order is arbitrary, so sort before the 200-row slice is taken.
             const hasRank = !isNaN(userRank);
+            const BIG = Number.MAX_SAFE_INTEGER;
+            const byClose = (a, b) => (a.Closing_Rank ?? BIG) - (b.Closing_Rank ?? BIG);
+            const byName = (a, b) => (a.Display_Institute || '').localeCompare(b.Display_Institute || '');
+            const sortMode = sortSelect ? sortSelect.value : 'fit';
             filtered.sort((a, b) => {
+                if (sortMode === 'closing') return byClose(a, b) || byName(a, b);
+                if (sortMode === 'opening') return (a.Opening_Rank ?? BIG) - (b.Opening_Rank ?? BIG) || byClose(a, b);
+                if (sortMode === 'seats') return (b.Total_Seats ?? 0) - (a.Total_Seats ?? 0) || byClose(a, b);
+                if (sortMode === 'college') return byName(a, b) || byClose(a, b);
                 const fits = r => hasRank && r.Opening_Rank && r.Closing_Rank &&
                     userRank >= r.Opening_Rank && userRank <= r.Closing_Rank ? 0 : 1;
-                const fitDiff = fits(a) - fits(b);
-                if (fitDiff !== 0) return fitDiff;
-                const ca = a.Closing_Rank ?? Number.MAX_SAFE_INTEGER;
-                const cb = b.Closing_Rank ?? Number.MAX_SAFE_INTEGER;
-                if (ca !== cb) return ca - cb;
-                return (a.Display_Institute || '').localeCompare(b.Display_Institute || '');
+                return (fits(a) - fits(b)) || byClose(a, b) || byName(a, b);
             });
 
             renderTable(filtered);
@@ -1905,15 +1931,18 @@ function normalizeCourseName(raw) {
                                  quotaFilter.value || categoryFilter.value || selectedCourseValue ||
                                  rankInput.value || searchInput.value;
 
+            // A narrow search used to show nothing at all to an unpaid user: the more
+            // precisely you filtered, the less you saw. Always show at least a few rows.
             let freePreviewCount = 0;
             if (!hasAnyFilter) freePreviewCount = 50;
-            else if (totalMatches <= 15) freePreviewCount = 0;
+            else if (totalMatches <= 15) freePreviewCount = Math.min(totalMatches, 5);
             else if (totalMatches <= 40) freePreviewCount = 5;
             else if (totalMatches <= 100) freePreviewCount = 10;
             else if (totalMatches <= 300) freePreviewCount = 20;
             else freePreviewCount = 30;
 
-            const displayLimit = 200;
+            // 200 rows was a hard stop even after paying.
+            const displayLimit = window.userHasPaid ? 2000 : 200;
             let displayData = data;
             let isPaywalled = false;
 
@@ -2006,6 +2035,18 @@ function normalizeCourseName(raw) {
             if (installBtn) { installBtn.classList.add('hidden'); installBtn.classList.remove('flex'); }
         });
 
+        // Escape closes whichever modal is open.
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            ['contactModal', 'loginModal', 'loginGateModal'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && !el.classList.contains('hidden')) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+        });
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW registration failed', err));
@@ -2017,6 +2058,15 @@ function normalizeCourseName(raw) {
         [rankInput, yearFilter, roundFilter, quotaFilter, categoryFilter].forEach(el => {
             el.addEventListener('input', filterAndRender);
             el.addEventListener('change', filterAndRender);
+        });
+
+        if (sortSelect) sortSelect.addEventListener('change', () => filterAndRender());
+
+        // NEET PG ranks run to about 2.4 lakh; anything outside that is a typo.
+        rankInput.addEventListener('input', () => {
+            const v = parseInt(rankInput.value, 10);
+            if (!isNaN(v) && v > 250000) rankInput.value = '250000';
+            if (!isNaN(v) && v < 0) rankInput.value = '';
         });
 
         resetBtn.addEventListener('click', () => {

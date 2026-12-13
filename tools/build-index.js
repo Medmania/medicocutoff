@@ -56,7 +56,10 @@ for (const file of files) {
     continue;
   }
   const [exam, year, round] = [...seen][0].split('|');
-  fileMeta.push({ file, exam, year, round, rows: rows.length });
+  // Per-file option lists, so the dropdowns can show only what this exam actually has.
+  const fileQuotas = [...new Set(rows.map(r => r.Allotted_Quota ? normalizeQuotaName(r.Allotted_Quota) : null).filter(Boolean))].sort();
+  const fileCategories = [...new Set(rows.map(r => r.Allotted_Category ? normalizeCategory(r.Allotted_Category) : null).filter(Boolean))].sort();
+  fileMeta.push({ file, exam, year, round, rows: rows.length, quotas: fileQuotas, categories: fileCategories });
   totalRows += rows.length;
 }
 
