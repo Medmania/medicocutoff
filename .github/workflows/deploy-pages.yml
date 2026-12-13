@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check the stylesheet is complete
+        run: node tools/check-css.js
+
       - name: Stage the site
         run: |
           mkdir -p _site
