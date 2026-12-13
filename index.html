@@ -22,6 +22,15 @@
 
     <link rel="preload" href="./data_index.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
+
+    <!-- Installable app -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MedicoCutoff">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="application/ld+json">
     {
@@ -118,6 +127,10 @@
 
                 <!-- Auth Bar -->
                 <div id="auth-container" class="w-full md:w-auto flex items-center justify-between md:justify-end gap-3 border-t md:border-t-0 pt-3.5 md:pt-0 border-slate-800">
+                    <button id="install-app-btn" class="hidden w-full md:w-auto bg-white/10 hover:bg-white/20 border border-teal-400/40 text-teal-100 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all items-center justify-center gap-2">
+                        Install app
+                    </button>
+
                     <button id="login-btn" onclick="openLoginModal()" class="w-full md:w-auto bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center">
                         Login / Sign Up
                     </button>
@@ -1190,6 +1203,28 @@ function normalizeCourseName(raw) {
             return [...list].sort((a, b) => score(a) - score(b) || a.localeCompare(b));
         }
 
+        // The manifest shortcuts open ?exam=NEETPG / ?exam=INICET.
+        let startView = { ...DEFAULT_VIEW };
+        function applyStartView() {
+            const wanted = (new URLSearchParams(location.search).get('exam') || '').toUpperCase();
+            let exam = DEFAULT_VIEW.exam, year = DEFAULT_VIEW.year, round = DEFAULT_VIEW.round;
+            if (wanted.startsWith('INI')) {
+                exam = 'INI-CET';
+                const files = dataIndex.files
+                    .filter(f => f.exam === exam)
+                    .sort((a, b) => a.year.localeCompare(b.year, 'en', { numeric: true }) || a.round.localeCompare(b.round));
+                if (files.length) {
+                    year = files[files.length - 1].year;
+                    round = files[files.length - 1].round;
+                }
+            }
+            examFilter.value = exam;
+            updateCascadingDropdowns();
+            yearFilter.value = year;
+            roundFilter.value = round;
+            startView = { exam, year, round };
+        }
+
         async function initData() {
             try {
                 const res = await fetch('./' + INDEX_FILE);
@@ -1206,10 +1241,7 @@ function normalizeCourseName(raw) {
             filteredCoursesList = sortCourses(dataIndex.courses);
 
             populateExamsDropdown();
-            examFilter.value = DEFAULT_VIEW.exam;
-            updateCascadingDropdowns();
-            yearFilter.value = DEFAULT_VIEW.year;
-            roundFilter.value = DEFAULT_VIEW.round;
+            applyStartView();
 
             renderRecentSearches();
             if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
@@ -1837,9 +1869,9 @@ function normalizeCourseName(raw) {
             }
 
             // The default view counts as "unfiltered" for the free preview.
-            const isDefaultView = examFilter.value === DEFAULT_VIEW.exam &&
-                                  yearFilter.value === DEFAULT_VIEW.year &&
-                                  roundFilter.value === DEFAULT_VIEW.round;
+            const isDefaultView = examFilter.value === startView.exam &&
+                                  yearFilter.value === startView.year &&
+                                  roundFilter.value === startView.round;
             const hasAnyFilter = (!isDefaultView && (examFilter.value || yearFilter.value || roundFilter.value)) ||
                                  quotaFilter.value || categoryFilter.value || selectedCourseValue ||
                                  rankInput.value || searchInput.value;
@@ -1919,6 +1951,38 @@ function normalizeCourseName(raw) {
                 : `Showing ${Math.min(displayData.length, displayLimit).toLocaleString()} of ${totalMatches.toLocaleString()} results`;
         }
 
+        // ========== INSTALLABLE APP ==========
+        let deferredInstall = null;
+        const installBtn = document.getElementById('install-app-btn');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstall = event;
+            if (installBtn) { installBtn.classList.remove('hidden'); installBtn.classList.add('flex'); }
+        });
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredInstall) return;
+                deferredInstall.prompt();
+                await deferredInstall.userChoice;
+                deferredInstall = null;
+                installBtn.classList.add('hidden');
+                installBtn.classList.remove('flex');
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstall = null;
+            if (installBtn) { installBtn.classList.add('hidden'); installBtn.classList.remove('flex'); }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW registration failed', err));
+            });
+        }
+
         // Event listeners
         examFilter.addEventListener('change', () => { updateCascadingDropdowns(); filterAndRender(); });
         [rankInput, yearFilter, roundFilter, quotaFilter, categoryFilter].forEach(el => {
@@ -1935,6 +1999,7 @@ function normalizeCourseName(raw) {
             updateCascadingDropdowns();
             yearFilter.value = DEFAULT_VIEW.year;
             roundFilter.value = DEFAULT_VIEW.round;
+            startView = { ...DEFAULT_VIEW };
             quotaFilter.value = '';
             categoryFilter.value = '';
             selectedCourseValue = '';
