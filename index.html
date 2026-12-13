@@ -714,9 +714,12 @@
                 }
             }
 
-            // A PIN code is not part of a college's identity: the same college is
-            // listed with and without one across years, which split 538 colleges
-            // into two entries each and broke year-on-year comparison.
+            // A PIN code is not part of a named college's identity (the same college
+            // is listed with and without one across years), but it is the only thing
+            // that tells one "District Hospital" from another, so it is kept aside.
+            const pinMatch = str.match(/\b\d{6}\b/);
+            const pinCode = pinMatch ? pinMatch[0] : null;
+
             let clean = str
                 .replace(/\b\d{6}\b/g, '')
                 .replace(/([A-Z0-9])-\s+(?=[A-Z0-9])/gi, '$1-')
@@ -733,6 +736,11 @@
             if (!segments.length) segments = [str.trim()];
             let coreName = segments.slice(0, 2).join(', ') || 'Unknown institute';
 
+            // Generic names ("District Hospital", "Area Hospital", "General Hospital")
+            // appear in dozens of towns. Without a disambiguator they collapse into one
+            // entry, so Ballari, Haveri and Chikkaballapur all became "DISTRICT HOSPITAL".
+            const isGeneric = /^(DISTRICT|AREA|GENERAL|CIVIL|TALUK|TALUKA|CITY|SUB\s*DIVISIONAL|COMMUNITY\s*HEALTH|PRIMARY\s*HEALTH|CHC|PHC|GOVT\.?|GOVERNMENT)?\s*HOSPITAL\b/i.test(coreName);
+
             coreName = coreName
                 .replace(/\bDR\.?\b/gi, 'Dr.')
                 .replace(/\bGOVT\.?\b/gi, 'Government')
@@ -741,9 +749,16 @@
                 .replace(/\bHOSP?\b/gi, 'Hospital')
                 .replace(/\bINST\b/gi, 'Institute');
 
-            const words = coreName.split(' ').filter(w => w.length > 2 && !['AND','FOR','THE','OF'].includes(w.toUpperCase()));
+            const words = coreName.split(' ').filter(w => /^[A-Za-z]/.test(w) && w.length > 2 && !['AND','FOR','THE','OF'].includes(w.toUpperCase()));
             const acronym = words.length >= 2 ? words.map(w => w[0].toUpperCase()).join('') : '';
-            return `${coreName}${acronym ? ` [${acronym}]` : ''}`;
+
+            let display = coreName;
+            if (isGeneric) {
+                // Prefer the next name segment (usually the town), fall back to the PIN.
+                const extra = segments[2] ? segments[2].slice(0, 34) : (pinCode ? `PIN ${pinCode}` : '');
+                if (extra) display = `${coreName}, ${extra}`;
+            }
+            return `${display}${acronym ? ` [${acronym}]` : ''}`;
         }
 
       // 🩺 ULTRA-ROBUST COURSE NORMALIZER
@@ -1853,6 +1868,20 @@ function normalizeCourseName(raw) {
 
                 return matchesRank && matchesSearch && matchesExam && matchesYear &&
                        matchesRound && matchesQuota && matchesCategory && matchesCourse;
+            });
+
+            // File order is arbitrary. Show the seats that fit this rank first, then the
+            // most competitive ones, so the 200 rows that get rendered are the useful ones.
+            const hasRank = !isNaN(userRank);
+            filtered.sort((a, b) => {
+                const fits = r => hasRank && r.Opening_Rank && r.Closing_Rank &&
+                    userRank >= r.Opening_Rank && userRank <= r.Closing_Rank ? 0 : 1;
+                const fitDiff = fits(a) - fits(b);
+                if (fitDiff !== 0) return fitDiff;
+                const ca = a.Closing_Rank ?? Number.MAX_SAFE_INTEGER;
+                const cb = b.Closing_Rank ?? Number.MAX_SAFE_INTEGER;
+                if (ca !== cb) return ca - cb;
+                return (a.Display_Institute || '').localeCompare(b.Display_Institute || '');
             });
 
             renderTable(filtered);
