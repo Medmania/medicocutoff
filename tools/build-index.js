@@ -21,10 +21,10 @@ const endMarker = 'function normalizeQuotaName(raw)';
 const endIdx = html.indexOf(endMarker);
 const fnEnd = html.indexOf('\n        }', endIdx);
 const normaliserSrc = html.slice(start, fnEnd + 10);
-const { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName } =
-  new Function(normaliserSrc + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName };')();
+const { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory } =
+  new Function(normaliserSrc + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory };')();
 
-const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.json') && f !== 'data_index.json').sort();
+const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
 
 const exams = new Set(), years = new Set(), rounds = new Set();
 const quotas = new Set(), categories = new Set(), institutes = new Set(), courses = new Set();
@@ -45,7 +45,7 @@ for (const file of files) {
     seen.add(`${exam}|${year}|${round}`);
     exams.add(exam); years.add(year); rounds.add(round);
     if (r.Allotted_Quota) quotas.add(normalizeQuotaName(r.Allotted_Quota));
-    if (r.Allotted_Category) categories.add(String(r.Allotted_Category).trim());
+    if (r.Allotted_Category) categories.add(normalizeCategory(r.Allotted_Category));
     const inst = getCanonicalCollegeIdentity(r.Allotted_Institute);
     if (inst && inst !== 'N/A') institutes.add(inst);
     const crs = normalizeCourseName(r.Course);

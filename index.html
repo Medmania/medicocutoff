@@ -697,7 +697,7 @@
             { pattern: /RML|RAM MANOHAR LOHIA|ABVIMS/i, cityPattern: /DELHI|NEW DELHI/i, cleanName: 'ABVIMS & Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)' },
             { pattern: /MAULANA AZAD|MAMC/i, cleanName: 'Maulana Azad Medical College, New Delhi [MAMC] (110002)' },
             { pattern: /LADY HARDINGE|LHMC/i, cleanName: 'Lady Hardinge Medical College, New Delhi [LHMC] (110001)' },
-            { pattern: /VARDHMAN|SAFDARJUNG|VMMCH|VMMC/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
+            { pattern: /VARDHMAN MAHAVIR|SAFDARJUNG HOSPITAL|VMMCH|VMMC/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
             { pattern: /UNIVERSITY COLLEGE OF MEDICAL|UCMS/i, cleanName: 'UCMS & GTB Hospital, New Delhi [UCMS] (110095)' },
             { pattern: /PGIMER/i, cityPattern: /CHANDIGARH/i, cleanName: 'PGIMER, Chandigarh [PGIMER] (160012)' },
             { pattern: /JIPMER/i, cleanName: 'JIPMER, Puducherry [JIPMER] (605006)' },
@@ -719,19 +719,24 @@
                 }
             }
 
-            const pinMatch = str.match(/\b\d{6}\b/);
-            const pinCode = pinMatch ? pinMatch[0] : null;
-
+            // A PIN code is not part of a college's identity: the same college is
+            // listed with and without one across years, which split 538 colleges
+            // into two entries each and broke year-on-year comparison.
             let clean = str
                 .replace(/\b\d{6}\b/g, '')
-                .replace(/\b(NEAR|OPP|OPPOSITE|STREET|ROAD|MARG|CAMPUS|NCT|DIST|DISTRICT|CANNAUGHT PLACE|BABA KHARAK SINGH)\b.*$/i, '')
+                .replace(/([A-Z0-9])-\s+(?=[A-Z0-9])/gi, '$1-')
+                // Address tails only. DIST/DISTRICT used to be in this list, which
+                // truncated "District Hospital, ..." to nothing and left 2,008 rows
+                // with a blank college name.
+                .replace(/\b(NEAR|OPP|OPPOSITE|STREET|ROAD|MARG|CAMPUS|NCT|CANNAUGHT PLACE|BABA KHARAK SINGH|O\/O|OFFICE OF|MEDICAL SUPERINTENDENT)\b.*$/i, '')
                 .replace(/\.+/g, '.')
                 .replace(/\s+/g, ' ')
                 .replace(/\s*,\s*/g, ', ')
                 .trim();
 
-            const segments = [...new Set(clean.split(',').map(s => s.trim()).filter(Boolean))];
-            let coreName = segments.slice(0, 2).join(', ');
+            let segments = [...new Set(clean.split(',').map(s => s.trim()).filter(Boolean))];
+            if (!segments.length) segments = [str.trim()];
+            let coreName = segments.slice(0, 2).join(', ') || 'Unknown institute';
 
             coreName = coreName
                 .replace(/\bDR\.?\b/gi, 'Dr.')
@@ -743,7 +748,7 @@
 
             const words = coreName.split(' ').filter(w => w.length > 2 && !['AND','FOR','THE','OF'].includes(w.toUpperCase()));
             const acronym = words.length >= 2 ? words.map(w => w[0].toUpperCase()).join('') : '';
-            return `${coreName}${acronym ? ` [${acronym}]` : ''}${pinCode ? ` (${pinCode})` : ''}`;
+            return `${coreName}${acronym ? ` [${acronym}]` : ''}`;
         }
 
       // 🩺 ULTRA-ROBUST COURSE NORMALIZER
@@ -939,7 +944,33 @@ const COURSE_DICTIONARY = [
     { pattern: /ORTHODONT/i, standard: 'MDS (Orthodontics)' },
     { pattern: /PEDODONT/i, standard: 'MDS (Pedodontics)' },
     { pattern: /ORAL & MAXILLOFACIAL/i, standard: 'MDS (Oral & Maxillofacial Surgery)' },
-    { pattern: /PUBLIC HEALTH DENTISTRY/i, standard: 'MDS (Public Health Dentistry)' }
+    { pattern: /PUBLIC HEALTH DENTISTRY/i, standard: 'MDS (Public Health Dentistry)' },
+
+    // -------------------------------------------------------------
+    // PDF WORD-SPLIT VARIANTS - content audit, 14 Dec 2026
+    // These fell through to the fallback and appeared as separate,
+    // unreadable options in the Course dropdown.
+    // -------------------------------------------------------------
+    { pattern: /M\.?D\.?\s*\(?\s*ANAESTHESIO\s*LOGY/i, standard: 'MD (Anaesthesiology)' },
+    { pattern: /M\.?S\.?\s*\(?\s*OPHTHALMOL\s*OGY/i, standard: 'MS (Ophthalmology)' },
+    { pattern: /M\.?D\.?\s*\(?\s*TROPICA\s*L\s*MEDICIN\s*E/i, standard: 'MD (Tropical Medicine)' },
+    { pattern: /M\.?D\.?\s*GERIATRI\s*C\s*S/i, standard: 'MD (Geriatric Medicine)' },
+    { pattern: /M\.?D\.?\s*IN\s*NUCLEAR\s*MEDICIN\s*E/i, standard: 'MD (Nuclear Medicine)' },
+    { pattern: /\(NBEMS\)\s*NUCLEAR\s*MEDICIN\s*E/i, standard: '(NBEMS) Nuclear Medicine' },
+    { pattern: /\(NBEMS\)\s*RESPIRATOR\s*Y\s*MEDICIN\s*E/i, standard: '(NBEMS) Respiratory Medicine' },
+    { pattern: /\(NBEMS\)\s*FAMILY\s*MEDICIN\s*E/i, standard: '(NBEMS-Diploma) Family Medicine' },
+    { pattern: /M\.?D\.?\s*\(?\s*FAMILY\s*MEDICIN\s*E/i, standard: 'MD (Family Medicine)' },
+
+    // -------------------------------------------------------------
+    // OTORHINOLARYNGOLOGY - one subject, four spellings
+    // -------------------------------------------------------------
+    { pattern: /^ENT$|^E\.N\.T\.?$/i, standard: 'MS (Otorhinolaryngology)' },
+    { pattern: /^OTORHINOLARYNGOLOGY(\s*\(ENT\))?$/i, standard: 'MS (Otorhinolaryngology)' },
+    { pattern: /M\.?S\.?\s*\(?\s*E\.?N\.?T\.?/i, standard: 'MS (Otorhinolaryngology)' },
+
+    // Bare course names from the INI-CET lists
+    { pattern: /^NUCLEAR\s*MEDICINE$/i, standard: 'MD (Nuclear Medicine)' },
+
 ];
 
 function normalizeCourseName(raw) {
@@ -948,6 +979,10 @@ function normalizeCourseName(raw) {
 
     // 🚀 STEP 1: OCR SPACE-COLLAPSER (Fixes broken words from PDF extraction)
     let cleaned = str
+        // "M.D." and "M.S." are written both ways in the source PDFs; without
+        // this the dictionary misses them and they survive as separate options.
+        .replace(/\bM\.\s*D\.?\b/gi, 'MD')
+        .replace(/\bM\.\s*S\.?\b/gi, 'MS')
         .replace(/OPHTHA?\s*L\s*MOLO?\s*G\s*Y?/gi, 'OPHTHALMOLOGY')
         .replace(/ANAEST?\s*H?\s*ESIOL?\s*O?\s*G\s*Y?/gi, 'ANAESTHESIOLOGY')
         .replace(/RADIO\s*-\s*DIAGNOS\s*I?\s*S?/gi, 'RADIODIAGNOSIS')
@@ -975,31 +1010,47 @@ function normalizeCourseName(raw) {
     }
 
     // STEP 3: CLEAN FALLBACK
-    return str
+    // Use the collapsed string, and restore the acronyms AFTER title-casing
+    // (title-casing used to turn "MD" into "Md.").
+    return cleaned
         .replace(/\s+/g, ' ')
-        .replace(/\bM\.?D\.?\b/gi, 'MD')
-        .replace(/\bM\.?S\.?\b/gi, 'MS')
-        .replace(/\bD\.?N\.?B\.?\b/gi, 'DNB')
-        .replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase());
+        .replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase())
+        .replace(/\bM\.?\s*D\.?\b/gi, 'MD')
+        .replace(/\bM\.?\s*S\.?\b/gi, 'MS')
+        .replace(/\bD\.?\s*N\.?\s*B\.?\b/gi, 'DNB')
+        .replace(/\b(MD|MS|DNB)\.\s/g, '$1 ');
 }
+        // Unreserved seats arrive under three labels depending on the source PDF and
+        // year: Open, General and UR. They are the same category, and keeping them
+        // apart hid 13,874 rows from anyone who filtered on Open.
+        function normalizeCategory(raw) {
+            if (!raw) return '';
+            const s = String(raw).trim();
+            if (/^(OPEN|GENERAL|UR|UNRESERVED)$/i.test(s)) return 'Open';
+            return s;
+        }
+
         const QUOTA_DICTIONARY = [
             { pattern: /INI-?CET.*INSTITUTIONAL|AIIMS.*INTERNAL|INSTITUTIONAL.*PREFERENCE/i, standard: 'INI-CET (Institutional / Internal Quota)' },
             { pattern: /JIPMER.*INTERNAL|JIPMER.*QUOTA/i, standard: 'INI-CET (JIPMER Internal Quota)' },
             { pattern: /NIMHANS.*DOMICILE|KARNATAKA.*DOMICILE/i, standard: 'INI-CET (NIMHANS Domicile Quota)' },
-            { pattern: /RURAL AREA SERVICE|RAS/i, standard: 'INI-CET (Rural Area Service - RAS Quota)' },
+            { pattern: /RURAL\s*AREA\s*SERVICE|\bRAS\b/i, standard: 'INI-CET (Rural Area Service - RAS Quota)' },
             { pattern: /INI-?CET.*OPEN|INI-?CET.*GENERAL/i, standard: 'INI-CET (Open Seat Quota)' },
             { pattern: /^INI-?CET Quota$/i, standard: 'INI-CET Open Quota' },
             { pattern: /^AI$|^ALL INDIA$/i, standard: 'All India Quota (AIQ)' },
             { pattern: /^AM$|ALIGARH MUSLIM/i, standard: 'Aligarh Muslim University (AMU) Quota' },
             { pattern: /^BH$|BANARAS HINDU/i, standard: 'Banaras Hindu University (BHU) Quota' },
-            { pattern: /^DU$|DELHI UNIVERSITY/i, standard: 'Delhi University (DU) Quota' },
-            { pattern: /^IP$|IP UNIVERSITY/i, standard: 'IP University (IPU) Quota' },
+            { pattern: /^DU$|DELHI\s*UNIVERSIT\s*Y/i, standard: 'Delhi University (DU) Quota' },
+            { pattern: /^IP$|IP\s*UNIVERSIT\s*Y/i, standard: 'IP University (IPU) Quota' },
             { pattern: /^AF$|ARMED FORCES/i, standard: 'Armed Forces Medical Services (AFMS)' },
             { pattern: /^JM$|JAIN MINORITY/i, standard: 'Jain Minority Quota' },
             { pattern: /^MM$|MUSLIM MINORITY/i, standard: 'Muslim Minority Quota' },
             { pattern: /^NR$|NON-?\s*RESIDENT/i, standard: 'Non-Resident Indian (NRI) Quota' },
-            { pattern: /^PS$|MANAGEMENT|PAID SEAT/i, standard: 'Management / Paid Seats Quota' },
+            { pattern: /^PS$|MANAGE\s*MENT|PAI\s*D\s*SEAT/i, standard: 'Management / Paid Seats Quota' },
             { pattern: /SELF-?\s*FINANCE/i, standard: 'Self-Financed Merit Quota' },
+            // "AD" is the label NEET PG 2024 Round 3 used for the same DNB seats that
+            // every other round files under DNB Quota (verified row by row).
+            { pattern: /^AD$/i, standard: 'DNB Quota' },
             { pattern: /^DNB/i, standard: 'DNB Quota' }
         ];
 
@@ -1101,6 +1152,7 @@ function normalizeCourseName(raw) {
                 ...item,
                 Year: String(item.Year ?? ''),
                 Round: String(item.Round ?? ''),
+                Allotted_Category: normalizeCategory(item.Allotted_Category),
                 Display_Institute: getCanonicalCollegeIdentity(item.Allotted_Institute),
                 Display_Course: normalizeCourseName(item.Course),
                 Display_Quota: normalizeQuotaName(item.Allotted_Quota)
