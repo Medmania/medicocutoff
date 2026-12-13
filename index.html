@@ -1027,6 +1027,11 @@ function normalizeCourseName(raw) {
             if (!raw) return '';
             const s = String(raw).trim();
             if (/^(OPEN|GENERAL|UR|UNRESERVED)$/i.test(s)) return 'Open';
+            // Institute-locked quotas, not separate reservations: IP is AIIMS
+            // institutional preference, INST is JIPMER's. A candidate can only
+            // claim them at the institute they took their MBBS from.
+            if (/^IP$/i.test(s)) return 'Institutional Preference (IP)';
+            if (/^INST$/i.test(s)) return 'Institute Quota (INST)';
             return s;
         }
 
