@@ -44,6 +44,10 @@ jobs:
           ls -la _site | head -20
 
       - uses: actions/configure-pages@v5
+        with:
+          # Try to switch the repo's Pages source to "GitHub Actions" if it is
+          # still on the legacy builder.
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
