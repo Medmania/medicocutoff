@@ -98,7 +98,42 @@ def read_legend(doc):
     return legend
 
 
+# Two layouts appear in these PDFs:
+#   multi-round (16 cols): SNo-less, Rank, then Round 1 / Round 2 / Round 3 blocks
+#   single-round (8 cols): SNo, Rank, Quota, Institute, Course, Allotted Category,
+#                          Candidate Category, Remarks
 ROUND_COLUMNS = {1: (1, 2, 3, None), 2: (5, 6, 7, None), 3: (9, 10, 11, 12)}
+SINGLE_ROUND_COLUMNS = (2, 3, 4, 5)
+
+
+def detect_layout(doc):
+    """8 columns means a single-round allotment list, 16 means the cumulative one."""
+    for pno in range(min(6, doc.page_count)):
+        for cells in page_rows(doc[pno]):
+            if len(cells) == 8 and cells[0].strip().lower() != 'sno':
+                return 'single'
+            if len(cells) == 16 and cells[0].strip().isdigit():
+                return 'multi'
+    return 'multi'
+
+
+def extract_single(doc):
+    qi, ii, ci, ki = SINGLE_ROUND_COLUMNS
+    records, skipped = [], 0
+    for pno in range(doc.page_count):
+        for cells in page_rows(doc[pno]):
+            if len(cells) != 8:
+                continue
+            rank = cells[1].replace(' ', '')
+            if not rank.isdigit():
+                continue
+            if cells[qi] in ('-', '') or not cells[ii] or not cells[ci]:
+                skipped += 1
+                continue
+            records.append({'rank': int(rank), 'quota': cells[qi].strip(),
+                            'institute': cells[ii].strip(), 'course': cells[ci].strip(),
+                            'category': cells[ki].strip()})
+    return records, skipped
 
 
 def extract(doc, round_no, legend):
@@ -163,7 +198,13 @@ def main():
 
     doc = pymupdf.open(a.pdf)
     legend = read_legend(doc)
-    records, skipped = extract(doc, a.round, legend)
+    layout = detect_layout(doc)
+    if layout == 'single':
+        records, skipped = extract_single(doc)
+        print(f'  layout: single-round allotment list (this PDF is Round {a.round} only)')
+    else:
+        records, skipped = extract(doc, a.round, legend)
+        print('  layout: cumulative list with Round 1 / 2 / 3 columns')
     rows = aggregate(records, a.exam, a.year, f'Round {a.round}')
 
     print(f'{a.pdf}: {doc.page_count} pages, legend entries {len(legend)}')
