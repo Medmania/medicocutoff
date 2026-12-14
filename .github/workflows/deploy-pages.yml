@@ -56,5 +56,11 @@ jobs:
         with:
           path: _site
 
+      # deploy-pages occasionally cannot see an artifact that was uploaded
+      # seconds earlier ("Found 0 artifact(s)") - the artifact API is briefly
+      # behind. A short pause avoids the retry.
+      - name: Let the artifact settle
+        run: sleep 15
+
       - id: deployment
         uses: actions/deploy-pages@v4
