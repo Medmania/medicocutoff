@@ -175,6 +175,8 @@ def aggregate(records, exam, year, round_label):
     for r in records:
         groups[(r['quota'], r['institute'], r['course'], r['category'])].append(r['rank'])
     return [{
+        # Exam / Year / Round are implied by the filename; build-index.js reads
+        # them from there, which keeps every row ~40 bytes smaller.
         'Exam': exam, 'Year': str(year), 'Round': round_label,
         'Allotted_Quota': k[0], 'Allotted_Institute': k[1], 'Course': k[2],
         'Allotted_Category': k[3],

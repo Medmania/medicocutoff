@@ -17,6 +17,28 @@ OUT = os.path.join(ROOT, 'colleges')
 def esc(t):
     return html.escape(str(t if t is not None else ''), quote=True)
 
+ROUND_NAMES = {
+    'STRAY ROUND': 'Stray Round',
+    'SPECIAL STRAY ROUND': 'Special Stray Round',
+    'MOPUP ROUND': 'Mop-up Round',
+    'MOCK ROUND': 'Mock Round',
+    'OPEN ROUND': 'Open Round',
+}
+
+
+def file_meta(fname):
+    """Exam / year / round come from the filename - they are not stored per row."""
+    base = fname[:-5]
+    if base.startswith('INICET_'):
+        m = re.match(r'INICET_(\d{4})_([A-Z]+)_(.+)$', base)
+        exam, year, rest = 'INI-CET', f'{m.group(1)} ({m.group(2).capitalize()})', m.group(3)
+    else:
+        m = re.match(r'NEETPG_(\d{4})_(.+)$', base)
+        exam, year, rest = 'NEET PG', m.group(1), m.group(2)
+    words = rest.replace('_', ' ')
+    return exam, year, ROUND_NAMES.get(words, re.sub(r'^ROUND\s*(\d)$', r'Round \1', words))
+
+
 def norm(name):
     return re.sub(r'[^a-z0-9]', '', str(name).lower())
 
@@ -114,8 +136,10 @@ def main():
     groups = collections.defaultdict(list)      # norm name -> rows
     display = {}                                # norm name -> best display string
     for f in files:
+        exam, year, rnd = file_meta(f)
         rows = json.load(open(os.path.join(ROOT, f), encoding='utf-8'))
         for r in rows:
+            r['Exam'], r['Year'], r['Round'] = exam, year, rnd
             k = norm(r['Allotted_Institute'])
             groups[k].append(r)
             name = r['Allotted_Institute'].strip()

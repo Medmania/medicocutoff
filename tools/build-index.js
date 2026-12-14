@@ -26,6 +26,33 @@ const { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, no
 
 const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
 
+// Exam / year / round live in the filename, not on every row.
+function parseFileName(file) {
+  const base = file.replace(/\.json$/, '');
+  let exam, year, rest;
+  if (base.startsWith('INICET_')) {
+    const m = base.match(/^INICET_(\d{4})_([A-Z]+)_(.+)$/);
+    exam = 'INI-CET';
+    year = `${m[1]} (${m[2].charAt(0)}${m[2].slice(1).toLowerCase()})`;
+    rest = m[3];
+  } else {
+    const m = base.match(/^NEETPG_(\d{4})_(.+)$/);
+    exam = 'NEET PG';
+    year = m[1];
+    rest = m[2];
+  }
+  const words = rest.replace(/_/g, ' ');
+  const named = {
+    'STRAY ROUND': 'Stray Round',
+    'SPECIAL STRAY ROUND': 'Special Stray Round',
+    'MOPUP ROUND': 'Mop-up Round',
+    'MOCK ROUND': 'Mock Round',
+    'OPEN ROUND': 'Open Round',
+  };
+  const round = named[words] || words.replace(/^ROUND\s*(\d)$/, 'Round $1');
+  return { exam, year, round };
+}
+
 const exams = new Set(), years = new Set(), rounds = new Set();
 const quotas = new Set(), categories = new Set(), institutes = new Set(), courses = new Set();
 const fileMeta = [];
@@ -37,12 +64,10 @@ for (const file of files) {
     console.warn(`skip ${file}: not a non-empty array`);
     continue;
   }
-  const seen = new Set();
+  const meta = parseFileName(file);
+  const seen = new Set([`${meta.exam}|${meta.year}|${meta.round}`]);
   for (const r of rows) {
-    const exam = String(r.Exam || 'NEET PG').trim();
-    const year = String(r.Year || '').trim();
-    const round = String(r.Round || '').trim();
-    seen.add(`${exam}|${year}|${round}`);
+    const { exam, year, round } = meta;
     exams.add(exam); years.add(year); rounds.add(round);
     if (r.Allotted_Quota) quotas.add(normalizeQuotaName(r.Allotted_Quota));
     if (r.Allotted_Category) categories.add(normalizeCategory(r.Allotted_Category));
@@ -51,11 +76,7 @@ for (const file of files) {
     const crs = normalizeCourseName(r.Course);
     if (crs) courses.add(crs);
   }
-  if (seen.size !== 1) {
-    console.warn(`skip ${file}: mixes ${seen.size} exam/year/round combinations — split it first`);
-    continue;
-  }
-  const [exam, year, round] = [...seen][0].split('|');
+  const { exam, year, round } = meta;
   // Per-file option lists, so the dropdowns can show only what this exam actually has.
   const fileQuotas = [...new Set(rows.map(r => r.Allotted_Quota ? normalizeQuotaName(r.Allotted_Quota) : null).filter(Boolean))].sort();
   const fileCategories = [...new Set(rows.map(r => r.Allotted_Category ? normalizeCategory(r.Allotted_Category) : null).filter(Boolean))].sort();

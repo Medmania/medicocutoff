@@ -1275,11 +1275,14 @@ function normalizeCourseName(raw) {
         };
 
         // ---------- loading ----------
-        function decorateRow(item) {
+        function decorateRow(item, meta) {
+            // Exam / Year / Round are no longer stored on every row - they are the
+            // same for a whole file, so they come from data_index.json instead.
             return {
                 ...item,
-                Year: String(item.Year ?? ''),
-                Round: String(item.Round ?? ''),
+                Exam: (meta && meta.exam) || item.Exam || 'NEET PG',
+                Year: String((meta && meta.year) ?? item.Year ?? ''),
+                Round: String((meta && meta.round) ?? item.Round ?? ''),
                 Allotted_Category: normalizeCategory(item.Allotted_Category),
                 Display_Institute: getCanonicalCollegeIdentity(item.Allotted_Institute),
                 Display_Course: normalizeCourseName(item.Course),
@@ -1301,7 +1304,7 @@ function normalizeCourseName(raw) {
                     const res = await fetch('./' + meta.file);
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     const rows = await res.json();
-                    allData.push(...rows.map(decorateRow));
+                    allData.push(...rows.map(r => decorateRow(r, meta)));
                     loadedFiles.add(meta.file);
                     failedFiles.delete(meta.file);
                 } catch (err) {
