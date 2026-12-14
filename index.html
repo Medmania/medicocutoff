@@ -3352,7 +3352,9 @@ function normalizeCourseName(raw) {
 
         let rankPanelReady = false;
         async function ensureRankLookupReady() {
-            if (rankPanelReady) { const i = document.getElementById('rankLookupInput'); if (i) i.focus(); return; }
+            // No autofocus: opening the tab used to throw the number pad up over
+            // the panel before you had a chance to look at it.
+            if (rankPanelReady) return;
             rankPanelReady = true;
             const scope = document.getElementById('rankLookupScope');
             const result = document.getElementById('rankLookupResult');
@@ -3374,8 +3376,6 @@ function normalizeCourseName(raw) {
                 rankLookupBuild(true);
                 roundEl.value = pick.round;
                 rankLookupSelect();
-
-                document.getElementById('rankLookupInput').focus();
             } catch (err) {
                 scope.textContent = 'Could not load the rank index.';
             }
