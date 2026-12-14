@@ -29,6 +29,12 @@ jobs:
       - name: Check the stylesheet is complete
         run: node tools/check-css.js
 
+      # Runs the app's own normalisers over every row of every file and fails if
+      # a college, course, quota or category would display something the index
+      # does not know, or if the numbers disagree with the rank data.
+      - name: Audit the data
+        run: node tools/audit.js
+
       - name: Stage the site
         run: |
           mkdir -p _site
