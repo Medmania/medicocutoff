@@ -7,7 +7,7 @@
  * Bump VERSION when index.html or styles.css change, so installed copies pick
  * up the new shell instead of serving a stale page forever.
  */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const SHELL_CACHE = 'medicocutoff-shell-' + VERSION;
 const DATA_CACHE = 'medicocutoff-data-' + VERSION;
 
