@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""8) Static per-college pages for search traffic.
+
+One page per college: "MAMC Cutoff 2022-2026 - Opening & Closing Ranks".
+Students search "<college> cutoff <year>", which the single-page app cannot
+answer because its content is all client-rendered.
+
+The deploy is already ~63 MB, so only the biggest colleges are generated. Raise
+--limit when the payload allows.
+"""
+import json, os, re, sys, html, collections, argparse
+
+ROOT = '/scratch/work/deploy'
+SITE = 'https://medmania.github.io/medicocutoff'
+OUT = os.path.join(ROOT, 'colleges')
+
+def esc(t):
+    return html.escape(str(t if t is not None else ''), quote=True)
+
+def norm(name):
+    return re.sub(r'[^a-z0-9]', '', str(name).lower())
+
+def pretty_name(raw):
+    """The PDFs repeat the college name inside the institute string
+    ('Maulana Azad Medical College,Maulana Azad Medical College, Delhi (NCT)'),
+    so repeated comma-segments are dropped and all-caps names are title-cased."""
+    parts = [p.strip() for p in str(raw).split(',') if p.strip()]
+    out, seen_lower = [], set()
+    for p in parts:
+        key = p.lower()
+        if key in seen_lower:
+            continue
+        seen_lower.add(key)
+        out.append(p)
+    name = ', '.join(out)
+    if name.isupper():
+        name = name.title()
+        # Title-casing breaks these, and they are the words students search for.
+        for wrong, right in (('Aiims', 'AIIMS'), ('Jipmer', 'JIPMER'), ('Pgimer', 'PGIMER'),
+                             ('Ipgmer', 'IPGMER'), ('Sctimst', 'SCTIMST'), ('Nimhans', 'NIMHANS'),
+                             ('Sgpgi', 'SGPGI'), ('Mamc', 'MAMC'), ('Vmmc', 'VMMC'), ('Lhmc', 'LHMC'),
+                             ('Ucms', 'UCMS'), ('Afmc', 'AFMC'), ('Esic', 'ESIC'), ('Kgmu', 'KGMU'),
+                             ('Bhu', 'BHU'), ('Amu', 'AMU'), ('Dnb', 'DNB'), ('Nbe', 'NBE'),
+                             ('Igims', 'IGIMS'), ('Rims', 'RIMS'), ('Gmc', 'GMC'), ('Sms', 'SMS')):
+            name = re.sub(r'\b' + wrong + r'\b', right, name)
+    return name
+
+
+def slugify(name, seen):
+    s = re.sub(r'[^a-z0-9]+', '-', str(name).lower()).strip('-')
+    s = s[:60].strip('-') or 'college'
+    base = s
+    n = 2
+    while s in seen:
+        s = f'{base}-{n}'
+        n += 1
+    seen.add(s)
+    return s
+
+def page_shell(title, description, canonical, body, jsonld=''):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="article">
+<style>
+*{{box-sizing:border-box}}body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.5}}
+.wrap{{max-width:960px;margin:0 auto;padding:20px 16px 48px}}
+header{{background:linear-gradient(135deg,#020617,#1e1b4b);color:#fff;padding:22px 16px}}
+header .wrap{{padding:0;max-width:960px}}
+a{{color:#4f46e5}}h1{{font-size:1.5rem;line-height:1.25;margin:18px 0 6px}}h2{{font-size:1.1rem;margin:26px 0 10px}}
+.sub{{color:#64748b;font-size:.9rem;margin:0 0 16px}}
+.stats{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}}
+.stat{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}}
+.stat b{{display:block;font-size:1.15rem;color:#4338ca}}
+.stat span{{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}}
+table{{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.82rem;border:1px solid #e2e8f0}}
+th{{background:#1e293b;color:#fff;text-align:left;padding:9px 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.03em}}
+td{{padding:8px;border-top:1px solid #e2e8f0;vertical-align:top}}
+tr:nth-child(even) td{{background:#f8fafc}}
+.num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
+.cta{{display:block;text-align:center;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;margin:22px 0}}
+.note{{font-size:.75rem;color:#64748b;margin-top:26px;border-top:1px solid #e2e8f0;padding-top:14px}}
+.scroll{{overflow-x:auto}}
+@media(max-width:600px){{.stats{{grid-template-columns:1fr 1fr}}table{{font-size:.75rem}}th,td{{padding:6px 5px}}}}
+</style>
+{jsonld}
+</head>
+<body>
+<header><div class="wrap"><a href="{SITE}/" style="color:#a5b4fc;text-decoration:none;font-weight:700;font-size:.9rem">← MedicoCutoff</a></div></header>
+<div class="wrap">
+{body}
+<p class="note">Unofficial student reference. Built from the official MCC and AIIMS allotment PDFs; verify against the original notification before relying on it.
+<a href="{SITE}/">Search every college, course and round →</a></p>
+</div>
+</body>
+</html>
+"""
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--limit', type=int, default=100)
+    ap.add_argument('--max-rows', type=int, default=150,
+                    help='rows shown per page, newest first (keeps the payload small)')
+    args = ap.parse_args()
+
+    files = sorted(f for f in os.listdir(ROOT) if f.startswith(('NEETPG_', 'INICET_')) and f.endswith('.json'))
+    groups = collections.defaultdict(list)      # norm name -> rows
+    display = {}                                # norm name -> best display string
+    for f in files:
+        rows = json.load(open(os.path.join(ROOT, f), encoding='utf-8'))
+        for r in rows:
+            k = norm(r['Allotted_Institute'])
+            groups[k].append(r)
+            name = r['Allotted_Institute'].strip()
+            if k not in display or len(name) < len(display[k]):
+                display[k] = name
+
+    ranked = sorted(groups.items(), key=lambda kv: -sum(r.get('Total_Seats') or 0 for r in kv[1]))[:args.limit]
+
+    os.makedirs(OUT, exist_ok=True)
+    seen = set()
+    made = []
+    for k, rows in ranked:
+        name = pretty_name(display[k])
+        slug = slugify(name, seen)
+        rows = sorted(rows, key=lambda r: (-int(str(r['Year'])[:4]), str(r['Round']), str(r['Course']), str(r['Allotted_Category'])))
+        shown = rows[:args.max_rows]
+        seats = sum(r.get('Total_Seats') or 0 for r in rows)
+        best = min((r['Closing_Rank'] for r in rows if r.get('Closing_Rank')), default=None)
+        years = sorted({str(r['Year']) for r in rows})
+        rounds = len({(r['Exam'], r['Year'], r['Round']) for r in rows})
+
+        title = f"{name} Cutoff {years[0]}–{years[-1]} — Opening & Closing Ranks"
+        desc = (f"{name}: {len(rows)} cutoff entries across {rounds} rounds, {years[0]} to {years[-1]}. "
+                f"Opening and closing ranks by course, quota and category"
+                + (f", best closing rank {best:,}" if best else "") + ".")
+
+        body = f"""<h1>{esc(name)} — Cutoffs</h1>
+<p class="sub">NEET PG and INI-CET seat allotment results, {esc(years[0])} to {esc(years[-1])}. Opening and closing All India ranks by course, quota and category.</p>
+<div class="stats">
+  <div class="stat"><b>{len(rows)}</b><span>Cutoff rows</span></div>
+  <div class="stat"><b>{seats:,}</b><span>Seats</span></div>
+  <div class="stat"><b>{best:,}</b><span>Best closing rank</span></div>
+</div>
+<h2>Every round at {esc(name)}</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Year</th><th>Round</th><th>Course</th><th>Quota</th><th>Category</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Seats</th></tr></thead>
+<tbody>
+{''.join(f'<tr><td>{esc(r["Year"])}</td><td>{esc(r["Round"])}</td><td>{esc(r["Course"])}</td><td>{esc(r["Allotted_Quota"])}</td><td>{esc(r["Allotted_Category"])}</td><td class="num">{r["Opening_Rank"]:,}</td><td class="num">{r["Closing_Rank"]:,}</td><td class="num">{r["Total_Seats"]}</td></tr>' for r in shown)}
+</tbody></table>
+</div>
+{'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. Use the search below for the rest.</p>' if len(rows) > len(shown) else ''}
+<a class="cta" href="{SITE}/?q={esc(name)}">Search this college by rank, quota and category →</a>"""
+
+        jsonld = ('<script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org", "@type": "Dataset",
+            "name": f"{name} NEET PG cutoffs",
+            "description": desc,
+            "url": f"{SITE}/colleges/{slug}.html",
+            "creator": {"@type": "Organization", "name": "MedicoCutoff"},
+        }) + '</script>')
+
+        out = page_shell(title, desc, f'{SITE}/colleges/{slug}.html', body, jsonld)
+        out = re.sub(r'>\s+<', '><', out)
+        with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8') as fh:
+            fh.write(out)
+        made.append((slug, name, len(rows), seats))
+
+    # index of the generated pages
+    items = '\n'.join(
+        f'<li><a href="{s}.html">{esc(n)}</a> <span style="color:#64748b;font-size:.8rem">— {c} rows, {t:,} seats</span></li>'
+        for s, n, c, t in sorted(made, key=lambda x: x[1].lower()))
+    idx_body = f"""<h1>Colleges</h1>
+<p class="sub">Cutoff pages for the {len(made)} colleges with the most seats. Use the search on the <a href="{SITE}/">main page</a> for anything not listed here.</p>
+<ul style="line-height:1.9">{items}</ul>"""
+    with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(page_shell('NEET PG & INI-CET College Cutoffs',
+                            f'Cutoff pages for {len(made)} medical colleges: opening and closing ranks by course, quota and category.',
+                            f'{SITE}/colleges/', idx_body))
+
+    # sitemap
+    urls = [f'{SITE}/', f'{SITE}/colleges/'] + [f'{SITE}/colleges/{s}.html' for s, _, _, _ in made]
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            fh.write(f'  <url><loc>{u}</loc><changefreq>weekly</changefreq></url>\n')
+        fh.write('</urlset>\n')
+
+    total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
+    print(f'{len(made)} college pages + index, {total/1e6:.2f} MB, sitemap with {len(urls)} urls')
+    print('largest:', made[0][1][:60] if made else '-')
+
+if __name__ == '__main__':
+    main()

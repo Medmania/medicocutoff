@@ -6,6 +6,7 @@
     <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
     <meta name="description" content="Search 1,70,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
     <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://medmania.github.io/medicocutoff/">
 
@@ -51,6 +52,13 @@
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Data loading progress -->
+    <div id="loadProgress" class="fixed top-0 left-0 right-0 h-1 bg-slate-200 z-[90] hidden" aria-hidden="true">
+        <div id="loadProgressBar" class="h-full bg-indigo-500 transition-all duration-200" style="width:0%"></div>
+    </div>
+
+    <!-- Skip to content for keyboard and screen-reader users -->
 
     <!-- ==================== HEADER ==================== -->
     <!-- ==================== HEADER (Redesigned with Medical Elements & Mobile Optimization) ==================== -->
@@ -351,7 +359,7 @@
 
         <!-- Results Table -->
         <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-200">
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto hidden md:block">
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
                         <tr>
@@ -370,6 +378,9 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Mobile card list (the table is hidden below md) -->
+            <div id="cardList" class="md:hidden divide-y divide-slate-200"></div>
 
             <!-- Pagination -->
             <div id="pager" class="hidden border-t border-slate-200 bg-slate-50 px-4 py-3">
@@ -1202,6 +1213,41 @@ function normalizeCourseName(raw) {
         const ensureRazorpay = () => (window.Razorpay ? Promise.resolve() : loadScript('https://checkout.razorpay.com/v1/checkout.js'));
         const ensureChart = () => (window.Chart ? Promise.resolve() : loadScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'));
 
+        // Students search by the name they know: 'Mumbai', 'Bangalore', 'Calcutta'.
+        // The PDFs use the older spellings, so each term is expanded with its aliases.
+        const CITY_ALIASES = {
+            mumbai: ['bombay'], bombay: ['mumbai'],
+            kolkata: ['calcutta'], calcutta: ['kolkata'],
+            chennai: ['madras'], madras: ['chennai'],
+            bengaluru: ['bangalore'], bangalore: ['bengaluru'],
+            pune: ['poona'], poona: ['pune'],
+            vadodara: ['baroda'], baroda: ['vadodara'],
+            thiruvananthapuram: ['trivandrum'], trivandrum: ['thiruvananthapuram'],
+            kochi: ['cochin'], cochin: ['kochi'],
+            kozhikode: ['calicut'], calicut: ['kozhikode'],
+            varanasi: ['banaras', 'kashi'], banaras: ['varanasi'], kashi: ['varanasi'],
+            mysuru: ['mysore'], mysore: ['mysuru'],
+            mangaluru: ['mangalore'], mangalore: ['mangaluru'],
+            puducherry: ['pondicherry'], pondicherry: ['puducherry'],
+            gurugram: ['gurgaon'], gurgaon: ['gurugram'],
+            prayagraj: ['allahabad'], allahabad: ['prayagraj'],
+            visakhapatnam: ['vizag'], vizag: ['visakhapatnam'],
+            tiruchirappalli: ['trichy'], trichy: ['tiruchirappalli'],
+            delhi: ['new delhi'], 'new delhi': ['delhi'],
+        };
+
+        function searchTermsFor(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) return [];
+            const terms = [q];
+            for (const key of Object.keys(CITY_ALIASES)) {
+                if (q.includes(key)) {
+                    for (const alt of CITY_ALIASES[key]) terms.push(q.split(key).join(alt));
+                }
+            }
+            return terms;
+        }
+
         function setStatus(message) {
             if (resultsCount) resultsCount.innerText = message;
         }
@@ -1271,8 +1317,29 @@ function normalizeCourseName(raw) {
         async function ensureFiles(metas) {
             const pending = metas.filter(m => !loadedFiles.has(m.file));
             if (!pending.length) return;
-            setStatus('Loading ' + pending.length + ' data file' + (pending.length > 1 ? 's' : '') + '...');
-            await Promise.all(pending.map(fetchCutoffFile));
+
+            const total = pending.length;
+            let done = 0;
+            const bar = document.getElementById('loadProgress');
+            const fill = document.getElementById('loadProgressBar');
+            if (bar) bar.classList.remove('hidden');
+
+            const tick = () => {
+                if (fill) fill.style.width = Math.round((done / total) * 100) + '%';
+                setStatus('Loading data ' + done + '/' + total + ' files…');
+            };
+            tick();
+
+            await Promise.all(pending.map(async m => {
+                await fetchCutoffFile(m);
+                done += 1;
+                tick();
+            }));
+
+            if (bar) {
+                if (fill) fill.style.width = '100%';
+                setTimeout(() => { bar.classList.add('hidden'); if (fill) fill.style.width = '0%'; }, 450);
+            }
         }
 
         function sortCourses(list) {
@@ -2082,6 +2149,7 @@ function normalizeCourseName(raw) {
 
             const userRank = parseInt(rankInput.value);
             const searchVal = searchInput.value.toLowerCase().trim();
+            const searchTerms = searchTermsFor(searchVal);
             const selectedExam = examFilter.value;
             const selectedYear = yearFilter.value;
             const selectedRound = roundFilter.value;
@@ -2092,11 +2160,11 @@ function normalizeCourseName(raw) {
             const filtered = allData.filter(item => {
                 const matchesRank = isNaN(userRank) || (item.Closing_Rank && userRank <= item.Closing_Rank);
 
-                const matchesSearch = !searchVal ||
-                    (item.Display_Institute && item.Display_Institute.toLowerCase().includes(searchVal)) ||
-                    (item.Allotted_Institute && item.Allotted_Institute.toLowerCase().includes(searchVal)) ||
-                    (item.Display_Course && item.Display_Course.toLowerCase().includes(searchVal)) ||
-                    (item.Course && item.Course.toLowerCase().includes(searchVal));
+                const matchesSearch = !searchVal || searchTerms.some(t =>
+                    (item.Display_Institute && item.Display_Institute.toLowerCase().includes(t)) ||
+                    (item.Allotted_Institute && item.Allotted_Institute.toLowerCase().includes(t)) ||
+                    (item.Display_Course && item.Display_Course.toLowerCase().includes(t)) ||
+                    (item.Course && item.Course.toLowerCase().includes(t)));
 
                 const matchesExam = !selectedExam || String(item.Exam) === selectedExam;
                 const matchesYear = !selectedYear || String(item.Year) === selectedYear;
@@ -2215,7 +2283,7 @@ function normalizeCourseName(raw) {
                                 <div class="text-3xl">☕</div>
                                 <h4 class="font-extrabold text-xl sm:text-2xl text-slate-900">Get Subscription for ₹20 only ☕</h4>
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    Sorting through 145,000+ allotment PDF rows took dozens of late-night chais. Treat us to one canteen chai (₹20) to unlock all remaining ${hidden.toLocaleString()} cutoffs for 6 months!
+                                    Sorting through ${(dataIndex.total_rows || 173000).toLocaleString('en-IN')}+ allotment PDF rows took dozens of late-night chais. Treat us to one canteen chai (₹20) to unlock all remaining ${hidden.toLocaleString()} cutoffs for 6 months!
                                 </p>
                                 <div class="pt-2">
                                     <button onclick="triggerRazorpayPayment()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3.5 rounded-xl text-sm shadow-md active:scale-95 flex items-center justify-center gap-2 mx-auto">
@@ -2229,6 +2297,56 @@ function normalizeCourseName(raw) {
             }
 
             tableBody.innerHTML = rows;
+
+            // Same rows as cards for narrow screens.
+            const cardList = document.getElementById('cardList');
+            if (cardList) {
+                let cards = '';
+                displayData.forEach(item => {
+                    const isExactFit = !isNaN(userRank) && item.Opening_Rank && item.Closing_Rank &&
+                                       userRank >= item.Opening_Rank && userRank <= item.Closing_Rank;
+                    cards += `
+                        <div class="p-4 ${isExactFit ? 'bg-emerald-50 border-l-4 border-emerald-500' : ''}">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500">${esc(item.Exam || 'NEET PG')} · ${esc(item.Year)} · ${esc(item.Round)}</span>
+                                ${isExactFit ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">Match</span>' : ''}
+                            </div>
+                            <div class="font-bold text-slate-900 text-sm leading-snug">${esc(item.Display_Institute)}</div>
+                            <div class="text-indigo-700 text-xs font-semibold mt-0.5">${esc(item.Display_Course)}</div>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(item.Display_Quota)}</span>
+                                <span class="inline-block px-2 py-0.5 text-[11px] bg-indigo-50 text-indigo-700 rounded">${esc(item.Allotted_Category)}</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-2.5 text-center">
+                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
+                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Opening</div>
+                                    <div class="font-bold text-emerald-600 text-sm">${item.Opening_Rank ? item.Opening_Rank.toLocaleString() : '—'}</div>
+                                </div>
+                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
+                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Closing</div>
+                                    <div class="font-bold text-rose-600 text-sm">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</div>
+                                </div>
+                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
+                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Seats</div>
+                                    <div class="font-bold text-indigo-700 text-sm">${item.Total_Seats ?? '—'}</div>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                if (isPaywalled) {
+                    const hiddenCards = totalMatches - freePreviewCount;
+                    cards += `
+                        <div class="p-5 bg-slate-50 text-center">
+                            <div class="text-2xl mb-1">☕</div>
+                            <h4 class="font-extrabold text-lg text-slate-900 mb-1">Unlock all ${totalMatches.toLocaleString()} cutoffs</h4>
+                            <p class="text-xs text-slate-600 mb-3">${hiddenCards.toLocaleString()} more results are hidden. ₹20 for 6 months.</p>
+                            <button onclick="triggerRazorpayPayment()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 py-3 rounded-xl text-sm shadow-md active:scale-95">
+                                ☕ Get subscription for ₹20
+                            </button>
+                        </div>`;
+                }
+                cardList.innerHTML = cards;
+            }
             resultsCount.innerText = isPaywalled
                 ? `Showing preview (${freePreviewCount} of ${totalMatches.toLocaleString()}) — Login & Unlock for full list`
                 : `${totalMatches.toLocaleString()} results`;
@@ -2505,6 +2623,7 @@ function normalizeCourseName(raw) {
     <footer class="max-w-7xl mx-auto px-4 py-8 text-center border-t border-slate-200 mt-12">
         <p class="text-xs text-slate-500">© 2026 Medical PG Cutoff Portal. Independent & Unofficial Student Reference Tool.</p>
         <p class="text-xs text-slate-400 mt-1">
+            <a href="./colleges/" class="text-indigo-600 hover:text-indigo-800 font-semibold underline">Browse all colleges</a> ·
             Not affiliated with MCC, NBE, or AIIMS.
             <button onclick="openDisclaimerModal()" class="text-indigo-600 underline hover:text-indigo-800 font-semibold ml-1">Read Full Legal Disclaimer</button>
         </p>
