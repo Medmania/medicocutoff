@@ -1117,7 +1117,7 @@ function normalizeCourseName(raw) {
         const INDEX_FILE = 'data_index.json';
         // Counselling order, not alphabetical: a mock allocation comes before
         // Round 1 and an open round comes after the stray round.
-        const ROUND_ORDER = ['Mock Round', 'Round 1', 'Round 2', 'Round 3', 'Stray Round', 'Open Round'];
+        const ROUND_ORDER = ['Mock Round', 'Round 1', 'Round 2', 'Round 3', 'Stray Round', 'Special Stray Round', 'Open Round'];
         const sortRounds = (a, b) => {
             const ia = ROUND_ORDER.indexOf(a), ib = ROUND_ORDER.indexOf(b);
             return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
