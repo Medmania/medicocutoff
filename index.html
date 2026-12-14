@@ -188,18 +188,9 @@
                     <input type="number" aria-label="Your NEET PG or INI-CET rank" id="rankInput" placeholder="e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
                            class="w-full p-3.5 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-bold text-lg bg-indigo-50/40">
                     <p class="text-xs text-slate-500 mt-1.5">Highlights colleges within your rank range</p>
-                    <div class="mt-2.5 rounded-xl border border-indigo-200 bg-indigo-50 p-2.5">
-                        <button onclick="openRankLookup()"
-                                class="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2.5 rounded-lg text-sm shadow-sm active:scale-95 transition">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                                <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
-                            </svg>
-                            Know a rank? See what it got
-                        </button>
-                        <p class="text-[11px] text-indigo-900/70 mt-1.5 text-center leading-snug">
-                            Type any rank and see the exact college, course and quota allotted to it
-                        </p>
-                    </div>
+                    <button onclick="openRankLookup()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-900 underline">
+                        Know a rank? See what it got →
+                    </button>
                 </div>
                 <div class="md:col-span-2 relative">
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">🔍 Search College, City or Specialty</label>
@@ -218,8 +209,8 @@
                 <div id="recentSearchesList" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Filters -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <!-- Filters: the three that get changed all the time -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Exam</label>
                     <select id="examFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Exams</option></select>
@@ -228,10 +219,23 @@
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Year / Session</label>
                     <select id="yearFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Years</option></select>
                 </div>
-                <div>
+                <div class="col-span-2 sm:col-span-1">
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Round</label>
                     <select id="roundFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Rounds</option></select>
                 </div>
+            </div>
+
+            <!-- Everything else, on demand -->
+            <button type="button" id="moreFiltersToggle" onclick="toggleMoreFilters()" aria-expanded="false" aria-controls="moreFilters"
+                    class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-700 hover:text-indigo-900">
+                <svg id="moreFiltersChevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M6 9l6 6 6-6"></path>
+                </svg>
+                <span id="moreFiltersLabel">More filters</span>
+                <span id="moreFiltersCount" class="hidden bg-indigo-600 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+
+            <div id="moreFilters" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Quota</label>
                     <select id="quotaFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Quotas</option></select>
@@ -250,6 +254,9 @@
                     <div id="courseDropdown" class="hidden absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-slate-300 rounded-lg shadow-xl"></div>
                 </div>
             </div>
+
+            <!-- What is currently narrowing the results -->
+            <div id="activeFilterChips" class="hidden flex-wrap gap-2 mt-3"></div>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4 border-slate-100">
                 <span id="resultsCount" class="text-sm font-medium text-slate-600">Loading counseling datasets...</span>
@@ -1405,6 +1412,57 @@ function normalizeCourseName(raw) {
         }
 
         // The manifest shortcuts open ?exam=NEETPG / ?exam=INICET.
+        // ========== FILTER COLLAPSE ==========
+        function toggleMoreFilters(force) {
+            const box = document.getElementById('moreFilters');
+            const chevron = document.getElementById('moreFiltersChevron');
+            const toggle = document.getElementById('moreFiltersToggle');
+            if (!box) return;
+            const open = typeof force === 'boolean' ? force : box.classList.contains('hidden');
+            box.classList.toggle('hidden', !open);
+            if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : '';
+            if (toggle) toggle.setAttribute('aria-expanded', String(open));
+        }
+
+        // Count what is hidden behind the toggle, and show chips for anything active.
+        function updateActiveFilterChips() {
+            const chips = document.getElementById('activeFilterChips');
+            const countEl = document.getElementById('moreFiltersCount');
+            const labelEl = document.getElementById('moreFiltersLabel');
+            if (!chips) return;
+
+            const active = [];
+            if (quotaFilter.value) active.push({ key: 'quota', label: quotaFilter.value, clear: () => { quotaFilter.value = ''; } });
+            if (categoryFilter.value) active.push({ key: 'category', label: categoryFilter.value, clear: () => { categoryFilter.value = ''; } });
+            if (selectedCourseValue) active.push({ key: 'course', label: selectedCourseValue, clear: () => { selectedCourseValue = ''; courseInput.value = ''; } });
+
+            if (countEl) {
+                countEl.textContent = active.length;
+                countEl.classList.toggle('hidden', active.length === 0);
+            }
+            if (labelEl) labelEl.textContent = active.length ? 'Filters' : 'More filters';
+
+            if (!active.length) {
+                chips.classList.add('hidden');
+                chips.classList.remove('flex');
+                chips.innerHTML = '';
+                return;
+            }
+            chips.classList.remove('hidden');
+            chips.classList.add('flex');
+            chips.innerHTML = active.map((a, i) =>
+                `<button type="button" data-i="${i}" class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold px-2.5 py-1 rounded-full hover:bg-indigo-100">
+                    ${esc(a.label)} <span class="text-indigo-500 font-bold">×</span>
+                </button>`).join('');
+            chips.querySelectorAll('button').forEach(b => {
+                b.onclick = async () => {
+                    active[Number(b.dataset.i)].clear();
+                    updateActiveFilterChips();
+                    await filterAndRender();
+                };
+            });
+        }
+
         // ========== TABS ==========
         const TABS = ['cutoffs', 'rank', 'college', 'compare'];
         let currentTab = 'cutoffs';
@@ -1555,7 +1613,10 @@ function normalizeCourseName(raw) {
                 if (p.quota) { quotaFilter.value = p.quota; changed = true; }
                 if (p.category) { categoryFilter.value = p.category; changed = true; }
                 if (p.course) { selectedCourseValue = p.course; courseInput.value = p.course; changed = true; }
-                if (changed) await filterAndRender();
+                if (changed) {
+                    if (p.quota || p.category || p.course) toggleMoreFilters(true);
+                    await filterAndRender();
+                }
                 if (p.page > 1) { currentPage = p.page; renderTable(lastResults); syncUrl(); }
             }
         }
@@ -2269,6 +2330,7 @@ function normalizeCourseName(raw) {
             lastResults = filtered;
             currentPage = 1;
             renderTable(filtered);
+            updateActiveFilterChips();
             syncUrl();
         }
 
