@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
-    <meta name="description" content="Search 145,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
+    <meta name="description" content="Search 1,70,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://medmania.github.io/medicocutoff/">
@@ -116,7 +116,7 @@
                         <div class="flex flex-wrap gap-2 mt-3 text-[11px] font-semibold">
                             <span class="bg-slate-900/80 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                                145,000+ Verified Records
+                                <span id="recordsCount">1,73,000+</span> Verified Records
                             </span>
                             <span class="bg-slate-900/80 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full">
                                 NEET PG + INI-CET
@@ -1297,14 +1297,46 @@ function normalizeCourseName(raw) {
             if (target === currentPage) { renderTable(lastResults); return; }
             currentPage = target;
             renderTable(lastResults);
+            syncUrl();
             const table = tableBody.closest('table');
             if (table) table.scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
 
+        // The URL carries the whole view, so a filtered result can be shared:
+        // ?exam=NEETPG&year=2025&round=Round 3&quota=DNB Quota&rank=5000
         let startView = { ...DEFAULT_VIEW };
+        let pendingDeepLink = null;
+
+        function urlState() {
+            const p = new URLSearchParams(location.search);
+            return {
+                exam: p.get('exam') || '', year: p.get('year') || '', round: p.get('round') || '',
+                quota: p.get('quota') || '', category: p.get('category') || '',
+                course: p.get('course') || '', rank: p.get('rank') || '',
+                q: p.get('q') || '', page: parseInt(p.get('page') || '1', 10) || 1
+            };
+        }
+
+        function syncUrl() {
+            const p = new URLSearchParams();
+            if (examFilter.value) p.set('exam', examFilter.value);
+            if (yearFilter.value) p.set('year', yearFilter.value);
+            if (roundFilter.value) p.set('round', roundFilter.value);
+            if (quotaFilter.value) p.set('quota', quotaFilter.value);
+            if (categoryFilter.value) p.set('category', categoryFilter.value);
+            if (selectedCourseValue) p.set('course', selectedCourseValue);
+            if (rankInput.value) p.set('rank', rankInput.value);
+            if (searchInput.value.trim()) p.set('q', searchInput.value.trim());
+            if (currentPage > 1) p.set('page', currentPage);
+            const qs = p.toString();
+            try { history.replaceState(null, '', qs ? '?' + qs : location.pathname); } catch (e) { /* file:// */ }
+        }
+
         function applyStartView() {
-            const wanted = (new URLSearchParams(location.search).get('exam') || '').toUpperCase();
+            const st = urlState();
+            const wanted = st.exam.toUpperCase();
             let exam = DEFAULT_VIEW.exam, year = DEFAULT_VIEW.year, round = DEFAULT_VIEW.round;
+
             if (wanted.startsWith('INI')) {
                 exam = 'INI-CET';
                 const files = dataIndex.files
@@ -1314,14 +1346,27 @@ function normalizeCourseName(raw) {
                     year = files[files.length - 1].year;
                     round = files[files.length - 1].round;
                 }
+            } else if (wanted === 'NEET PG' || wanted === 'NEETPG') {
+                exam = 'NEET PG';
             }
+
             examFilter.value = exam;
             updateCascadingDropdowns();
-            yearFilter.value = year;
-            roundFilter.value = round;
-            startView = { exam, year, round };
-        }
 
+            // Anything the link specified wins over the default view.
+            yearFilter.value = st.year || year;
+            roundFilter.value = st.round || round;
+            quotaFilter.value = st.quota || '';
+            categoryFilter.value = st.category || '';
+            if (st.rank) rankInput.value = st.rank;
+            if (st.q) searchInput.value = st.q;
+
+            // Quota, category, course and the page can only be applied once the
+            // dropdowns are populated from the loaded data, so they wait.
+            pendingDeepLink = { quota: st.quota, category: st.category, course: st.course, page: st.page };
+
+            startView = { exam, year: yearFilter.value, round: roundFilter.value };
+        }
         async function initData() {
             try {
                 const res = await fetch('./' + INDEX_FILE);
@@ -1337,12 +1382,32 @@ function normalizeCourseName(raw) {
             allCleanColleges = dataIndex.institutes.slice();
             filteredCoursesList = sortCourses(dataIndex.courses);
 
+            // Keep the headline count honest instead of hard-coding it.
+            const countEl = document.getElementById('recordsCount');
+            if (countEl && dataIndex.total_rows) {
+                const rounded = Math.floor(dataIndex.total_rows / 1000) * 1000;
+                countEl.innerText = rounded.toLocaleString('en-IN') + '+';
+            }
+
             populateExamsDropdown();
             applyStartView();
 
             renderRecentSearches();
             if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
             await filterAndRender();
+
+            // A shared link's quota / category / course / page, now that the
+            // dropdowns exist.
+            if (pendingDeepLink) {
+                const p = pendingDeepLink;
+                pendingDeepLink = null;
+                let changed = false;
+                if (p.quota) { quotaFilter.value = p.quota; changed = true; }
+                if (p.category) { categoryFilter.value = p.category; changed = true; }
+                if (p.course) { selectedCourseValue = p.course; courseInput.value = p.course; changed = true; }
+                if (changed) await filterAndRender();
+                if (p.page > 1) { currentPage = p.page; renderTable(lastResults); syncUrl(); }
+            }
         }
 
         initData();
@@ -2064,6 +2129,7 @@ function normalizeCourseName(raw) {
             lastResults = filtered;
             currentPage = 1;
             renderTable(filtered);
+            syncUrl();
         }
 
         function renderTable(data) {
@@ -2099,13 +2165,14 @@ function normalizeCourseName(raw) {
             let isPaywalled = false;
             let pageStart = 0;
 
+            totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
+
             if (!window.userHasPaid && totalMatches > freePreviewCount) {
                 // Free preview: the first rows only, then the paywall card.
                 displayData = data.slice(0, freePreviewCount);
                 isPaywalled = true;
             } else {
                 // Paid: 100 rows a page over the whole result set.
-                totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
                 if (currentPage > totalPages) currentPage = totalPages;
                 pageStart = (currentPage - 1) * PAGE_SIZE;
                 displayData = data.slice(pageStart, pageStart + PAGE_SIZE);
@@ -2166,19 +2233,43 @@ function normalizeCourseName(raw) {
                 ? `Showing preview (${freePreviewCount} of ${totalMatches.toLocaleString()}) — Login & Unlock for full list`
                 : `${totalMatches.toLocaleString()} results`;
 
-            // Pager: only when there is more than one page of paid results.
+            // Pager: shown whenever there is more than one page, including to free
+            // users, so they can see how much they are missing.
             const pager = document.getElementById('pager');
             if (!pager) return;
-            if (isPaywalled || totalPages <= 1) {
+            if (totalPages <= 1) {
                 pager.classList.add('hidden');
                 return;
             }
             pager.classList.remove('hidden');
+
+            const input = document.getElementById('pagerInput');
+            const locked = isPaywalled;
+            if (locked) {
+                document.getElementById('pagerSummary').innerText =
+                    `Preview: first ${freePreviewCount} of ${totalMatches.toLocaleString()} — unlock to browse all ${totalPages.toLocaleString()} pages`;
+                input.value = 1;
+                input.max = totalPages;
+                input.disabled = true;
+                document.getElementById('pagerTotal').innerText = `of ${totalPages.toLocaleString()}`;
+                ['pagerFirst', 'pagerPrev', 'pagerNext', 'pagerLast'].forEach(id => {
+                    const b = document.getElementById(id);
+                    b.disabled = true;
+                    b.onclick = null;
+                });
+                return;
+            }
+
+            input.disabled = false;
+            document.getElementById('pagerFirst').onclick = () => gotoPage(1);
+            document.getElementById('pagerPrev').onclick = () => gotoPage(currentPage - 1);
+            document.getElementById('pagerNext').onclick = () => gotoPage(currentPage + 1);
+            document.getElementById('pagerLast').onclick = () => gotoPage(totalPages);
+
             const from = pageStart + 1;
             const to = Math.min(pageStart + PAGE_SIZE, totalMatches);
             document.getElementById('pagerSummary').innerText =
                 `Showing ${from.toLocaleString()}–${to.toLocaleString()} of ${totalMatches.toLocaleString()}`;
-            const input = document.getElementById('pagerInput');
             input.value = currentPage;
             input.max = totalPages;
             document.getElementById('pagerTotal').innerText = `of ${totalPages.toLocaleString()}`;
