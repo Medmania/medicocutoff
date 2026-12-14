@@ -647,6 +647,10 @@
                 <input id="collegeSearch" type="text" autocomplete="off" placeholder="Type a college name, e.g. Maulana Azad"
                        class="w-full p-3.5 border-2 border-indigo-300 rounded-xl text-slate-900 font-semibold">
                 <div id="collegeSuggestions" class="mt-1"></div>
+                <a href="./colleges/" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-lg transition">
+                    Browse all 220 college pages
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+                </a>
 
                 <div id="recentSearchesContainer" class="mt-3 hidden">
                     <div class="flex items-center justify-between mb-2">
@@ -657,6 +661,10 @@
                 </div>
 
                 <p id="collegeStatus" class="text-xs text-slate-500 mt-2"></p>
+                <a id="collegePageLink" href="./colleges/" class="hidden mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-lg transition">
+                    Open the full page for this college
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+                </a>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 mt-4 pt-4 border-t border-slate-100">
                     <div>
@@ -1173,6 +1181,9 @@
         // ('College,,NH- 9' vs 'College, , NH- 9') are the same college. The map
         // is built by tools/build-index.js and keyed by letters and digits only.
         let COLLEGE_MAP = {};
+        // canonical college name -> its static page, written by
+        // tools/build-college-pages.py. 220 colleges have one.
+        let COLLEGE_PAGES = {};
         // Course names are as messy as college names in the source PDFs
         // ('MD (Microbi Ology)', 'Bio-chemistry'). Built by tools/build-index.js
         // from the hand-checked list in tools/course-canonical.json.
@@ -1965,6 +1976,9 @@ function normalizeCourseName(raw) {
 
             COLLEGE_MAP = dataIndex.college_map || {};
             COURSE_MAP = dataIndex.course_map || {};
+            try {
+                COLLEGE_PAGES = await (await fetch('./college_pages.json', { cache: 'force-cache' })).json();
+            } catch (e) { COLLEGE_PAGES = {}; }
             allCleanColleges = dataIndex.institutes.slice();
             filteredCoursesList = sortCourses(dataIndex.courses);
 
@@ -2151,6 +2165,12 @@ function normalizeCourseName(raw) {
             courseDropdown.innerHTML = html;
             courseDropdown.classList.remove('hidden');
         }
+        // The 220 static college pages were only reachable from a footer link.
+        function collegePageUrl(name) {
+            const slug = COLLEGE_PAGES[name];
+            return slug ? './colleges/' + slug : '';
+        }
+
         window.selectCourse = function(name) {
             selectedCourseValue = name;
             courseInput.value = name || "";
@@ -2942,6 +2962,7 @@ function normalizeCourseName(raw) {
                                 <span class="text-slate-300">|</span>
                                 <span class="text-slate-500">Seats <button type="button" onclick="showSeatRanks(${seatId})" title="See the ranks allotted to this seat" class="text-indigo-700 text-sm font-bold underline decoration-dotted decoration-indigo-400 underline-offset-2">${item.Total_Seats ?? '—'}</button></span>
                             </div>
+                            ${collegePageUrl(item.Display_Institute) ? `<a href="${collegePageUrl(item.Display_Institute)}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 hover:text-indigo-900">Every round at this college <span aria-hidden="true">→</span></a>` : ''}
                         </div>`;
                 });
                 if (isPaywalled) {
@@ -3169,6 +3190,12 @@ function normalizeCourseName(raw) {
             const seats = rows.reduce((n, r) => n + (r.Total_Seats || 0), 0);
             const best = Math.min(...rows.map(r => r.Closing_Rank || Infinity));
             status.textContent = `${rows.length} cutoffs · ${seats} seats · best closing rank ${best.toLocaleString()}`;
+            const pageLink = document.getElementById('collegePageLink');
+            if (pageLink) {
+                const url = collegePageUrl(name);
+                if (url) { pageLink.href = url; pageLink.classList.remove('hidden'); }
+                else pageLink.classList.add('hidden');
+            }
 
             const limit = window.userHasPaid ? rows.length : Math.min(rows.length, 15);
             const shown = rows.slice(0, limit);
@@ -3551,7 +3578,7 @@ function normalizeCourseName(raw) {
     <footer class="max-w-7xl mx-auto px-4 py-8 text-center border-t border-slate-200 mt-12">
         <p class="text-xs text-slate-500">© 2026 MedicoCutoff. Independent &amp; Unofficial Student Reference Tool.</p>
         <p class="text-xs text-slate-400 mt-1">
-            <a href="./colleges/" class="text-indigo-600 hover:text-indigo-800 font-semibold underline">Browse all colleges</a> ·
+            <a href="./colleges/" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition">Browse all 220 college pages →</a>
             Not affiliated with MCC, NBE, or AIIMS.
             <button onclick="openDisclaimerModal()" class="text-indigo-600 underline hover:text-indigo-800 font-semibold ml-1">Read Full Legal Disclaimer</button>
         </p>

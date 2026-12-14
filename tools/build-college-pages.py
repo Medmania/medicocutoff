@@ -102,6 +102,12 @@ a{{color:#4f46e5}}h1{{font-size:1.5rem;line-height:1.25;margin:18px 0 6px}}h2{{f
 .stat{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}}
 .stat b{{display:block;font-size:1.15rem;color:#4338ca}}
 .stat span{{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}}
+.card{{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;transition:border-color .15s,box-shadow .15s}}
+.card:hover{{border-color:#818cf8;box-shadow:0 2px 10px rgba(79,70,229,.12)}}
+.cname{{display:block;font-weight:700;font-size:.86rem;color:#1e293b;line-height:1.35}}
+.cmeta{{display:block;font-size:.72rem;color:#64748b;margin-top:4px}}
+input[type=search]{{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:.9rem;font-family:inherit;margin-top:12px}}
 table{{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.82rem;border:1px solid #e2e8f0}}
 th{{background:#1e293b;color:#fff;text-align:left;padding:9px 8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.03em}}
 td{{padding:8px;border-top:1px solid #e2e8f0;vertical-align:top}}
@@ -205,13 +211,40 @@ def main():
             fh.write(out)
         made.append((slug, name, len(rows), seats))
 
-    # index of the generated pages
-    items = '\n'.join(
-        f'<li><a href="{s}.html">{esc(n)}</a> <span style="color:#64748b;font-size:.8rem">— {c} rows, {t:,} seats</span></li>'
+    # The app reads this to link a college straight to its page.
+    with open(os.path.join(ROOT, 'college_pages.json'), 'w', encoding='utf-8') as fh:
+        json.dump({n: s + '.html' for s, n, _, _ in made}, fh, ensure_ascii=False, separators=(',', ':'))
+
+    # index of the generated pages: cards, searchable, grouped by letter
+    cards = '\n'.join(
+        f'<a class="card" href="{s}.html" data-name="{esc(n.lower())}">'
+        f'<span class="cname">{esc(n)}</span>'
+        f'<span class="cmeta">{c:,} cutoff rows · {t:,} seats</span></a>'
         for s, n, c, t in sorted(made, key=lambda x: x[1].lower()))
-    idx_body = f"""<h1>Colleges</h1>
-<p class="sub">Cutoff pages for the {len(made)} colleges with the most seats. Use the search on the <a href="{SITE}/">main page</a> for anything not listed here.</p>
-<ul style="line-height:1.9">{items}</ul>"""
+    idx_body = f"""<h1>All {len(made)} college pages</h1>
+<p class="sub">Every cutoff each college has appeared in, across all years and rounds. Looking for a college that is not here? Use the <a href="{SITE}/">search on the main page</a> — it covers all 3,195.</p>
+<input id="q" type="search" placeholder="Filter colleges by name…" aria-label="Filter colleges">
+<p id="count" class="sub" style="margin:10px 0 0"></p>
+<div class="cards" id="cards">
+{cards}
+</div>
+<p class="sub" id="empty" style="display:none">No college matches that name.</p>
+<script>
+(function(){{
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),
+      count=document.getElementById('count'),empty=document.getElementById('empty');
+  function apply(){{
+    var v=q.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){{
+      var hit=!v||c.dataset.name.indexOf(v)>-1;
+      c.style.display=hit?'':'none'; if(hit)shown++;
+    }});
+    count.textContent=shown+' of '+cards.length+' colleges';
+    empty.style.display=shown?'none':'';
+  }}
+  q.addEventListener('input',apply); apply();
+}})();
+</script>"""
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(page_shell('NEET PG & INI-CET College Cutoffs',
                             f'Cutoff pages for {len(made)} medical colleges: opening and closing ranks by course, quota and category.',
