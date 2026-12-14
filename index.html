@@ -481,7 +481,26 @@
     <div id="rankLookupModal" role="dialog" aria-modal="true" aria-labelledby="rankLookupTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[75] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
             <h3 id="rankLookupTitle" class="text-lg font-extrabold text-slate-900 mb-1">What did a rank get?</h3>
-            <p id="rankLookupScope" class="text-xs text-slate-500 mb-4">Loading…</p>
+            <p id="rankLookupScope" class="text-xs text-slate-500 mb-3">Loading…</p>
+
+            <div class="grid grid-cols-3 gap-2 mb-3">
+                <label class="block">
+                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
+                    <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
+                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
+                </label>
+                <label class="block">
+                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Year</span>
+                    <select id="rankLookupYear" onchange="rankLookupCascade()" aria-label="Year for the rank lookup"
+                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
+                </label>
+                <label class="block">
+                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Round</span>
+                    <select id="rankLookupRound" aria-label="Round for the rank lookup"
+                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
+                </label>
+            </div>
+
             <input id="rankLookupInput" type="number" inputmode="numeric" min="1" placeholder="e.g. 5412"
                    aria-label="Rank to look up"
                    class="w-full p-3 border-2 border-indigo-300 rounded-xl text-lg font-bold text-slate-900">
@@ -2320,19 +2339,12 @@ function normalizeCourseName(raw) {
                                 <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(item.Display_Quota)}</span>
                                 <span class="inline-block px-2 py-0.5 text-[11px] bg-indigo-50 text-indigo-700 rounded">${esc(item.Allotted_Category)}</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-2 mt-2.5 text-center">
-                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
-                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Opening</div>
-                                    <div class="font-bold text-emerald-600 text-sm">${item.Opening_Rank ? item.Opening_Rank.toLocaleString() : '—'}</div>
-                                </div>
-                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
-                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Closing</div>
-                                    <div class="font-bold text-rose-600 text-sm">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</div>
-                                </div>
-                                <div class="bg-white rounded-lg py-1.5 border border-slate-200">
-                                    <div class="text-[10px] text-slate-500 uppercase tracking-wide">Seats</div>
-                                    <div class="font-bold text-indigo-700 text-sm">${item.Total_Seats ?? '—'}</div>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mt-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs">
+                                <span class="text-slate-500">Open <b class="text-emerald-600 text-sm">${item.Opening_Rank ? item.Opening_Rank.toLocaleString() : '—'}</b></span>
+                                <span class="text-slate-300">|</span>
+                                <span class="text-slate-500">Close <b class="text-rose-600 text-sm">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</b></span>
+                                <span class="text-slate-300">|</span>
+                                <span class="text-slate-500">Seats <b class="text-indigo-700 text-sm">${item.Total_Seats ?? '—'}</b></span>
                             </div>
                         </div>`;
                 });
@@ -2415,6 +2427,44 @@ function normalizeCourseName(raw) {
             return rankIndexPromise;
         }
 
+        // Fill the exam picker from the rounds the rank index actually has.
+        function rankLookupExams() {
+            return [...new Set(rankIndex.rounds.map(r => r.exam))];
+        }
+
+        function rankLookupBuild(keepSelection) {
+            const examEl = document.getElementById('rankLookupExam');
+            const yearEl = document.getElementById('rankLookupYear');
+            const roundEl = document.getElementById('rankLookupRound');
+            if (!rankIndex) return;
+
+            const exam = examEl.value || rankLookupExams()[0];
+            const years = [...new Set(rankIndex.rounds.filter(r => r.exam === exam).map(r => r.year))];
+            const year = keepSelection && years.includes(yearEl.value) ? yearEl.value : years[years.length - 1];
+            const rounds = rankIndex.rounds.filter(r => r.exam === exam && r.year === year);
+            const round = keepSelection && rounds.some(r => r.round === roundEl.value) ? roundEl.value : rounds[rounds.length - 1].round;
+
+            examEl.innerHTML = rankLookupExams().map(e => `<option value="${esc(e)}"${e === exam ? ' selected' : ''}>${esc(e)}</option>`).join('');
+            yearEl.innerHTML = years.map(y => `<option value="${esc(y)}"${y === year ? ' selected' : ''}>${esc(y)}</option>`).join('');
+            roundEl.innerHTML = rounds.map(r => `<option value="${esc(r.round)}"${r.round === round ? ' selected' : ''}>${esc(r.round)}</option>`).join('');
+            rankLookupSelect();
+        }
+
+        // Point the lookup at whatever the three pickers say.
+        function rankLookupSelect() {
+            const exam = document.getElementById('rankLookupExam').value;
+            const year = document.getElementById('rankLookupYear').value;
+            const round = document.getElementById('rankLookupRound').value;
+            rankLookupRound = rankIndex.rounds.find(r => r.exam === exam && r.year === year && r.round === round) || null;
+            rankLookupMode = rankLookupRound ? 'exact' : 'range';
+            const scope = document.getElementById('rankLookupScope');
+            scope.textContent = rankLookupRound
+                ? `${rankLookupRound.rows.length.toLocaleString()} ranks allotted in this round`
+                : 'This round has no rank data yet';
+        }
+
+        window.rankLookupCascade = function () { rankLookupBuild(true); };
+
         window.openRankLookup = async function () {
             const modal = document.getElementById('rankLookupModal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -2424,20 +2474,21 @@ function normalizeCourseName(raw) {
             scope.textContent = 'Loading…';
             try {
                 const data = await loadRankIndex();
-                // Exact answer if this round's PDF has been converted; otherwise fall back
-                // to the aggregate rows already on screen and answer with ranges.
-                rankLookupRound = data.rounds.find(r => r.exam === examFilter.value &&
-                        r.year === yearFilter.value && r.round === roundFilter.value) || null;
-                rankLookupMode = rankLookupRound ? 'exact' : 'range';
-                if (rankLookupMode === 'exact') {
-                    scope.textContent = `${rankLookupRound.exam} ${rankLookupRound.year} ${rankLookupRound.round} · ` +
-                        `${rankLookupRound.rows.length.toLocaleString()} ranks · exact allotment`;
-                } else {
-                    const label = [examFilter.value || 'All exams', yearFilter.value || 'all years',
-                        roundFilter.value || 'all rounds'].join(' · ');
-                    scope.textContent = `${label} · this round is not rank-indexed yet, ` +
-                        `so these are the seats that rank fell within`;
-                }
+                const examEl = document.getElementById('rankLookupExam');
+                const yearEl = document.getElementById('rankLookupYear');
+                const roundEl = document.getElementById('rankLookupRound');
+
+                // Start on whatever the page is showing, if that round is indexed.
+                const current = data.rounds.find(r => r.exam === examFilter.value &&
+                        r.year === yearFilter.value && r.round === roundFilter.value);
+                const pick = current || data.rounds[data.rounds.length - 1];
+                examEl.value = pick.exam;
+                rankLookupBuild(false);
+                yearEl.value = pick.year;
+                rankLookupBuild(true);
+                roundEl.value = pick.round;
+                rankLookupSelect();
+
                 document.getElementById('rankLookupInput').focus();
             } catch (err) {
                 scope.textContent = 'Could not load the rank index.';
