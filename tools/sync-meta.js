@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+/**
+ * Keep the static meta tags in step with data_index.json.
+ *
+ * The header badge and the year span are filled at runtime, but the description
+ * and Open Graph tags are static text a crawler reads before any JavaScript
+ * runs - and they had drifted (1,70,000+ against 1,75,000+ rows, "2022-2025"
+ * against data running to 2026). This rewrites them from the index.
+ *
+ *   node tools/sync-meta.js [--check]
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const check = process.argv.includes('--check');
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data_index.json'), 'utf8'));
+
+const rows = index.total_rows;
+const rounded = Math.floor(rows / 1000) * 1000;
+const count = rounded.toLocaleString('en-IN') + '+';
+
+const years = index.years.map(y => parseInt(String(y).slice(0, 4), 10)).filter(n => !isNaN(n));
+const firstYear = Math.min(...years);
+const lastYear = Math.max(...years);
+
+const DESCRIPTION = `Search ${count} NEET PG and INI-CET allotment rows by rank, college, course, quota and category. ` +
+  `See opening and closing ranks for every round from ${firstYear} to ${lastYear}.`;
+const OG = `Find the closing rank for any college, course and quota across NEET PG ${firstYear}-${lastYear} and INI-CET. ` +
+  `Free to search, updated every round.`;
+
+const file = path.join(ROOT, 'index.html');
+let html = fs.readFileSync(file, 'utf8');
+const before = html;
+
+html = html.replace(/<meta name="description" content="[^"]*">/,
+  `<meta name="description" content="${DESCRIPTION}">`);
+html = html.replace(/<meta property="og:description" content="[^"]*">/,
+  `<meta property="og:description" content="${OG}">`);
+// the static fallback the page shows before the index loads
+html = html.replace(/<span id="recordsCount">[^<]*<\/span>/,
+  `<span id="recordsCount">${count}</span>`);
+html = html.replace(/<span id="sessionSpan">[^<]*<\/span>/,
+  `<span id="sessionSpan">${firstYear} – ${lastYear}</span>`);
+
+if (check) {
+  const stale = [];
+  if (!html.includes(`content="${DESCRIPTION}"`)) stale.push('description');
+  if (!html.includes(`content="${OG}"`)) stale.push('og:description');
+  if (!html.includes(`<span id="recordsCount">${count}</span>`)) stale.push('recordsCount');
+  if (!html.includes(`<span id="sessionSpan">${firstYear} – ${lastYear}</span>`)) stale.push('sessionSpan');
+  if (stale.length) {
+    console.error('Meta tags are out of date: ' + stale.join(', '));
+    console.error('Run: node tools/sync-meta.js');
+    process.exit(1);
+  }
+  console.log(`meta tags match the index (${count} rows, ${firstYear}–${lastYear})`);
+} else {
+  fs.writeFileSync(file, html, 'utf8');
+  console.log(html === before ? 'meta tags already current' : `meta tags updated: ${count} rows, ${firstYear}–${lastYear}`);
+}
