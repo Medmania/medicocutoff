@@ -182,7 +182,7 @@ def main():
 </tbody></table>
 </div>
 {'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. Use the search below for the rest.</p>' if len(rows) > len(shown) else ''}
-<a class="cta" href="{SITE}/?q={esc(name)}">Search this college by rank, quota and category →</a>"""
+<a class="cta" href="{SITE}/?tab=college&c={esc(name)}">Open this college in the app →</a>"""
 
         jsonld = ('<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "Dataset",
