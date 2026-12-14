@@ -832,6 +832,13 @@
         };
 
         // ========== NORMALIZERS ==========
+        // Raw institute spellings that differ only in punctuation or spacing
+        // ('College,,NH- 9' vs 'College, , NH- 9') are the same college. The map
+        // is built by tools/build-index.js and keyed by letters and digits only.
+        let COLLEGE_MAP = {};
+
+        const normCollegeKey = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
         const CANONICAL_COLLEGES = [
             { pattern: /RML|RAM MANOHAR LOHIA|ABVIMS/i, cityPattern: /DELHI|NEW DELHI/i, cleanName: 'ABVIMS & Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)' },
             { pattern: /MAULANA AZAD|MAMC/i, cleanName: 'Maulana Azad Medical College, New Delhi [MAMC] (110002)' },
@@ -850,6 +857,8 @@
 
         function getCanonicalCollegeIdentity(rawName) {
             if (!rawName) return "N/A";
+            const mapped = COLLEGE_MAP[normCollegeKey(rawName)];
+            if (mapped) return mapped;
             const str = rawName.toUpperCase().trim();
 
             for (const col of CANONICAL_COLLEGES) {
@@ -1611,6 +1620,7 @@ function normalizeCourseName(raw) {
                 return;
             }
 
+            COLLEGE_MAP = dataIndex.college_map || {};
             allCleanColleges = dataIndex.institutes.slice();
             filteredCoursesList = sortCourses(dataIndex.courses);
 

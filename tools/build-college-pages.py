@@ -132,17 +132,24 @@ def main():
                     help='rows shown per page, newest first (keeps the payload small)')
     args = ap.parse_args()
 
+    # Use the same canonical names the app shows, so a page and the app agree.
+    index = json.load(open(os.path.join(ROOT, 'data_index.json'), encoding='utf-8'))
+    CMAP = index.get('college_map', {})
+
+    def canon(raw):
+        return CMAP.get(norm(raw), raw)
+
     files = sorted(f for f in os.listdir(ROOT) if f.startswith(('NEETPG_', 'INICET_')) and f.endswith('.json'))
-    groups = collections.defaultdict(list)      # norm name -> rows
-    display = {}                                # norm name -> best display string
+    groups = collections.defaultdict(list)      # canonical name -> rows
+    display = {}
     for f in files:
         exam, year, rnd = file_meta(f)
         rows = json.load(open(os.path.join(ROOT, f), encoding='utf-8'))
         for r in rows:
             r['Exam'], r['Year'], r['Round'] = exam, year, rnd
-            k = norm(r['Allotted_Institute'])
+            name = canon(r['Allotted_Institute'])
+            k = norm(name)
             groups[k].append(r)
-            name = r['Allotted_Institute'].strip()
             if k not in display or len(name) < len(display[k]):
                 display[k] = name
 

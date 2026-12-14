@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 // Reuse the app's own normalisers so index values match rendered values exactly.
-const start = html.indexOf('const CANONICAL_COLLEGES');
+const start = html.indexOf('let COLLEGE_MAP');   // include the alias map + key normaliser
 const endMarker = 'function normalizeQuotaName(raw)';
 const endIdx = html.indexOf(endMarker);
 const fnEnd = html.indexOf('\n        }', endIdx);
@@ -25,6 +25,12 @@ const { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, no
   new Function(normaliserSrc + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory };')();
 
 const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
+
+// The PDFs spell the same college slightly differently from round to round.
+// Group every spelling by its letters and digits only, then choose one display
+// name per group - the one the canonicaliser produces most often.
+const normCollegeKey = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const collegeSpellings = new Map();   // key -> Map(canonicalName -> count)
 
 // Exam / year / round live in the filename, not on every row.
 function parseFileName(file) {
@@ -72,7 +78,13 @@ for (const file of files) {
     if (r.Allotted_Quota) quotas.add(normalizeQuotaName(r.Allotted_Quota));
     if (r.Allotted_Category) categories.add(normalizeCategory(r.Allotted_Category));
     const inst = getCanonicalCollegeIdentity(r.Allotted_Institute);
-    if (inst && inst !== 'N/A') institutes.add(inst);
+    if (inst && inst !== 'N/A') {
+      institutes.add(inst);
+      const key = normCollegeKey(r.Allotted_Institute);
+      if (!collegeSpellings.has(key)) collegeSpellings.set(key, new Map());
+      const bucket = collegeSpellings.get(key);
+      bucket.set(inst, (bucket.get(inst) || 0) + 1);
+    }
     const crs = normalizeCourseName(r.Course);
     if (crs) courses.add(crs);
   }
@@ -82,6 +94,36 @@ for (const file of files) {
   const fileCategories = [...new Set(rows.map(r => r.Allotted_Category ? normalizeCategory(r.Allotted_Category) : null).filter(Boolean))].sort();
   fileMeta.push({ file, exam, year, round, rows: rows.length, quotas: fileQuotas, categories: fileCategories });
   totalRows += rows.length;
+}
+
+// One display name per raw spelling group: most frequent, then shortest, then
+// alphabetical.
+const firstPass = new Map();          // rawKey -> display name
+for (const [key, bucket] of collegeSpellings) {
+  firstPass.set(key, [...bucket.entries()].sort((a, b) =>
+    b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]);
+}
+
+// Second pass: the short code in brackets is something this code derives, not
+// part of the college's identity, so 'X, NH 9 [MAMC]' and 'X, NH-9 [MAMCN]'
+// are the same college. Group on the name with the bracket removed.
+const withoutCode = (name) => name.replace(/\[[^\]]*\]/g, '');
+const secondPass = new Map();         // bareKey -> [displayName, count]
+for (const [key, name] of firstPass) {
+  const bare = normCollegeKey(withoutCode(name));
+  if (!secondPass.has(bare)) secondPass.set(bare, new Map());
+  const bucket = secondPass.get(bare);
+  bucket.set(name, (bucket.get(name) || 0) + 1);
+}
+
+const collegeMap = {};
+const canonicalNames = new Set();
+for (const [key, name] of firstPass) {
+  const bare = normCollegeKey(withoutCode(name));
+  const chosen = [...secondPass.get(bare).entries()].sort((a, b) =>
+    b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0];
+  collegeMap[key] = chosen;
+  canonicalNames.add(chosen);
 }
 
 const sortYears = (a, b) => a.localeCompare(b, 'en', { numeric: true });
@@ -94,7 +136,8 @@ const out = {
   rounds: [...rounds].sort(),
   quotas: [...quotas].sort(),
   categories: [...categories].sort(),
-  institutes: [...institutes].sort(),
+  institutes: [...canonicalNames].sort(),
+  college_map: collegeMap,
   courses: [...courses].sort(),
 };
 
