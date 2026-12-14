@@ -73,17 +73,21 @@ def neetpg(pdf, round_no):
 
 
 def inicet(pdf):
-    """AIIMS 7-column result: Roll No, Over All Rank, Category, PWBD, Subject,
-    Institute, Category/Roster Point."""
+    """AIIMS result: Roll No, Over All Rank, Category, PWBD, Subject, Institute,
+    Category/Roster Point. Most pages have 7 columns; a few have 14 with a spacer
+    cell between each pair, which is where the dental subjects sit."""
     doc = pymupdf.open(pdf)
     out = []
+    LAYOUT = {7: (1, 4, 5, 6), 14: (2, 8, 10, 12)}
     for pno, cells in read_cells(doc):
-        if len(cells) != 7:
+        m = LAYOUT.get(len(cells))
+        if not m:
             continue
-        rank = cells[1].replace(' ', '')
+        ri, si, ii, ki = m
+        rank = cells[ri].replace(' ', '')
         if not rank.isdigit():
             continue
-        inst, subj, roster = cells[5].strip(), cells[4].strip(), cells[6].strip()
+        inst, subj, roster = cells[ii].strip(), cells[si].strip(), cells[ki].strip()
         if inst in ('NA', '') or subj in ('NA', '') or roster in ('NA', ''):
             continue
         out.append([int(rank), inst, subj, 'INI-CET Quota', roster.split('-')[0].strip()])
@@ -95,7 +99,7 @@ def main():
     ap.add_argument('--neetpg-r1', action='append', default=[], metavar='YEAR:PDF')
     ap.add_argument('--neetpg-r2', action='append', default=[], metavar='YEAR:PDF')
     ap.add_argument('--neetpg-r3', action='append', default=[], metavar='YEAR:PDF')
-    ap.add_argument('--inicet', action='append', default=[], metavar='YEAR:PDF')
+    ap.add_argument('--inicet', action='append', default=[], metavar='YEAR[:ROUND]:PDF')
     ap.add_argument('--out', default='rank_index.json')
     a = ap.parse_args()
 
@@ -107,10 +111,15 @@ def main():
             rounds.append({'exam': 'NEET PG', 'year': year, 'round': label, 'rows': rows})
             print(f'NEET PG {year} {label}: {len(rows)} ranks')
     for spec in a.inicet:
-        year, pdf = spec.split(':', 1)
+        parts = spec.split(':')
+        if len(parts) == 3:
+            year, rnd, pdf = parts
+        else:
+            year, pdf = parts
+            rnd = 'Round 1'
         rows = inicet(pdf)
-        rounds.append({'exam': 'INI-CET', 'year': year, 'round': 'Round 1', 'rows': rows})
-        print(f'INI-CET {year} Round 1: {len(rows)} ranks')
+        rounds.append({'exam': 'INI-CET', 'year': year, 'round': rnd, 'rows': rows})
+        print(f'INI-CET {year} {rnd}: {len(rows)} ranks')
 
     institutes, courses, quotas, cats = [], [], [], []
     idx = [{}, {}, {}, {}]
