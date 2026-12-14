@@ -44,17 +44,23 @@ def neetpg(pdf, round_no):
     out = []
     for pno, cells in read_cells(doc):
         n = len(cells)
+        # (rank column, quota, institute, course, category)
+        # The serial number is NOT the rank: in these PDFs they diverge on almost
+        # every row (SNo 24,955 against Rank 83,119), so the rank column is read
+        # explicitly in each layout.
         if n == 16:            # cumulative, three round blocks
-            qi, ii, ci, ki = {1: (1, 2, 3, None), 2: (5, 6, 7, None), 3: (9, 10, 11, 12)}[round_no]
-        elif n == 13:          # cumulative with two round blocks, first page spacer
-            qi, ii, ci, ki = (6, 7, 8, 9)
+            rk, qi, ii, ci, ki = (0, *{1: (1, 2, 3, None), 2: (5, 6, 7, None), 3: (9, 10, 11, 12)}[round_no])
+        elif n == 13:          # cumulative, two round blocks, spacer column on page 1
+            rk, qi, ii, ci, ki = (0, 6, 7, 8, 9)
         elif n == 12:
-            qi, ii, ci, ki = (5, 6, 7, 8)
+            rk, qi, ii, ci, ki = (0, 5, 6, 7, 8)
+        elif n == 9:           # single round with a spacer: SNo, Rank, Quota, Inst, Course, Cat, _, CandCat, Remarks
+            rk, qi, ii, ci, ki = (1, 2, 3, 4, 5)
         elif n == 8:           # single round: SNo, Rank, Quota, Institute, Course, Cat, CandCat, Remarks
-            qi, ii, ci, ki = (2, 3, 4, 5)
+            rk, qi, ii, ci, ki = (1, 2, 3, 4, 5)
         else:
             continue
-        rank = cells[1].replace(' ', '') if n == 8 else cells[0].replace(' ', '')
+        rank = cells[rk].replace(' ', '')
         if not rank.isdigit():
             continue
         if cells[qi] in ('-', '') or not cells[ii] or not cells[ci] or ki is None:
