@@ -157,6 +157,33 @@ if (fs.existsSync(mergesPath)) {
   console.log(`  approved merges: ${approved.length} (${applied} spellings remapped)`);
 }
 
+// A merge can leave two names that differ only by the bracketed code
+// ('... DEHRADUN [GDMC]' and '... DEHRADUN [GDMCD]'), because the grouping above
+// ran before the approved list was applied. Collapse those too.
+{
+  const byBare = new Map();
+  for (const name of Object.values(collegeMap)) {
+    const bare = normCollegeKey(withoutCode(name));
+    if (!byBare.has(bare)) byBare.set(bare, new Map());
+    const bucket = byBare.get(bare);
+    bucket.set(name, (bucket.get(name) || 0) + 1);
+  }
+  const finalName = new Map();
+  for (const [bare, bucket] of byBare) {
+    finalName.set(bare, [...bucket.entries()].sort((a, b) =>
+      b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0]);
+  }
+  let collapsed = 0;
+  for (const [key, name] of Object.entries(collegeMap)) {
+    const bare = normCollegeKey(withoutCode(name));
+    const chosen = finalName.get(bare);
+    if (chosen && chosen !== name) { collegeMap[key] = chosen; collapsed++; }
+  }
+  if (collapsed) console.log(`  post-merge code collapse: ${collapsed} spellings remapped`);
+  canonicalNames.clear();
+  for (const name of Object.values(collegeMap)) canonicalNames.add(name);
+}
+
 // Course names break the same way: 'MD (Microbiology)' and 'MD (Microbi Ology)'
 // are one course. Grouped on letters and digits, keeping the most common form.
 const courseMap = {};

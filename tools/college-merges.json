@@ -1030,5 +1030,117 @@
   "from": "MALABAR CANCER CENTRE POST GRADUATE INSTITUTE OF ONCOLOGY SCIENCES AND RESEARCH, MODAKKALLUR [MCCPGIOSRM]",
   "to": "MALABAR CANCER CENTRE POST GRADUATE INSTITUTE OF ONCOLOGY SCIENCES AND RESEARCH, MOOZHIKKARA )PO) [MCCPGIOSRM]",
   "sim": 0.934
+ },
+ {
+  "pair": null,
+  "from": "Dr.V.M.GovernmentMEDICAL COLLEGE, SOLAPUR [DCS]",
+  "to": "Dr. VAISHAMPAYAN MEMORIAL MEDICAL COLLEGE, SOLAPUR [DVMMCS]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "SMS MEDICAL COLLEGE, JAIPUR [SMCJ]",
+  "to": "SAWAI MAN SINGH MEDICAL COLLEGE, JAIPUR [SMSMCJ]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "R N T MEDICAL COLLEGE, UDAIPUR [MCU]",
+  "to": "RAVINDRA NATH TAGORE MEDICAL COLLEGE, UDAIPUR [RNTMCU]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "SCB MEDICAL COLLEGE, CUTTACK [SMCC]",
+  "to": "SRIRAMA CHANDRA BHANJA MEDICAL COLLEGE, CUTTACK [SCBMC]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "S N MEDICAL COLLEGE, AGRA [MCA]",
+  "to": "SAROJINI NAIDU MEDICAL COLLEGE, AGRA [SNMCA]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "Dr. SN MEDICAL COLLEGE, JODHPUR [DMCJ]",
+  "to": "Dr.. SAMPURNANAND MEDICAL COLLEGE (SNMC), JODHPUR [SMCJ]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "VSS INSTITUTE OF MEDICAL SCIENCES AND RESEARCH, BURLA [VIMSRB]",
+  "to": "VEER SURENDRA SAI INSTITUTE OF MEDICAL SCIENCES AND RESEARCH, BURLA [VSSIMSRB]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "ESIC MEDICAL COLLEGE & HOSPITAL, BASAIDARAPUR [EMCHB]",
+  "to": "ESI-POST GRADUATE INSTITUTE OF MEDICAL SCIENCES AND RESEARCH [ESIPGIMSR]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "BRD MEDICAL COLLEGE, GORAKHPUR [BMCG]",
+  "to": "BABA RAGHAV DAS MEDICAL COLLEGE, GORAKHPUR [BRDMCG]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "SANTOSH MEDICAL COLLEGE, GHAZIABAD [SMCG]",
+  "to": "SANTOSH MEDICAL COLLEGE AND HOSPITAL, GHAZIABAD [SMCHG]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "DOON MEDICAL COLLEGE, DEHRADUN [DMCD]",
+  "to": "Government. DOON MEDICAL COLLEGE, DEHRADUN [GDMC]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "MGM MEDICAL COLLEGE, AURANGABAD [MMCA]",
+  "to": "MAHATMA GANDHI MISSIONS MEDICAL COLLEGE, AURANGABAD [MGM MCA]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "VINAYAKA MISSIONS MEDICAL COLLEGE, KARAIKAL [VMMCK]",
+  "to": "VINAYAKA MISSIONS MEDICAL COLLEGE AND HOSPITAL, KARAIKAL [VMMCHK]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "D. Y. PATIL MEDICAL COLLEGE, KOLHAPUR [PMCK]",
+  "to": "Dr.. D Y PATIL MEDICAL COLLEGE, KOLHAPUR [DPMCK]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "MAHAVIR JAIPURIYA RAJASTHAN HOSPITAL [MJRH]",
+  "to": "MAHAVIR JAIPURIYA RAJASTHAN HOSPITAL, RAJASTHAN [MJRHR]",
+  "sim": null,
+  "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT HOSPITAL, NEXT TO SAINIK SCHOOL SECOND GATE ATHANI, PIN 586103 [DHNSSSGA]",
+  "to": "DISTRICT HOSPITAL, DISTRICT HOSPITAL NEXT TO SAINIK SCHOOL SECOND GATE ATHANI, PIN 586103 [DHDHNSSSGA]",
+  "sim": null,
+  "source": "abbreviation review"
  }
 ]
