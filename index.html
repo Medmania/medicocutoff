@@ -847,6 +847,10 @@
         // ('College,,NH- 9' vs 'College, , NH- 9') are the same college. The map
         // is built by tools/build-index.js and keyed by letters and digits only.
         let COLLEGE_MAP = {};
+        // Course names are as messy as college names in the source PDFs
+        // ('MD (Microbi Ology)', 'Bio-chemistry'). Built by tools/build-index.js
+        // from the hand-checked list in tools/course-canonical.json.
+        let COURSE_MAP = {};
 
         const normCollegeKey = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -1183,20 +1187,22 @@ function normalizeCourseName(raw) {
     // 🚀 STEP 2: DICTIONARY MATCHING
     for (const item of COURSE_DICTIONARY) {
         if (item.pattern.test(cleaned) || item.pattern.test(str)) {
-            return item.standard;
+            return COURSE_MAP[normCollegeKey(item.standard)] || item.standard;
         }
     }
 
     // STEP 3: CLEAN FALLBACK
     // Use the collapsed string, and restore the acronyms AFTER title-casing
     // (title-casing used to turn "MD" into "Md.").
-    return cleaned
+    const fallback = cleaned
         .replace(/\s+/g, ' ')
         .replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase())
         .replace(/\bM\.?\s*D\.?\b/gi, 'MD')
         .replace(/\bM\.?\s*S\.?\b/gi, 'MS')
         .replace(/\bD\.?\s*N\.?\s*B\.?\b/gi, 'DNB')
         .replace(/\b(MD|MS|DNB)\.\s/g, '$1 ');
+    // The fallback is where the broken spellings land, so it needs the map too.
+    return COURSE_MAP[normCollegeKey(fallback)] || fallback;
 }
         // Unreserved seats arrive under three labels depending on the source PDF and
         // year: Open, General and UR. They are the same category, and keeping them
@@ -1632,6 +1638,7 @@ function normalizeCourseName(raw) {
             }
 
             COLLEGE_MAP = dataIndex.college_map || {};
+            COURSE_MAP = dataIndex.course_map || {};
             allCleanColleges = dataIndex.institutes.slice();
             filteredCoursesList = sortCourses(dataIndex.courses);
 
@@ -2693,6 +2700,28 @@ function normalizeCourseName(raw) {
                 collegeAllLoaded = true;
             }
 
+            // Everything this college has, before any of the filters below.
+            const collegeRows = allData.filter(r => r.Display_Institute === name);
+            if (!collegeRows.length) {
+                status.textContent = 'No rows found for that college.';
+                return;
+            }
+
+            // Quota, category and course only ever offer what this college
+            // actually has - a college with six courses should not show 99.
+            const scope = (el, values, allLabel, sorter) => {
+                if (!el) return;
+                const current = el.value;
+                const uniq = [...new Set(values.filter(Boolean))];
+                uniq.sort(sorter || ((a, b) => a.localeCompare(b)));
+                el.innerHTML = `<option value="">${allLabel}</option>` +
+                    uniq.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+                el.value = uniq.includes(current) ? current : '';
+            };
+            scope(document.getElementById('collegeQuota'), collegeRows.map(r => r.Display_Quota), 'All Quotas');
+            scope(document.getElementById('collegeCategory'), collegeRows.map(r => r.Allotted_Category), 'All Categories');
+            scope(document.getElementById('collegeCourse'), collegeRows.map(r => r.Display_Course), 'All Courses', sortCourses);
+
             const examSel = (document.getElementById('collegeExam') || {}).value || '';
             const yearSel = (document.getElementById('collegeYear') || {}).value || '';
             const roundSel = (document.getElementById('collegeRound') || {}).value || '';
@@ -2700,8 +2729,8 @@ function normalizeCourseName(raw) {
             const catSel = (document.getElementById('collegeCategory') || {}).value || '';
             const crsSel = (document.getElementById('collegeCourse') || {}).value || '';
 
-            const rows = allData
-                .filter(r => r.Display_Institute === name &&
+            const rows = collegeRows
+                .filter(r =>
                              (!examSel || r.Exam === examSel) &&
                              (!yearSel || r.Year === yearSel) &&
                              (!roundSel || r.Round === roundSel) &&
@@ -2713,9 +2742,7 @@ function normalizeCourseName(raw) {
                                 String(a.Display_Course).localeCompare(String(b.Display_Course)));
 
             if (!rows.length) {
-                status.textContent = (examSel || yearSel || roundSel || quotaSel || catSel || crsSel)
-                    ? 'No cutoffs for that college in this selection — try All.'
-                    : 'No rows found for that college.';
+                status.textContent = 'No cutoffs for that college in this selection — try All.';
                 return;
             }
 

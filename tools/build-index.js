@@ -31,6 +31,12 @@ const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test
 // name per group - the one the canonicaliser produces most often.
 const normCollegeKey = (raw) => String(raw || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const collegeSpellings = new Map();   // key -> Map(canonicalName -> count)
+const courseSpellings = new Map();    // same idea for course names
+
+// Hand-checked names for courses the PDFs mangle beyond repair, written once
+// by reading all 136 of them. tools/course-canonical.json holds the list.
+const CURATED_COURSES = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'course-canonical.json'), 'utf8'));
 
 // Exam / year / round live in the filename, not on every row.
 function parseFileName(file) {
@@ -85,8 +91,16 @@ for (const file of files) {
       const bucket = collegeSpellings.get(key);
       bucket.set(inst, (bucket.get(inst) || 0) + 1);
     }
-    const crs = normalizeCourseName(r.Course);
-    if (crs) courses.add(crs);
+    // The normaliser's own output, then the curated list, then the spelling merge.
+    const displayCourse = normalizeCourseName(r.Course);
+    const crs = CURATED_COURSES[displayCourse] || displayCourse;
+    if (crs) {
+      courses.add(crs);
+      const ck = normCollegeKey(displayCourse);
+      if (!courseSpellings.has(ck)) courseSpellings.set(ck, new Map());
+      const cBucket = courseSpellings.get(ck);
+      cBucket.set(crs, (cBucket.get(crs) || 0) + 1);
+    }
   }
   const { exam, year, round } = meta;
   // Per-file option lists, so the dropdowns can show only what this exam actually has.
@@ -143,6 +157,17 @@ if (fs.existsSync(mergesPath)) {
   console.log(`  approved merges: ${approved.length} (${applied} spellings remapped)`);
 }
 
+// Course names break the same way: 'MD (Microbiology)' and 'MD (Microbi Ology)'
+// are one course. Grouped on letters and digits, keeping the most common form.
+const courseMap = {};
+const canonicalCourses = new Set();
+for (const [key, bucket] of courseSpellings) {
+  const best = [...bucket.entries()].sort((a, b) =>
+    b[1] - a[1] || a[0].length - b[0].length || a[0].localeCompare(b[0]))[0][0];
+  courseMap[key] = best;
+  canonicalCourses.add(best);
+}
+
 const sortYears = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const out = {
   generated: new Date().toISOString().slice(0, 10),
@@ -155,7 +180,8 @@ const out = {
   categories: [...categories].sort(),
   institutes: [...canonicalNames].sort(),
   college_map: collegeMap,
-  courses: [...courses].sort(),
+  courses: [...canonicalCourses].sort(),
+  course_map: courseMap,
 };
 
 const dest = path.join(ROOT, 'data_index.json');
