@@ -94,7 +94,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+            <div class="flex flex-row justify-between items-center gap-3 sm:gap-5">
                 
                 <!-- Brand Title & Original Logo -->
                 <div class="flex items-center gap-4">
@@ -120,19 +120,19 @@
 
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                            <h1 class="text-xl sm:text-3xl font-black tracking-tight text-white whitespace-nowrap">
                                 Medico<span class="text-teal-400">Cutoff</span>
                             </h1>
-                            <span class="bg-teal-400/10 text-teal-300 border border-teal-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest backdrop-blur-md">
+                            <span class="hidden sm:inline-block bg-teal-400/10 text-teal-300 border border-teal-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest backdrop-blur-md whitespace-nowrap">
                                 NEET PG &amp; INI-CET
                             </span>
                         </div>
-                        <p class="mt-1 text-slate-300 text-xs sm:text-sm font-medium">
-                            Real allotments, closing ranks and seat counts for NEET PG &amp; INI-CET
+                        <p class="hidden sm:block mt-1 text-slate-300 text-xs sm:text-sm font-medium">
+                            Real allotments, closing ranks and seat counts for NEET&nbsp;PG &amp; <span class="whitespace-nowrap">INI&#8209;CET</span>
                         </p>
                         
-                        <!-- Glow Badges -->
-                        <div class="flex flex-wrap gap-2 mt-3 text-[11px] font-semibold">
+                        <!-- Glow Badges: desktop only, they wrapped onto two rows on a phone -->
+                        <div class="hidden sm:flex flex-wrap gap-2 mt-3 text-[11px] font-semibold">
                             <span class="bg-slate-900/80 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
                                 <span id="recordsCount">1,75,000+</span> Verified Records
@@ -148,24 +148,24 @@
                 </div>
 
                 <!-- Auth Bar -->
-                <div id="auth-container" class="w-full md:w-auto flex items-center justify-between md:justify-end gap-3 border-t md:border-t-0 pt-3.5 md:pt-0 border-slate-800">
+                <div id="auth-container" class="w-auto flex items-center justify-end gap-2 sm:gap-3 shrink-0">
                     <button id="install-app-btn" class="hidden w-full md:w-auto bg-white/10 hover:bg-white/20 border border-teal-400/40 text-teal-100 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all items-center justify-center gap-2">
                         Install app
                     </button>
 
-                    <button id="login-btn" onclick="openLoginModal()" class="w-full md:w-auto bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center">
+                    <button id="login-btn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
                         Login / Sign Up
                     </button>
                     
-                    <div id="user-info" class="hidden items-center justify-between w-full md:w-auto gap-3">
+                    <div id="user-info" class="hidden items-center justify-end gap-2 sm:gap-3">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 truncate">
-                            <span id="user-email" class="text-xs sm:text-sm font-semibold text-teal-200 truncate max-w-[180px] sm:max-w-[220px]"></span>
+                            <span id="user-email" class="hidden sm:inline text-xs sm:text-sm font-semibold text-teal-200 truncate max-w-[180px] sm:max-w-[220px]"></span>
                             <span id="pro-badge" class="hidden items-center gap-1 shrink-0">
                                 <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">PRO</span>
                                 <span id="valid-till" class="text-[10px] text-slate-300"></span>
                             </span>
                         </div>
-                        <button id="logout-btn" onclick="handleLogout()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+                        <button id="logout-btn" onclick="handleLogout()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition" aria-label="Log out">
                             Logout
                         </button>
                     </div>
@@ -178,18 +178,32 @@
         <nav class="hidden md:flex gap-1 mb-5 bg-white rounded-xl p-1.5 shadow-sm border border-slate-200" role="tablist" aria-label="Sections">
             <button role="tab" id="tab-desktop-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
             <button role="tab" id="tab-desktop-rank" onclick="switchTab('rank')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
-            <button role="tab" id="tab-desktop-college" onclick="switchTab('college')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>College</button>
+            <button role="tab" id="tab-desktop-college" onclick="switchTab('college')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Colleges</button>
             <button role="tab" id="tab-desktop-compare" onclick="switchTab('compare')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
         </nav>
         <section id="panel-cutoffs" class="tab-panel active" role="tabpanel" aria-label="Cutoffs">
 <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border border-slate-200">
+            <!-- Collapsed summary, shown once the filters are set -->
+            <button type="button" id="filterSummaryBar" onclick="toggleFilterBody()"
+                    class="hidden w-full items-center justify-between gap-3 text-left mb-4">
+                <span class="min-w-0">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Showing</span>
+                    <span id="filterSummaryText" class="block text-sm font-bold text-slate-800 truncate"></span>
+                </span>
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-lg">
+                    Change
+                    <svg id="filterSummaryChevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+                </span>
+            </button>
+
+            <div id="filterBody">
             <!-- Rank + Search -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
                 <div class="md:col-span-3">
                     <label class="block text-xs font-bold text-indigo-900 mb-1">🎯 Enter Your Rank</label>
                     <input type="number" aria-label="Your NEET PG or INI-CET rank" id="rankInput" placeholder="e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
                            class="w-full p-2.5 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-semibold text-base bg-indigo-50/40">
-                    <p class="text-[11px] text-slate-500 mt-1">Highlights colleges within your rank range.</p>
+                    <p class="text-xs text-slate-600 mt-1">Highlights colleges within your rank range.</p>
                 </div>
             </div>
 
@@ -245,6 +259,7 @@
 
             <!-- What is currently narrowing the results -->
             <div id="activeFilterChips" class="hidden flex-wrap gap-2 mt-3"></div>
+            </div><!-- /filterBody -->
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4 border-slate-100">
                 <span id="resultsCount" class="text-sm font-medium text-slate-600">Loading counseling datasets...</span>
@@ -257,7 +272,7 @@
                         <option value="seats">Most seats</option>
                         <option value="college">College name: A-Z</option>
                     </select>
-                    <button id="resetBtn" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold underline">Reset All Filters</button>
+                    <button id="resetBtn" class="text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:border-rose-300 hover:text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">Reset All Filters</button>
                 </div>
             </div>
         </div>
@@ -873,7 +888,7 @@
         </div>
     </div>
 
-    <button id="contactBtn" onclick="openContactModal()" class="fixed bottom-6 right-6 z-40 bg-indigo-600 hover:bg-indigo-500 text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition" title="Contact Us">
+    <button id="contactBtn" onclick="openContactModal()" class="fixed bottom-24 md:bottom-6 right-5 md:right-6 z-[46] bg-indigo-600 hover:bg-indigo-500 text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition" title="Contact Us">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
     </button>
 
@@ -2149,6 +2164,35 @@ function normalizeCourseName(raw) {
             courseDropdown.innerHTML = html;
             courseDropdown.classList.remove('hidden');
         }
+        // ========== COLLAPSIBLE FILTERS ==========
+        // The header, rank box and filters used to fill the whole first screen,
+        // so no cutoff was visible without scrolling. Once the filters are set
+        // the panel folds into a one-line summary.
+        window.toggleFilterBody = function (force) {
+            const body = document.getElementById('filterBody');
+            const bar = document.getElementById('filterSummaryBar');
+            const chev = document.getElementById('filterSummaryChevron');
+            if (!body) return;
+            const collapse = typeof force === 'boolean' ? force : !body.classList.contains('hidden');
+            body.classList.toggle('hidden', collapse);
+            bar.classList.toggle('hidden', !collapse);
+            bar.classList.toggle('flex', collapse);
+            if (chev) chev.style.transform = collapse ? 'rotate(-90deg)' : '';
+        };
+
+        function updateFilterSummary() {
+            const bits = [];
+            const exam = examFilter.value || 'All exams';
+            const year = yearFilter.value || 'all years';
+            const round = roundFilter.value || 'all rounds';
+            bits.push(`${exam} · ${year} · ${round}`);
+            if (selectedCourseValue) bits.push(selectedCourseValue);
+            if (quotaFilter.value) bits.push(quotaFilter.value);
+            if (categoryFilter.value) bits.push(categoryFilter.value);
+            const txt = document.getElementById('filterSummaryText');
+            if (txt) txt.textContent = bits.join(' · ');
+        }
+
         window.selectCourse = function(name) {
             selectedCourseValue = name;
             courseInput.value = name || "";
@@ -2856,6 +2900,15 @@ function normalizeCourseName(raw) {
                 displayData = data.slice(pageStart, pageStart + PAGE_SIZE);
             }
 
+            // The collapsed summary follows whatever is selected now.
+            updateFilterSummary();
+            // On a phone, fold the panel the first time results appear so the
+            // table is on screen without scrolling. Tapping 'Change' reopens it.
+            if (!window.__filtersFolded && window.innerWidth < 768) {
+                window.__filtersFolded = true;
+                toggleFilterBody(true);
+            }
+
             // Each rendered row gets an id so its seat count can open the detail.
             window.__seatRows = [];
             let rows = '';
@@ -3543,7 +3596,7 @@ function normalizeCourseName(raw) {
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-[45] bg-white border-t border-slate-200 flex items-stretch shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" role="tablist" aria-label="Sections">
         <button role="tab" id="tab-mobile-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
         <button role="tab" id="tab-mobile-rank" onclick="switchTab('rank')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
-        <button role="tab" id="tab-mobile-college" onclick="switchTab('college')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>College</button>
+        <button role="tab" id="tab-mobile-college" onclick="switchTab('college')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Colleges</button>
         <button role="tab" id="tab-mobile-compare" onclick="switchTab('compare')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
     </nav>
     <footer class="max-w-7xl mx-auto px-4 py-8 text-center border-t border-slate-200 mt-12">
