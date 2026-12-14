@@ -54,10 +54,12 @@
         /* Tabs */
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
-        .tab-btn { color: #475569; }
-        .tab-btn.active { color: #4338ca; background: #eef2ff; }
-        .tab-btn-m { color: #94a3b8; }
-        .tab-btn-m.active { color: #4f46e5; }
+        .tab-btn { color: #334155; }
+        .tab-btn:hover { background: #f1f5f9; }
+        .tab-btn.active { color: #ffffff; background: #4338ca; box-shadow: 0 2px 6px rgba(67,56,202,.35); }
+        .tab-btn-m { color: #64748b; border-top: 3px solid transparent; }
+        .tab-btn-m.active { color: #4338ca; background: #eef2ff; border-top-color: #4338ca; }
+        .tab-btn-m.active svg { transform: translateY(-1px); }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
@@ -184,10 +186,10 @@
             <!-- Rank + Search -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
                 <div class="md:col-span-3">
-                    <label class="block text-sm font-bold text-indigo-900 mb-1.5">🎯 Enter Your Rank</label>
+                    <label class="block text-xs font-bold text-indigo-900 mb-1">🎯 Enter Your Rank</label>
                     <input type="number" aria-label="Your NEET PG or INI-CET rank" id="rankInput" placeholder="e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
-                           class="w-full p-3.5 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-bold text-lg bg-indigo-50/40">
-                    <p class="text-xs text-slate-500 mt-1.5">Highlights colleges within your rank range. Use the College tab to look one college up by name.</p>
+                           class="w-full p-2.5 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-semibold text-base bg-indigo-50/40">
+                    <p class="text-[11px] text-slate-500 mt-1">Highlights colleges within your rank range.</p>
                 </div>
             </div>
 
@@ -1823,11 +1825,19 @@ function normalizeCourseName(raw) {
             courseDropdown.classList.add('hidden');
             filterAndRender();
         };
-        courseInput.addEventListener('focus', () => renderCourseDropdown(courseInput.value));
+        // Opening the list always shows every course this filter set allows - it
+        // used to filter by whatever was already selected, so a second choice meant
+        // clearing the first one.
+        courseInput.addEventListener('focus', () => {
+            renderCourseDropdown(courseInput.value === selectedCourseValue ? '' : courseInput.value);
+        });
+        courseInput.addEventListener('click', () => {
+            renderCourseDropdown(courseInput.value === selectedCourseValue ? '' : courseInput.value);
+        });
+        // Typing narrows the list only. Filtering on every keystroke is what made
+        // the whole panel feel sluggish; the table updates when a course is picked.
         courseInput.addEventListener('input', () => {
-            selectedCourseValue = courseInput.value;
             renderCourseDropdown(courseInput.value);
-            filterAndRender();
         });
         document.addEventListener('click', e => {
             if (!courseWrapper.contains(e.target)) courseDropdown.classList.add('hidden');
@@ -2248,7 +2258,7 @@ function normalizeCourseName(raw) {
         // course and the quota list drops to quotas that actually run it.
         let lastFacetSignature = '';
 
-        function facetRows(exclude) {
+        function facetRows(exclude) {   // kept for the compare panel's own use
             const exam = examFilter.value;
             const year = yearFilter.value;
             const round = roundFilter.value;
@@ -2285,37 +2295,94 @@ function normalizeCourseName(raw) {
             return set;
         }
 
-        function refreshFacetedOptions() {
-            if (!dataIndex || !allData.length) return;
+        // Everything the filters need, in a single pass over the loaded rows.
+        // This used to be four passes - one for the results and one each for the
+        // quota, category and course lists - and on a full load (175,000 rows)
+        // that is what made changing a filter feel slow.
+        function computeFiltered() {
+            const exam = examFilter.value;
+            const year = yearFilter.value;
+            const round = roundFilter.value;
+            const quota = quotaFilter.value;
+            const category = categoryFilter.value;
+            const course = selectedCourseValue.toLowerCase().trim();
+            const searchVal = searchInput.value.toLowerCase().trim();
+            const searchTerms = searchTermsFor(searchVal);
+            const userRank = parseInt(rankInput.value);
+            const hasRank = !isNaN(userRank);
+
+            const filtered = [];
+            const quotaSet = new Set(), categorySet = new Set();
+            const courseSet = new Set(), collegeSet = new Set();
+
+            for (let i = 0; i < allData.length; i++) {
+                const r = allData[i];
+                if (exam && String(r.Exam) !== exam) continue;
+                if (year && String(r.Year) !== year) continue;
+                if (round && String(r.Round) !== round) continue;
+
+                const okQuota = !quota || r.Display_Quota === quota;
+                const okCat = !category || String(r.Allotted_Category) === category;
+                const okCourse = !course || (r.Display_Course && r.Display_Course.toLowerCase().includes(course));
+                const okRank = !hasRank || (r.Closing_Rank && userRank <= r.Closing_Rank);
+                let okSearch = true;
+                if (searchVal) {
+                    // built once per row and kept, since searching is the slow case
+                    const hay = r._hay || (r._hay = ((r.Display_Institute || '') + ' ' +
+                        (r.Allotted_Institute || '') + ' ' + (r.Display_Course || '') + ' ' +
+                        (r.Course || '')).toLowerCase());
+                    okSearch = searchTerms.some(t => hay.includes(t));
+                }
+
+                if (okQuota && okCat && okCourse && okRank && okSearch) filtered.push(r);
+
+                // Each list ignores its own filter, so picking a quota still shows
+                // the other quotas that exist alongside it.
+                if (okCat && okCourse && okRank && okSearch) {
+                    if (r.Display_Quota) quotaSet.add(r.Display_Quota);
+                }
+                if (okQuota && okCourse && okRank && okSearch) {
+                    if (r.Allotted_Category) categorySet.add(r.Allotted_Category);
+                }
+                if (okQuota && okCat && okRank && okSearch) {
+                    if (r.Display_Course) courseSet.add(r.Display_Course);
+                    if (r.Display_Institute) collegeSet.add(r.Display_Institute);
+                }
+            }
+            return { filtered, quotaSet, categorySet, courseSet, collegeSet };
+        }
+
+        function refreshFacetedOptions(state) {
+            if (!dataIndex || !allData.length) return false;
 
             const signature = [examFilter.value, yearFilter.value, roundFilter.value,
                 quotaFilter.value, categoryFilter.value, selectedCourseValue,
                 searchInput.value, rankInput.value, loadedFiles.size].join('|');
-            if (signature === lastFacetSignature) return;
+            if (signature === lastFacetSignature) return false;
             lastFacetSignature = signature;
 
             // Quota: everything except the quota filter itself.
-            const quotaSet = rebuildSelect(quotaFilter, facetRows('quota').map(r => r.Display_Quota), 'All Quotas', quotaFilter.value);
+            const quotaSet = rebuildSelect(quotaFilter, [...state.quotaSet], 'All Quotas', quotaFilter.value);
             const singleQuota = quotaSet.size <= 1;
             quotaFilter.disabled = singleQuota;
             quotaFilter.title = singleQuota ? 'All matching seats are in one quota' : '';
             quotaFilter.classList.toggle('opacity-50', singleQuota);
 
             // Category: everything except the category filter.
-            rebuildSelect(categoryFilter, facetRows('category').map(r => r.Allotted_Category), 'All Categories', categoryFilter.value);
+            rebuildSelect(categoryFilter, [...state.categorySet], 'All Categories', categoryFilter.value);
 
             // Course: everything except the course filter.
-            const courseRows = facetRows('course');
-            const courseSet = new Set(courseRows.map(r => r.Display_Course).filter(Boolean));
-            filteredCoursesList = sortCourses(courseSet);
-            if (selectedCourseValue && !courseSet.has(selectedCourseValue)) {
+            filteredCoursesList = sortCourses(state.courseSet);
+            if (selectedCourseValue && !state.courseSet.has(selectedCourseValue)) {
                 selectedCourseValue = '';
                 courseInput.value = '';
+                return true;
             }
 
             // Main search suggestions follow the same rules. The compare panel keeps
             // using the full list, because it asks about other years on purpose.
-            facetedColleges = [...new Set(courseRows.map(r => r.Display_Institute).filter(Boolean))].sort();
+            facetedColleges = [...state.collegeSet].sort();
+            return false;
         }
 
         async function filterAndRender() {
@@ -2334,40 +2401,13 @@ function normalizeCourseName(raw) {
                 return;
             }
 
-            // Narrow the dropdowns to what exists, then read the values (this can clear
-            // a selection that no longer matches anything).
-            refreshFacetedOptions();
-
+            // One pass gives both the rows and the dropdown contents. If narrowing
+            // the dropdowns clears a selection that no longer matches anything, the
+            // pass runs once more with the cleared value.
+            let state = computeFiltered();
+            if (refreshFacetedOptions(state)) state = computeFiltered();
+            const filtered = state.filtered;
             const userRank = parseInt(rankInput.value);
-            const searchVal = searchInput.value.toLowerCase().trim();
-            const searchTerms = searchTermsFor(searchVal);
-            const selectedExam = examFilter.value;
-            const selectedYear = yearFilter.value;
-            const selectedRound = roundFilter.value;
-            const selectedQuota = quotaFilter.value;
-            const selectedCategory = categoryFilter.value;
-            const selectedCourse = selectedCourseValue.toLowerCase().trim();
-
-            const filtered = allData.filter(item => {
-                const matchesRank = isNaN(userRank) || (item.Closing_Rank && userRank <= item.Closing_Rank);
-
-                const matchesSearch = !searchVal || searchTerms.some(t =>
-                    (item.Display_Institute && item.Display_Institute.toLowerCase().includes(t)) ||
-                    (item.Allotted_Institute && item.Allotted_Institute.toLowerCase().includes(t)) ||
-                    (item.Display_Course && item.Display_Course.toLowerCase().includes(t)) ||
-                    (item.Course && item.Course.toLowerCase().includes(t)));
-
-                const matchesExam = !selectedExam || String(item.Exam) === selectedExam;
-                const matchesYear = !selectedYear || String(item.Year) === selectedYear;
-                const matchesRound = !selectedRound || String(item.Round) === selectedRound;
-                const matchesQuota = !selectedQuota || item.Display_Quota === selectedQuota;
-                const matchesCategory = !selectedCategory || String(item.Allotted_Category) === selectedCategory;
-                const matchesCourse = !selectedCourse ||
-                    (item.Display_Course && item.Display_Course.toLowerCase().includes(selectedCourse));
-
-                return matchesRank && matchesSearch && matchesExam && matchesYear &&
-                       matchesRound && matchesQuota && matchesCategory && matchesCourse;
-            });
 
             // File order is arbitrary, so sort before the 200-row slice is taken.
             const hasRank = !isNaN(userRank);
@@ -3057,10 +3097,15 @@ function normalizeCourseName(raw) {
         if (sortSelect) sortSelect.addEventListener('change', () => filterAndRender());
 
         // NEET PG ranks run to about 2.4 lakh; anything outside that is a typo.
+        // Typing a rank used to re-filter on every digit. Wait until the typing
+        // stops, so "5000" is one filter pass instead of four.
+        let rankTimer = null;
         rankInput.addEventListener('input', () => {
             const v = parseInt(rankInput.value, 10);
             if (!isNaN(v) && v > 250000) rankInput.value = '250000';
             if (!isNaN(v) && v < 0) rankInput.value = '';
+            clearTimeout(rankTimer);
+            rankTimer = setTimeout(() => filterAndRender(), 350);
         });
 
         resetBtn.addEventListener('click', () => {
