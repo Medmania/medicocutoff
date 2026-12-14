@@ -126,6 +126,23 @@ for (const [key, name] of firstPass) {
   canonicalNames.add(chosen);
 }
 
+// Third pass: merges a human approved by reading the near-duplicate review.
+// tools/college-merges.json holds [{from, to}] for colleges the PDFs name
+// differently enough that no rule could join them safely.
+const mergesPath = path.join(__dirname, 'college-merges.json');
+if (fs.existsSync(mergesPath)) {
+  const approved = JSON.parse(fs.readFileSync(mergesPath, 'utf8'));
+  const toCanonical = new Map(approved.map(m => [m.from, m.to]));
+  let applied = 0;
+  for (const [key, name] of Object.entries(collegeMap)) {
+    const dest = toCanonical.get(name);
+    if (dest && dest !== name) { collegeMap[key] = dest; applied++; }
+  }
+  for (const m of approved) canonicalNames.delete(m.from);
+  for (const name of Object.values(collegeMap)) canonicalNames.add(name);
+  console.log(`  approved merges: ${approved.length} (${applied} spellings remapped)`);
+}
+
 const sortYears = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const out = {
   generated: new Date().toISOString().slice(0, 10),
