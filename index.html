@@ -2112,7 +2112,7 @@ function normalizeCourseName(raw) {
         // ========== EXACT RANK LOOKUP ==========
         // rank_index.json holds one row per rank per round: what that rank was
         // allotted. Only rounds whose PDF has been converted are in it.
-        let rankIndex = null, rankIndexPromise = null, rankLookupRound = null;
+        let rankIndex = null, rankIndexPromise = null, rankLookupRound = null, rankLookupMode = 'exact';
 
         function loadRankIndex() {
             if (!rankIndexPromise) {
@@ -2133,14 +2133,20 @@ function normalizeCourseName(raw) {
             scope.textContent = 'Loading…';
             try {
                 const data = await loadRankIndex();
-                // Prefer the round currently on screen; otherwise the newest one indexed.
+                // Exact answer if this round's PDF has been converted; otherwise fall back
+                // to the aggregate rows already on screen and answer with ranges.
                 rankLookupRound = data.rounds.find(r => r.exam === examFilter.value &&
-                        r.year === yearFilter.value && r.round === roundFilter.value) ||
-                    data.rounds[data.rounds.length - 1];
-                const covered = data.rounds.map(r => `${r.exam} ${r.year} ${r.round}`);
-                scope.textContent = `${rankLookupRound.exam} ${rankLookupRound.year} ${rankLookupRound.round} · ` +
-                    `${rankLookupRound.rows.length.toLocaleString()} ranks` +
-                    (data.rounds.length > 1 ? ` · other rounds indexed: ${covered.filter(c => c !== `${rankLookupRound.exam} ${rankLookupRound.year} ${rankLookupRound.round}`).length}` : '');
+                        r.year === yearFilter.value && r.round === roundFilter.value) || null;
+                rankLookupMode = rankLookupRound ? 'exact' : 'range';
+                if (rankLookupMode === 'exact') {
+                    scope.textContent = `${rankLookupRound.exam} ${rankLookupRound.year} ${rankLookupRound.round} · ` +
+                        `${rankLookupRound.rows.length.toLocaleString()} ranks · exact allotment`;
+                } else {
+                    const label = [examFilter.value || 'All exams', yearFilter.value || 'all years',
+                        roundFilter.value || 'all rounds'].join(' · ');
+                    scope.textContent = `${label} · this round is not rank-indexed yet, ` +
+                        `so these are the seats that rank fell within`;
+                }
                 document.getElementById('rankLookupInput').focus();
             } catch (err) {
                 scope.textContent = 'Could not load the rank index.';
@@ -2156,8 +2162,34 @@ function normalizeCourseName(raw) {
             const input = document.getElementById('rankLookupInput');
             const out = document.getElementById('rankLookupResult');
             const wanted = parseInt(input.value, 10);
-            if (!rankIndex || !rankLookupRound) { out.textContent = 'The rank index is still loading.'; return; }
+            if (!rankIndex) { out.textContent = 'The rank index is still loading.'; return; }
             if (isNaN(wanted) || wanted < 1) { out.textContent = 'Enter a rank first.'; return; }
+
+            if (rankLookupMode === 'range') {
+                // No rank-level file for this round: show the seat groups this rank fell
+                // inside (opening <= rank <= closing), best match first.
+                const hits = allData.filter(r => r.Opening_Rank && r.Closing_Rank &&
+                    wanted >= r.Opening_Rank && wanted <= r.Closing_Rank)
+                    .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank))
+                    .slice(0, 8);
+                if (!hits.length) {
+                    out.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-amber-900">
+                        No seat in the loaded data has an opening rank at or below
+                        <strong>${wanted.toLocaleString()}</strong> and a closing rank at or above it.</div>`;
+                    return;
+                }
+                out.innerHTML = `<div class="text-xs text-slate-500 mb-2">${hits.length} seat${hits.length > 1 ? 's' : ''} that rank fell within:</div>` +
+                    hits.map(r => `<div class="rounded-xl border border-slate-200 p-3 mb-2">
+                        <div class="font-bold text-slate-900 text-sm">${esc(r.Display_Institute)}</div>
+                        <div class="text-indigo-700 font-semibold text-xs mt-0.5">${esc(r.Display_Course)}</div>
+                        <div class="flex flex-wrap gap-1.5 pt-1.5">
+                            <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(r.Display_Quota)}</span>
+                            <span class="inline-block px-2 py-0.5 text-[11px] bg-indigo-50 text-indigo-700 rounded">${esc(r.Allotted_Category)}</span>
+                            <span class="inline-block px-2 py-0.5 text-[11px] bg-emerald-50 text-emerald-700 rounded">${r.Opening_Rank.toLocaleString()} – ${r.Closing_Rank.toLocaleString()}</span>
+                        </div>
+                    </div>`).join('');
+                return;
+            }
 
             // rows are sorted by rank, so binary search
             const rows = rankLookupRound.rows;
