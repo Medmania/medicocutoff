@@ -50,6 +50,15 @@
     }
     </script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
+<style>
+        /* Tabs */
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .tab-btn { color: #475569; }
+        .tab-btn.active { color: #4338ca; background: #eef2ff; }
+        .tab-btn-m { color: #94a3b8; }
+        .tab-btn-m.active { color: #4f46e5; }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
@@ -163,8 +172,15 @@
             </div>
         </div>
     </header>
-    <main class="max-w-7xl mx-auto px-4 pb-16">
-        <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border border-slate-200">
+    <main class="max-w-7xl mx-auto px-4 pb-24 md:pb-16">
+        <nav class="hidden md:flex gap-1 mb-5 bg-white rounded-xl p-1.5 shadow-sm border border-slate-200" role="tablist" aria-label="Sections">
+            <button role="tab" id="tab-desktop-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
+            <button role="tab" id="tab-desktop-rank" onclick="switchTab('rank')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
+            <button role="tab" id="tab-desktop-college" onclick="switchTab('college')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>College</button>
+            <button role="tab" id="tab-desktop-compare" onclick="switchTab('compare')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
+        </nav>
+        <section id="panel-cutoffs" class="tab-panel active" role="tabpanel" aria-label="Cutoffs">
+<div class="bg-white rounded-2xl shadow-md p-6 mb-6 border border-slate-200">
             <!-- Rank + Search -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
                 <div class="md:col-span-1">
@@ -255,7 +271,95 @@
         </div>
 
         <!-- ==================== COMPARE PANEL ==================== -->
-        <div id="comparePanel" class="hidden bg-white rounded-2xl shadow-md p-6 mb-6 border border-indigo-200 relative overflow-hidden">
+        <!-- Results Table -->
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-200">
+            <div class="overflow-x-auto hidden md:block">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="py-4 px-4 sm:px-6">Exam & Year</th>
+                            <th class="py-4 px-4 sm:px-6">Round</th>
+                            <th class="py-4 px-4 sm:px-6">College / Institute</th>
+                            <th class="py-4 px-4 sm:px-6">Course</th>
+                            <th class="py-4 px-4 sm:px-6">Quota & Category</th>
+                            <th class="py-4 px-4 sm:px-6 text-emerald-400 font-bold">Opening Rank</th>
+                            <th class="py-4 px-4 sm:px-6 text-rose-400 font-bold">Closing Rank</th>
+                            <th class="py-4 px-4 sm:px-6 text-indigo-300 font-bold">Total Seats</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-200 text-sm text-slate-700">
+                        <tr><td colspan="8" class="py-10 text-center text-slate-500">Loading datasets, please wait...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile card list (the table is hidden below md) -->
+            <div id="cardList" class="md:hidden divide-y divide-slate-200"></div>
+
+            <!-- Pagination -->
+            <div id="pager" class="hidden border-t border-slate-200 bg-slate-50 px-4 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <p id="pagerSummary" class="text-xs sm:text-sm text-slate-600"></p>
+                    <div class="flex items-center gap-2">
+                        <button id="pagerFirst" onclick="gotoPage(1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">First</button>
+                        <button id="pagerPrev" onclick="gotoPage(currentPage - 1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Prev</button>
+                        <label for="pagerInput" class="text-xs text-slate-500">Page</label>
+                        <input id="pagerInput" type="number" min="1" aria-label="Jump to page"
+                               class="w-16 px-2 py-2 border border-slate-300 rounded-lg text-sm text-center font-semibold text-slate-800"
+                               onchange="gotoPage(parseInt(this.value, 10))">
+                        <span id="pagerTotal" class="text-xs text-slate-500"></span>
+                        <button id="pagerNext" onclick="gotoPage(currentPage + 1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+                        <button id="pagerLast" onclick="gotoPage(totalPages)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Last</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section id="panel-rank" class="tab-panel" role="tabpanel" aria-label="Rank lookup">
+            <div class="bg-white rounded-2xl shadow-md p-6 border border-slate-200">
+                <h2 class="text-xl font-extrabold text-slate-900 mb-1">What did a rank get?</h2>
+                <p id="rankLookupScope" class="text-xs text-slate-500 mb-4">Loading…</p>
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
+                        <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Year</span>
+                        <select id="rankLookupYear" onchange="rankLookupCascade()" aria-label="Year for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Round</span>
+                        <select id="rankLookupRound" aria-label="Round for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                </div>
+                <input id="rankLookupInput" type="number" inputmode="numeric" min="1" placeholder="Enter a rank, e.g. 5412"
+                       aria-label="Rank to look up"
+                       class="w-full p-3.5 border-2 border-indigo-300 rounded-xl text-lg font-bold text-slate-900">
+                <button onclick="lookupRank()" class="mt-3 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl">Look up this rank</button>
+                <div id="rankLookupResult" class="mt-4 text-sm text-slate-700"></div>
+            </div>
+        </section>
+
+        <section id="panel-college" class="tab-panel" role="tabpanel" aria-label="College cutoffs">
+            <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border border-slate-200">
+                <h2 class="text-xl font-extrabold text-slate-900 mb-1">One college, every round</h2>
+                <p class="text-xs text-slate-500 mb-4">Pick a college to see every cutoff it has appeared in, across all years and rounds.</p>
+                <label class="block text-sm font-bold text-indigo-900 mb-1.5" for="collegeSearch">College</label>
+                <input id="collegeSearch" type="text" autocomplete="off" placeholder="Type a college name, e.g. Maulana Azad"
+                       class="w-full p-3.5 border-2 border-indigo-300 rounded-xl text-slate-900 font-semibold">
+                <div id="collegeSuggestions" class="mt-1"></div>
+                <p id="collegeStatus" class="text-xs text-slate-500 mt-2"></p>
+            </div>
+            <div id="collegeResults"></div>
+        </section>
+
+        <section id="panel-compare" class="tab-panel" role="tabpanel" aria-label="Compare">
+<div id="comparePanel" class="bg-white rounded-2xl shadow-md p-6 border border-indigo-200 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400"></div>
             
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -357,49 +461,7 @@
             </div>
         </div>
 
-        <!-- Results Table -->
-        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-200">
-            <div class="overflow-x-auto hidden md:block">
-                <table class="w-full text-left border-collapse">
-                    <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
-                        <tr>
-                            <th class="py-4 px-4 sm:px-6">Exam & Year</th>
-                            <th class="py-4 px-4 sm:px-6">Round</th>
-                            <th class="py-4 px-4 sm:px-6">College / Institute</th>
-                            <th class="py-4 px-4 sm:px-6">Course</th>
-                            <th class="py-4 px-4 sm:px-6">Quota & Category</th>
-                            <th class="py-4 px-4 sm:px-6 text-emerald-400 font-bold">Opening Rank</th>
-                            <th class="py-4 px-4 sm:px-6 text-rose-400 font-bold">Closing Rank</th>
-                            <th class="py-4 px-4 sm:px-6 text-indigo-300 font-bold">Total Seats</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody" class="divide-y divide-slate-200 text-sm text-slate-700">
-                        <tr><td colspan="8" class="py-10 text-center text-slate-500">Loading datasets, please wait...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Mobile card list (the table is hidden below md) -->
-            <div id="cardList" class="md:hidden divide-y divide-slate-200"></div>
-
-            <!-- Pagination -->
-            <div id="pager" class="hidden border-t border-slate-200 bg-slate-50 px-4 py-3">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <p id="pagerSummary" class="text-xs sm:text-sm text-slate-600"></p>
-                    <div class="flex items-center gap-2">
-                        <button id="pagerFirst" onclick="gotoPage(1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">First</button>
-                        <button id="pagerPrev" onclick="gotoPage(currentPage - 1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Prev</button>
-                        <label for="pagerInput" class="text-xs text-slate-500">Page</label>
-                        <input id="pagerInput" type="number" min="1" aria-label="Jump to page"
-                               class="w-16 px-2 py-2 border border-slate-300 rounded-lg text-sm text-center font-semibold text-slate-800"
-                               onchange="gotoPage(parseInt(this.value, 10))">
-                        <span id="pagerTotal" class="text-xs text-slate-500"></span>
-                        <button id="pagerNext" onclick="gotoPage(currentPage + 1)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
-                        <button id="pagerLast" onclick="gotoPage(totalPages)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">Last</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+                </section>
     </main>
 
     <!-- ==================== MODALS ==================== -->
@@ -477,38 +539,6 @@
     <button id="contactBtn" onclick="openContactModal()" class="fixed bottom-6 right-6 z-40 bg-indigo-600 hover:bg-indigo-500 text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition" title="Contact Us">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
     </button>
-
-    <div id="rankLookupModal" role="dialog" aria-modal="true" aria-labelledby="rankLookupTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[75] p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
-            <h3 id="rankLookupTitle" class="text-lg font-extrabold text-slate-900 mb-1">What did a rank get?</h3>
-            <p id="rankLookupScope" class="text-xs text-slate-500 mb-3">Loading…</p>
-
-            <div class="grid grid-cols-3 gap-2 mb-3">
-                <label class="block">
-                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
-                    <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
-                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
-                </label>
-                <label class="block">
-                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Year</span>
-                    <select id="rankLookupYear" onchange="rankLookupCascade()" aria-label="Year for the rank lookup"
-                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
-                </label>
-                <label class="block">
-                    <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Round</span>
-                    <select id="rankLookupRound" aria-label="Round for the rank lookup"
-                            class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800"></select>
-                </label>
-            </div>
-
-            <input id="rankLookupInput" type="number" inputmode="numeric" min="1" placeholder="e.g. 5412"
-                   aria-label="Rank to look up"
-                   class="w-full p-3 border-2 border-indigo-300 rounded-xl text-lg font-bold text-slate-900">
-            <button onclick="lookupRank()" class="mt-3 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl">Look up</button>
-            <div id="rankLookupResult" class="mt-4 text-sm text-slate-700"></div>
-            <button onclick="closeRankLookup()" class="mt-4 w-full text-slate-500 hover:text-slate-700 font-semibold text-sm">Close</button>
-        </div>
-    </div>
 
     <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[70] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
@@ -1375,6 +1405,34 @@ function normalizeCourseName(raw) {
         }
 
         // The manifest shortcuts open ?exam=NEETPG / ?exam=INICET.
+        // ========== TABS ==========
+        const TABS = ['cutoffs', 'rank', 'college', 'compare'];
+        let currentTab = 'cutoffs';
+
+        window.switchTab = function (name, opts) {
+            if (!TABS.includes(name)) name = 'cutoffs';
+            currentTab = name;
+            TABS.forEach(k => {
+                const panel = document.getElementById('panel-' + k);
+                if (panel) panel.classList.toggle('active', k === name);
+                const d = document.getElementById('tab-desktop-' + k);
+                const m = document.getElementById('tab-mobile-' + k);
+                if (d) d.classList.toggle('active', k === name);
+                if (m) m.classList.toggle('active', k === name);
+            });
+            if (!opts || !opts.noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (name === 'rank') ensureRankLookupReady();
+            if (name === 'college') ensureCollegeTabReady();
+            if (name === 'compare') {
+                populateCompareDropdowns();
+                if (cmpSelectedYears.size === 0 && dataIndex) {
+                    dataIndex.years.slice().sort().reverse().slice(0, 3).forEach(y => cmpSelectedYears.add(y));
+                    renderCmpYears();
+                }
+            }
+            syncUrl();
+        };
+
         // ---- pagination ----
         const PAGE_SIZE = 100;
         let currentPage = 1;
@@ -1402,7 +1460,8 @@ function normalizeCourseName(raw) {
                 exam: p.get('exam') || '', year: p.get('year') || '', round: p.get('round') || '',
                 quota: p.get('quota') || '', category: p.get('category') || '',
                 course: p.get('course') || '', rank: p.get('rank') || '',
-                q: p.get('q') || '', page: parseInt(p.get('page') || '1', 10) || 1
+                q: p.get('q') || '', page: parseInt(p.get('page') || '1', 10) || 1,
+                tab: p.get('tab') || 'cutoffs'
             };
         }
 
@@ -1417,6 +1476,7 @@ function normalizeCourseName(raw) {
             if (rankInput.value) p.set('rank', rankInput.value);
             if (searchInput.value.trim()) p.set('q', searchInput.value.trim());
             if (currentPage > 1) p.set('page', currentPage);
+            if (currentTab && currentTab !== 'cutoffs') p.set('tab', currentTab);
             const qs = p.toString();
             try { history.replaceState(null, '', qs ? '?' + qs : location.pathname); } catch (e) { /* file:// */ }
         }
@@ -1484,6 +1544,7 @@ function normalizeCourseName(raw) {
             renderRecentSearches();
             if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
             await filterAndRender();
+            switchTab(urlState().tab, { noScroll: true });
 
             // A shared link's quota / category / course / page, now that the
             // dropdowns exist.
@@ -1661,19 +1722,8 @@ function normalizeCourseName(raw) {
         let cmpCurrentView = 'table';
         let lastCmpData = null;
 
-        function openComparePanel() {
-            document.getElementById('comparePanel').classList.remove('hidden');
-            document.getElementById('comparePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            populateCompareDropdowns();
-            if (cmpSelectedYears.size === 0 && dataIndex) {
-                const years = dataIndex.years.slice().sort().reverse();
-                years.slice(0, 3).forEach(y => cmpSelectedYears.add(y));
-                renderCmpYears();
-            }
-        }
-        function closeComparePanel() {
-            document.getElementById('comparePanel').classList.add('hidden');
-        }
+        function openComparePanel() { switchTab('compare'); }
+        function closeComparePanel() { switchTab('cutoffs'); }
 
         function populateCompareDropdowns() {
             if (!dataIndex) return;
@@ -2412,6 +2462,108 @@ function normalizeCourseName(raw) {
             document.getElementById('pagerLast').disabled = currentPage === totalPages;
         }
 
+        // ========== COLLEGE TAB ==========
+        let collegeTabWired = false;
+        let collegeAllLoaded = false;
+
+        function ensureCollegeTabReady() {
+            const input = document.getElementById('collegeSearch');
+            if (!input || collegeTabWired) return;
+            collegeTabWired = true;
+            input.addEventListener('input', renderCollegeSuggestions);
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const first = document.querySelector('#collegeSuggestions button');
+                    if (first) first.click();
+                }
+            });
+        }
+
+        function renderCollegeSuggestions() {
+            const box = document.getElementById('collegeSuggestions');
+            const q = document.getElementById('collegeSearch').value.trim();
+            if (!box) return;
+            if (q.length < 2) { box.innerHTML = ''; return; }
+            const terms = searchTermsFor(q);
+            const matches = allCleanColleges
+                .filter(n => terms.some(t => n.toLowerCase().includes(t)))
+                .slice(0, 8);
+            if (!matches.length) {
+                box.innerHTML = '<p class="text-xs text-slate-500 px-2 py-2">No college matches that.</p>';
+                return;
+            }
+            box.innerHTML = matches.map((n, i) =>
+                `<button type="button" data-i="${i}" class="college-sugg block w-full text-left px-3 py-2 text-sm rounded-lg hover:bg-indigo-50 text-slate-800 border-b border-slate-100 last:border-0">${esc(n)}</button>`
+            ).join('');
+            box.querySelectorAll('button').forEach(b => { b.onclick = () => showCollege(matches[Number(b.dataset.i)]); });
+        }
+
+        async function showCollege(name) {
+            const status = document.getElementById('collegeStatus');
+            const out = document.getElementById('collegeResults');
+            document.getElementById('collegeSearch').value = name;
+            document.getElementById('collegeSuggestions').innerHTML = '';
+            out.innerHTML = '';
+
+            if (!collegeAllLoaded) {
+                status.textContent = 'Loading every round for the first time — this pulls all the data, about 50 MB. It is cached after this.';
+                await ensureFiles(dataIndex.files);
+                collegeAllLoaded = true;
+            }
+
+            const rows = allData
+                .filter(r => r.Display_Institute === name)
+                .sort((a, b) => String(b.Year).localeCompare(String(a.Year), 'en', { numeric: true }) ||
+                                String(a.Round).localeCompare(String(b.Round)) ||
+                                String(a.Display_Course).localeCompare(String(b.Display_Course)));
+
+            if (!rows.length) {
+                status.textContent = 'No rows found for that college.';
+                return;
+            }
+
+            const seats = rows.reduce((n, r) => n + (r.Total_Seats || 0), 0);
+            const best = Math.min(...rows.map(r => r.Closing_Rank || Infinity));
+            status.textContent = `${rows.length} cutoffs · ${seats} seats · best closing rank ${best.toLocaleString()}`;
+
+            const limit = window.userHasPaid ? rows.length : Math.min(rows.length, 15);
+            const shown = rows.slice(0, limit);
+
+            out.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200 bg-slate-50">
+                        <h3 class="font-extrabold text-slate-900 text-sm leading-snug">${esc(name)}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Every round this college has appeared in</p>
+                    </div>
+                    <div class="divide-y divide-slate-200">
+                        ${shown.map(r => `
+                            <div class="p-3.5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500">${esc(r.Exam)} · ${esc(r.Year)} · ${esc(r.Round)}</span>
+                                </div>
+                                <div class="text-indigo-700 text-xs font-bold">${esc(r.Display_Course)}</div>
+                                <div class="flex flex-wrap gap-1.5 mt-1.5 mb-2">
+                                    <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(r.Display_Quota)}</span>
+                                    <span class="inline-block px-2 py-0.5 text-[11px] bg-indigo-50 text-indigo-700 rounded">${esc(r.Allotted_Category)}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs">
+                                    <span class="text-slate-500">Open <b class="text-emerald-600 text-sm">${r.Opening_Rank ? r.Opening_Rank.toLocaleString() : '—'}</b></span>
+                                    <span class="text-slate-300">|</span>
+                                    <span class="text-slate-500">Close <b class="text-rose-600 text-sm">${r.Closing_Rank ? r.Closing_Rank.toLocaleString() : '—'}</b></span>
+                                    <span class="text-slate-300">|</span>
+                                    <span class="text-slate-500">Seats <b class="text-indigo-700 text-sm">${r.Total_Seats ?? '—'}</b></span>
+                                </div>
+                            </div>`).join('')}
+                    </div>
+                    ${limit < rows.length ? `
+                        <div class="p-5 bg-slate-50 text-center border-t border-slate-200">
+                            <p class="text-xs text-slate-600 mb-3">${(rows.length - limit).toLocaleString()} more rows for this college are locked.</p>
+                            <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md">☕ Unlock for ₹20</button>
+                        </div>` : ''}
+                </div>`;
+        }
+
         // ========== EXACT RANK LOOKUP ==========
         // rank_index.json holds one row per rank per round: what that rank was
         // allotted. Only rounds whose PDF has been converted are in it.
@@ -2465,9 +2617,12 @@ function normalizeCourseName(raw) {
 
         window.rankLookupCascade = function () { rankLookupBuild(true); };
 
-        window.openRankLookup = async function () {
-            const modal = document.getElementById('rankLookupModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+        window.openRankLookup = function () { switchTab('rank'); };
+
+        let rankPanelReady = false;
+        async function ensureRankLookupReady() {
+            if (rankPanelReady) { const i = document.getElementById('rankLookupInput'); if (i) i.focus(); return; }
+            rankPanelReady = true;
             const scope = document.getElementById('rankLookupScope');
             const result = document.getElementById('rankLookupResult');
             result.innerHTML = '';
@@ -2493,12 +2648,9 @@ function normalizeCourseName(raw) {
             } catch (err) {
                 scope.textContent = 'Could not load the rank index.';
             }
-        };
+        }
 
-        window.closeRankLookup = function () {
-            const modal = document.getElementById('rankLookupModal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-        };
+        window.closeRankLookup = function () { switchTab('cutoffs'); };
 
         window.lookupRank = function () {
             const input = document.getElementById('rankLookupInput');
@@ -2593,7 +2745,7 @@ function normalizeCourseName(raw) {
         // Escape closes whichever modal is open.
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
-            ['contactModal', 'loginModal', 'loginGateModal', 'rankLookupModal'].forEach((id) => {
+            ['contactModal', 'loginModal', 'loginGateModal'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el && !el.classList.contains('hidden')) {
                     el.classList.add('hidden');
@@ -2674,6 +2826,12 @@ function normalizeCourseName(raw) {
         });
     </script>
 
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-[45] bg-white border-t border-slate-200 flex items-stretch shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-mobile-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
+        <button role="tab" id="tab-mobile-rank" onclick="switchTab('rank')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
+        <button role="tab" id="tab-mobile-college" onclick="switchTab('college')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>College</button>
+        <button role="tab" id="tab-mobile-compare" onclick="switchTab('compare')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
+    </nav>
     <footer class="max-w-7xl mx-auto px-4 py-8 text-center border-t border-slate-200 mt-12">
         <p class="text-xs text-slate-500">© 2026 Medical PG Cutoff Portal. Independent & Unofficial Student Reference Tool.</p>
         <p class="text-xs text-slate-400 mt-1">
