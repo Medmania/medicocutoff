@@ -225,11 +225,11 @@
             <div id="moreFilters" class="hidden mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Quota</label>
-                    <select id="quotaFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Quotas</option></select>
+                    <select id="quotaFilter" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Quotas</option></select>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category</label>
-                    <select id="categoryFilter" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Categories</option></select>
+                    <select id="categoryFilter" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Categories</option></select>
                 </div>
                 <div class="relative">
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Course</label>
@@ -608,10 +608,10 @@
         </section>
 
         <section id="panel-rank" class="tab-panel" role="tabpanel" aria-label="Rank lookup">
-            <div class="bg-white rounded-2xl shadow-md p-6 border border-slate-200">
-                <h2 class="text-lg font-extrabold text-slate-900 mb-1">What did a rank get?</h2>
-                <p id="rankLookupScope" class="text-xs text-slate-500 mb-3">Loading…</p>
-                <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-slate-200">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-0.5">What did a rank get?</h2>
+                <p id="rankLookupScope" class="text-xs text-slate-500 mb-2">Loading…</p>
+                <div class="grid grid-cols-3 gap-2 mb-2">
                     <label class="block">
                         <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
                         <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
@@ -632,17 +632,16 @@
                        aria-label="Rank to look up"
                        class="w-full p-2 border-2 border-indigo-300 rounded-xl text-base font-semibold text-slate-900">
                 <button onclick="lookupRank()" class="mt-2 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-sm">Look up this rank</button>
-                <div id="rankLookupResult" class="mt-4 text-sm text-slate-700"></div>
+                <div id="rankLookupResult" class="mt-3 text-sm text-slate-700"></div>
             </div>
         </section>
 
         <section id="panel-college" class="tab-panel" role="tabpanel" aria-label="College cutoffs">
-            <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border border-slate-200">
-                <h2 class="text-xl font-extrabold text-slate-900 mb-1">One college, every round</h2>
-                <p class="text-xs text-slate-500 mb-4">Pick a college to see every cutoff it has appeared in, across all years and rounds.</p>
-                <label class="block text-sm font-bold text-indigo-900 mb-1.5" for="collegeSearch">College</label>
-                <input id="collegeSearch" type="text" autocomplete="off" placeholder="Type a college name, e.g. Maulana Azad"
-                       class="w-full p-3.5 border-2 border-indigo-300 rounded-xl text-slate-900 font-semibold">
+            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-6 mb-4 border border-slate-200">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-0.5">One college, every round</h2>
+                <p class="text-xs text-slate-500 mb-3">Pick a college to see every cutoff it has appeared in, across all years and rounds.</p>
+                <input id="collegeSearch" type="text" autocomplete="off" placeholder="College name, e.g. Maulana Azad" aria-label="College name"
+                       class="w-full p-2 border-2 border-indigo-300 rounded-xl text-slate-900 font-semibold text-base">
                 <div id="collegeSuggestions" class="mt-1"></div>
                 <a href="./colleges/" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-lg transition">
                     Browse all 220 college pages
@@ -663,30 +662,30 @@
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
                 </a>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 mt-4 pt-4 border-t border-slate-100">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Exam</label>
-                        <select id="collegeExam" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Exams</option></select>
+                        <select id="collegeExam" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Exams</option></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Year / Session</label>
-                        <select id="collegeYear" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Years</option></select>
+                        <select id="collegeYear" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Years</option></select>
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Round</label>
-                        <select id="collegeRound" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Rounds</option></select>
+                        <select id="collegeRound" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Rounds</option></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Quota</label>
-                        <select id="collegeQuota" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Quotas</option></select>
+                        <select id="collegeQuota" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Quotas</option></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category</label>
-                        <select id="collegeCategory" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Categories</option></select>
+                        <select id="collegeCategory" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Categories</option></select>
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Course</label>
-                        <select id="collegeCourse" onchange="collegeFilterChanged()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Courses</option></select>
+                        <select id="collegeCourse" onchange="collegeFilterChanged()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Courses</option></select>
                     </div>
                 </div>
             </div>
@@ -694,71 +693,71 @@
         </section>
 
         <section id="panel-compare" class="tab-panel" role="tabpanel" aria-label="Compare">
-<div id="comparePanel" class="bg-white rounded-2xl shadow-md p-6 border border-indigo-200 relative overflow-hidden">
+<div id="comparePanel" class="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-indigo-200 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400"></div>
             
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div>
-                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
                         📊 Year-over-Year Cutoff Comparison
                         <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">PRO Feature</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-1">Compare opening & closing ranks of any college / course across years. Data auto-updates when new sessions are added.</p>
                 </div>
-                <button onclick="closeComparePanel()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none shrink-0">&times;</button>
+                <button onclick="closeComparePanel()" aria-label="Close comparison" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
             </div>
 
             <!-- Compare Controls -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-3">
                 <div class="relative">
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">College / Institute</label>
                     <input type="text" id="cmpCollegeInput" placeholder="Search college (e.g. MAMC, AIIMS)" autocomplete="off"
-                           class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                           class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                     <div id="cmpCollegeDropdown" class="hidden absolute z-50 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl"></div>
                     <div id="cmpSelectedColleges" class="flex flex-wrap gap-1.5 mt-2"></div>
                 </div>
                 <div class="relative">
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Course / Specialty</label>
                     <input type="text" id="cmpCourseInput" placeholder="Search course (e.g. Radiology, Medicine)" autocomplete="off"
-                           class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                           class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                     <div id="cmpCourseDropdown" class="hidden absolute z-50 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl"></div>
                     <div id="cmpSelectedCourses" class="flex flex-wrap gap-1.5 mt-2"></div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Quota</label>
-                    <select id="cmpQuotaFilter" onchange="onCmpFilterChange()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                    <select id="cmpQuotaFilter" onchange="onCmpFilterChange()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                         <option value="">All Quotas</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Category</label>
-                    <select id="cmpCategoryFilter" onchange="onCmpFilterChange()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                    <select id="cmpCategoryFilter" onchange="onCmpFilterChange()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                         <option value="">All Categories</option>
                     </select>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Exam</label>
-                    <select id="cmpExamFilter" onchange="onCmpFilterChange()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                    <select id="cmpExamFilter" onchange="onCmpFilterChange()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                         <option value="">All Exams</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Round</label>
-                    <select id="cmpRoundFilter" onchange="onCmpFilterChange()" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm">
+                    <select id="cmpRoundFilter" onchange="onCmpFilterChange()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm">
                         <option value="">All Rounds</option>
                     </select>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Years to Compare</label>
-                    <div id="cmpYearsContainer" class="flex flex-wrap gap-2 p-2 bg-slate-50 border border-slate-300 rounded-lg min-h-[42px]"></div>
+                <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Years to Compare</label>
+                    <div id="cmpYearsContainer" class="flex flex-wrap gap-1.5 p-1.5 bg-slate-50 border border-slate-300 rounded-lg min-h-[38px]"></div>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 mb-5">
-                <button onclick="runComparison()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <button onclick="runComparison()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-sm shadow flex items-center gap-2">
                     🔍 Run Comparison
                 </button>
                 <button onclick="clearCompareSelections()" class="text-sm text-slate-500 hover:text-rose-600 font-medium underline">Clear selections</button>
@@ -767,7 +766,7 @@
 
             <!-- Results -->
             <div id="cmpResultsArea" class="hidden">
-                <div id="cmpSummary" class="flex flex-wrap gap-2 mb-4"></div>
+                <div id="cmpSummary" class="flex flex-wrap gap-1.5 mb-3"></div>
 
                 <div class="flex items-center gap-2 mb-4">
                     <button id="cmpTableViewBtn" onclick="setCmpView('table')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-100 text-indigo-700">Table View</button>
@@ -2288,7 +2287,7 @@ function normalizeCourseName(raw) {
                 // With All Exams the bare year is ambiguous: '2026' is NEET PG while
                 // '2026 (July)' is an INI-CET session. Name the exam when it matters.
                 const label = exam ? y : (y.includes('(') ? `INI-CET ${y}` : `NEET PG ${y}`);
-                return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium cursor-pointer hover:border-indigo-400 ${active}">
+                return `<label class="inline-flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold cursor-pointer hover:border-indigo-400 ${active}">
                     <input type="checkbox" value="${y}" ${checked} onchange="toggleCmpYear('${y}')" class="rounded text-indigo-600">
                     ${label}
                 </label>`;
