@@ -37,6 +37,9 @@ try:
 except ImportError:
     sys.exit('pip install pymupdf')
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gridparse import grid_rows
+
 
 def cell_rects(page):
     """Every table cell is a filled or stroked rectangle. Dedupe, then keep the big ones."""
@@ -57,7 +60,15 @@ def cell_rects(page):
 
 
 def page_rows(page):
-    """Return the page's table as a list of rows, each a list of cell strings."""
+    """The page's table: rectangle cells where the PDF draws them, otherwise the
+    line grid. A rectangle result is only trusted if it looks like a real table."""
+    rows = rect_page_rows(page)
+    if any(len(r) >= 5 for r in rows):
+        return rows
+    return grid_rows(page)
+
+
+def rect_page_rows(page):
     rects = cell_rects(page)
     if not rects:
         return []

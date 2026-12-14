@@ -1115,6 +1115,13 @@ function normalizeCourseName(raw) {
         // current filters actually need. Regenerate the index after any data change:
         //     node tools/build-index.js
         const INDEX_FILE = 'data_index.json';
+        // Counselling order, not alphabetical: a mock allocation comes before
+        // Round 1 and an open round comes after the stray round.
+        const ROUND_ORDER = ['Mock Round', 'Round 1', 'Round 2', 'Round 3', 'Stray Round', 'Open Round'];
+        const sortRounds = (a, b) => {
+            const ia = ROUND_ORDER.indexOf(a), ib = ROUND_ORDER.indexOf(b);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+        };
         const DEFAULT_VIEW = { exam: 'NEET PG', year: '2026', round: 'Round 1' };
 
         let dataIndex = null;
@@ -1320,8 +1327,9 @@ function normalizeCourseName(raw) {
 
             const refresh = (el, set, def) => {
                 const cur = el.value;
+                const ordered = [...set].sort(def === 'All Rounds' ? sortRounds : undefined);
                 el.innerHTML = `<option value="">${def}</option>` +
-                    [...set].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+                    ordered.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
                 if (set.has(cur)) el.value = cur;
             };
 
@@ -1494,7 +1502,7 @@ function normalizeCourseName(raw) {
             catEl.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
             if (curC) catEl.value = curC;
 
-            const rounds = [...new Set(files.map(f => f.round))].sort();
+            const rounds = [...new Set(files.map(f => f.round))].sort(sortRounds);
             const rndEl = document.getElementById('cmpRoundFilter');
             const curR = rndEl.value;
             rndEl.innerHTML = '<option value="">All Rounds</option>' + rounds.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -1905,8 +1913,9 @@ function normalizeCourseName(raw) {
         function rebuildSelect(el, values, allLabel, current) {
             const set = new Set(values.filter(Boolean));
             const keep = current && set.has(current) ? current : '';
+            const ordered = [...set].sort(allLabel === 'All Rounds' ? sortRounds : undefined);
             el.innerHTML = `<option value="">${allLabel}</option>` +
-                [...set].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+                ordered.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
             el.value = keep;
             return set;
         }

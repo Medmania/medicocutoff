@@ -27,15 +27,18 @@ from gridparse import grid_rows
 
 
 def read_cells(doc):
-    """Yield (page_number, cells) using whichever layout the PDF uses."""
+    """Yield (page_number, cells) using whichever layout the PDF uses.
+
+    Some pages yield a few one-column rows from the rectangle reader even though
+    the real table is ruled with lines; taking those would silently drop the
+    page's data, so a result is only used if it actually looks like a table.
+    """
     for pno in range(doc.page_count):
         rows = cell_rows(doc[pno])
-        if rows:
-            for r in rows:
-                yield pno + 1, r
-        else:
-            for r in grid_rows(doc[pno]):
-                yield pno + 1, r
+        if not any(len(r) >= 5 for r in rows):
+            rows = grid_rows(doc[pno])
+        for r in rows:
+            yield pno + 1, r
 
 
 def neetpg(pdf, round_no):
