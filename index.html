@@ -566,6 +566,17 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
     </button>
 
+    <div id="seatRanksModal" role="dialog" aria-modal="true" aria-labelledby="seatRanksTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[75] p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-1">
+                <h3 id="seatRanksTitle" class="text-base font-extrabold text-slate-900 leading-snug">Ranks allotted to this seat</h3>
+                <button onclick="closeSeatRanks()" aria-label="Close" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+            </div>
+            <p id="seatRanksSub" class="text-xs text-slate-500 mb-3"></p>
+            <div id="seatRanksBody" class="text-sm text-slate-700"></div>
+        </div>
+    </div>
+
     <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[70] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
             <button onclick="closeContactModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
@@ -2420,8 +2431,11 @@ function normalizeCourseName(raw) {
                 displayData = data.slice(pageStart, pageStart + PAGE_SIZE);
             }
 
+            // Each rendered row gets an id so its seat count can open the detail.
+            window.__seatRows = [];
             let rows = '';
             displayData.forEach(item => {
+                const seatId = window.__seatRows.push(item) - 1;
                 const isExactFit = !isNaN(userRank) && item.Opening_Rank && item.Closing_Rank &&
                                    userRank >= item.Opening_Rank && userRank <= item.Closing_Rank;
                 const rowBg = isExactFit ? 'bg-emerald-50/90 border-l-4 border-emerald-500' : 'hover:bg-slate-50';
@@ -2439,7 +2453,10 @@ function normalizeCourseName(raw) {
                         </td>
                         <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">${item.Opening_Rank ? item.Opening_Rank.toLocaleString() : '—'}</td>
                         <td class="py-3 px-4 sm:px-6 font-bold text-rose-600">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</td>
-                        <td class="py-3 px-4 sm:px-6 font-bold text-indigo-700">${item.Total_Seats ?? '—'}</td>
+                        <td class="py-3 px-4 sm:px-6 font-bold text-indigo-700">
+                            <button type="button" onclick="showSeatRanks(${seatId})" title="See the ranks allotted to this seat"
+                                    class="underline decoration-dotted decoration-indigo-400 underline-offset-2 hover:text-indigo-900">${item.Total_Seats ?? '—'}</button>
+                        </td>
                     </tr>`;
             });
 
@@ -2476,7 +2493,7 @@ function normalizeCourseName(raw) {
             const cardList = document.getElementById('cardList');
             if (cardList) {
                 let cards = '';
-                displayData.forEach(item => {
+                displayData.forEach((item, seatId) => {
                     const isExactFit = !isNaN(userRank) && item.Opening_Rank && item.Closing_Rank &&
                                        userRank >= item.Opening_Rank && userRank <= item.Closing_Rank;
                     cards += `
@@ -2496,7 +2513,7 @@ function normalizeCourseName(raw) {
                                 <span class="text-slate-300">|</span>
                                 <span class="text-slate-500">Close <b class="text-rose-600 text-sm">${item.Closing_Rank ? item.Closing_Rank.toLocaleString() : '—'}</b></span>
                                 <span class="text-slate-300">|</span>
-                                <span class="text-slate-500">Seats <b class="text-indigo-700 text-sm">${item.Total_Seats ?? '—'}</b></span>
+                                <span class="text-slate-500">Seats <button type="button" onclick="showSeatRanks(${seatId})" title="See the ranks allotted to this seat" class="text-indigo-700 text-sm font-bold underline decoration-dotted decoration-indigo-400 underline-offset-2">${item.Total_Seats ?? '—'}</button></span>
                             </div>
                         </div>`;
                 });
@@ -2708,6 +2725,7 @@ function normalizeCourseName(raw) {
 
             const limit = window.userHasPaid ? rows.length : Math.min(rows.length, 15);
             const shown = rows.slice(0, limit);
+            window.__seatRows = rows.slice();
 
             out.innerHTML = `
                 <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
@@ -2716,7 +2734,7 @@ function normalizeCourseName(raw) {
                         <p class="text-xs text-slate-500 mt-0.5">Every round this college has appeared in</p>
                     </div>
                     <div class="divide-y divide-slate-200">
-                        ${shown.map(r => `
+                        ${shown.map((r, seatId) => `
                             <div class="p-3.5">
                                 <div class="flex items-center justify-between gap-2 mb-1">
                                     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500">${esc(r.Exam)} · ${esc(r.Year)} · ${esc(r.Round)}</span>
@@ -2731,7 +2749,7 @@ function normalizeCourseName(raw) {
                                     <span class="text-slate-300">|</span>
                                     <span class="text-slate-500">Close <b class="text-rose-600 text-sm">${r.Closing_Rank ? r.Closing_Rank.toLocaleString() : '—'}</b></span>
                                     <span class="text-slate-300">|</span>
-                                    <span class="text-slate-500">Seats <b class="text-indigo-700 text-sm">${r.Total_Seats ?? '—'}</b></span>
+                                    <span class="text-slate-500">Seats <button type="button" onclick="showSeatRanks(${seatId})" title="See the ranks allotted to this seat" class="text-indigo-700 text-sm font-bold underline decoration-dotted decoration-indigo-400 underline-offset-2">${r.Total_Seats ?? '—'}</button></span>
                                 </div>
                             </div>`).join('')}
                     </div>
@@ -2742,6 +2760,69 @@ function normalizeCourseName(raw) {
                         </div>` : ''}
                 </div>`;
         }
+
+        // ========== RANKS BEHIND A SEAT ==========
+        // Every rank that was actually allotted to one seat group, straight out
+        // of rank_index.json - the same rows the aggregates were built from.
+        window.closeSeatRanks = function () {
+            const m = document.getElementById('seatRanksModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        };
+
+        window.showSeatRanks = async function (id) {
+            const item = (window.__seatRows || [])[id];
+            if (!item) return;
+            const modal = document.getElementById('seatRanksModal');
+            const sub = document.getElementById('seatRanksSub');
+            const body = document.getElementById('seatRanksBody');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+
+            sub.textContent = `${item.Exam} · ${item.Year} · ${item.Round} — ${item.Display_Course}`;
+            body.innerHTML = '<p class="text-slate-500 text-sm">Loading…</p>';
+
+            let data;
+            try {
+                data = await loadRankIndex();
+            } catch (e) {
+                body.innerHTML = '<p class="text-rose-600 text-sm">Could not load the rank data.</p>';
+                return;
+            }
+
+            const round = data.rounds.find(r => r.exam === item.Exam && r.year === item.Year && r.round === item.Round);
+            if (!round) {
+                body.innerHTML = '<p class="text-slate-600 text-sm">This round has no rank-level data.</p>';
+                return;
+            }
+
+            const wantInst = data.institutes.indexOf(item.Display_Institute);
+            const ranks = [];
+            if (wantInst >= 0) {
+                for (const row of round.rows) {
+                    if (row[1] !== wantInst) continue;
+                    if (normalizeCourseName(data.courses[row[2]]) !== item.Display_Course) continue;
+                    if (normalizeQuotaName(data.quotas[row[3]]) !== item.Display_Quota) continue;
+                    if (normalizeCategory(data.categories[row[4]]) !== item.Allotted_Category) continue;
+                    ranks.push(row[0]);
+                }
+            }
+            ranks.sort((a, b) => a - b);
+
+            if (!ranks.length) {
+                body.innerHTML = `<p class="text-slate-600 text-sm">No rank-level rows found for this seat group.</p>
+                    <p class="text-xs text-slate-500 mt-2">The aggregate shows ${item.Total_Seats} seat(s), ranks ${item.Opening_Rank?.toLocaleString()}–${item.Closing_Rank?.toLocaleString()}.</p>`;
+                return;
+            }
+
+            body.innerHTML = `
+                <div class="rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 mb-3">
+                    <div class="text-xs text-indigo-900"><b>${ranks.length}</b> rank${ranks.length > 1 ? 's' : ''} allotted here</div>
+                    <div class="text-[11px] text-indigo-800/80 mt-0.5">${esc(item.Display_Quota)} · ${esc(item.Allotted_Category)}</div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    ${ranks.map(r => `<span class="inline-block px-2 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg">${r.toLocaleString()}</span>`).join('')}
+                </div>
+                ${ranks.length > 1 ? `<p class="text-[11px] text-slate-500 mt-3">Each one took a separate seat in this group, so the closing rank is the last of them.</p>` : ''}`;
+        };
 
         // ========== EXACT RANK LOOKUP ==========
         // rank_index.json holds one row per rank per round: what that rank was
@@ -2924,7 +3005,7 @@ function normalizeCourseName(raw) {
         // Escape closes whichever modal is open.
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
-            ['contactModal', 'loginModal', 'loginGateModal'].forEach((id) => {
+            ['contactModal', 'loginModal', 'loginGateModal', 'seatRanksModal'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el && !el.classList.contains('hidden')) {
                     el.classList.add('hidden');
