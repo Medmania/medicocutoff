@@ -69,9 +69,25 @@ const QUOTA_MAP = {
 const cleanQuota = (q) => {
   const t = String(q || '').trim();
   if (QUOTA_MAP[t]) return QUOTA_MAP[t];
-  if (t.includes('Puducherry')) return 'Internal - Puducherry UT Domicile';
-  if (t.startsWith('All India ') && t.length > 30) return 'All India (Institutional)';
-  return t;
+  const u = t.toUpperCase();
+  if (!t) return 'Other';
+  if (u.includes('PUDUCHERRY')) return 'Internal - Puducherry UT Domicile';
+  if (u.startsWith('OPEN SEAT') || u === 'OPEN') return 'Open Seat Quota';
+  if (u.includes('DEEMED') || u.includes('PAID SEAT') || u.includes('PAI D SEAT')) return 'Deemed / Paid Seats Quota';
+  if (u.includes('EMPLOYEE') || u.includes('ESIC') || u.startsWith('ESI')) return 'Employees State Insurance Scheme (ESI)';
+  if (u.includes('DELHI UNIVERSIT') || u.startsWith('DU ')) return 'Delhi University (DU) Quota';
+  if (u.includes('IP UNIVERSIT')) return 'IP University (IPU) Quota';
+  if (u.includes('NON-RESIDENT') || u.includes('NRI')) return 'Non-Resident Indian (NRI) Quota';
+  if (u.includes('ALIGARH') || u.includes('AMU')) return 'Aligarh Muslim University (AMU) Quota';
+  if (u.includes('BANARAS') || u.startsWith('BHU')) return 'Banaras Hindu University (BHU) Quota';
+  if (u.includes('JAMIA')) return 'Jamia Internal Quota';
+  if (u.includes('JAIN')) return 'Jain Minority Quota';
+  if (u.includes('MUSLIM')) return 'Muslim Minority Quota';
+  if (u.includes('FOREIGN')) return 'Foreign Country Quota';
+  if (u.includes('ARMED FORCES') || u.startsWith('AF')) return 'Armed Forces Medical Services (AFMS)';
+  if (u.startsWith('B.SC') || u.includes('NURSING')) return 'B.Sc Nursing All India';
+  if (u.includes('ALL INDIA')) return t.length > 25 ? 'All India (Institutional)' : 'All India Quota (AIQ)';
+  return 'Other';
 };
 
 // NEET UG: the parsed allotments, shortened the same way the data files were.
@@ -93,6 +109,16 @@ const UG = [
   ['2025', 'Round 3', '/scratch/work/ug2025_r3.json', null],
   ['2025', 'Stray Round', '/scratch/work/ug2025_single.json', 'Stray Round'],
   ['2025', 'Special Stray Round', '/scratch/work/ug2025_single.json', 'Special Stray Round'],
+  ['2024', 'Round 1', '/scratch/work/ug2024_r1.json', null],
+  ['2024', 'Round 2', '/scratch/work/ug2024_r2.json', null],
+  ['2024', 'Round 3', '/scratch/work/ug2024_r3.json', null],
+  ['2024', 'Stray Round', '/scratch/work/ug2024_single.json', 'Stray Round'],
+  ['2024', 'Special Stray Round', '/scratch/work/ug2024_single.json', 'Special Stray Round'],
+  ['2023', 'Round 1', '/scratch/work/ug2023_single.json', 'Round 1'],
+  ['2023', 'Round 2', '/scratch/work/ug2023_r2.json', null],
+  ['2023', 'Round 3', '/scratch/work/ug2023_r3.json', null],
+  ['2023', 'Stray Round', '/scratch/work/ug2023_single.json', 'Stray Round'],
+  ['2023', 'Special Stray Round', '/scratch/work/ug2023_single.json', 'Special Stray Round'],
 ];
 for (const [year, label, file, sub] of UG) {
   if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
