@@ -24,7 +24,7 @@ const normaliserSrc = html.slice(start, fnEnd + 10);
 const { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory } =
   new Function(normaliserSrc + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory };')();
 
-const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
+const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET|NEETUG)_.*\.json$/.test(f)).sort();
 
 // The PDFs spell the same college slightly differently from round to round.
 // Group every spelling by its letters and digits only, then choose one display
@@ -42,7 +42,12 @@ const CURATED_COURSES = JSON.parse(
 function parseFileName(file) {
   const base = file.replace(/\.json$/, '');
   let exam, year, rest;
-  if (base.startsWith('INICET_')) {
+  if (base.startsWith('NEETUG_')) {
+    const m = base.match(/^NEETUG_(\d{4})_(.+)$/);
+    exam = 'NEET UG';
+    year = m[1];
+    rest = m[2];
+  } else if (base.startsWith('INICET_')) {
     const m = base.match(/^INICET_(\d{4})_([A-Z]+)_(.+)$/);
     exam = 'INI-CET';
     year = `${m[1]} (${m[2].charAt(0)}${m[2].slice(1).toLowerCase()})`;
