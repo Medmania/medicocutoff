@@ -45,3 +45,58 @@ The function verifies `X-Razorpay-Signature` over the raw body before granting.
 
 **JWT verification must be off** for the function, or both the webhook and the
 signed-in calls are rejected at the gateway with 401.
+
+---
+
+# Gated rounds (2025 onwards)
+
+Search, filters, sorting and the first 50 rows are free. The **2025 and 2026
+rounds** are part of paid access; **2021 to 2024** stay free and public.
+
+The free years remain ordinary static JSON files, so search engines and users
+without an account keep working. The paid years are no longer published with the
+site: they live in a private Supabase Storage bucket and are served by the
+`cutoff-data` Edge Function, which checks `paid_until` before it answers.
+
+## One-time setup
+
+1. **Create the bucket.** Run `migrations/20261216000200_gated_data_bucket.sql`
+   in the SQL editor. It creates a private bucket named `cutoff-data` with no
+   storage policies, so nothing can read it directly.
+
+2. **Upload the files.** From the repo root, with the service key in the
+   environment only:
+
+   ```
+   SUPABASE_URL=https://udwlruggphsrauusyauc.supabase.co \
+   SUPABASE_SERVICE_ROLE_KEY=eyJ... \
+   node tools/upload-gated-data.mjs
+   ```
+
+   The script picks up every `NEETPG_/NEETUG_/INICET_` file from 2025 onwards
+   and prints what it uploaded. Re-run it whenever a new round is added.
+
+3. **Deploy the function.** Dashboard → Edge Functions → Deploy a new function →
+   name it exactly `cutoff-data` → paste
+   `functions/cutoff-data/index.ts` → Deploy. It uses the same injected secrets
+   as `verify-payment`; nothing extra to set.
+
+4. **Confirm the publish step excludes the files.** `deploy-pages.yml` already
+   excludes `NEETPG_202[56]*`, `NEETUG_202[56]*` and `INICET_202[56]*` from the
+   published folder. They stay in the repository because the build tools and the
+   college pages still read them.
+
+## How to test
+
+- Signed out, pick a 2025 or 2026 round: the table shows an amber banner asking
+  you to sign in, and the 2021 to 2024 rounds still work.
+- Signed in without paying: the banner offers Unlock instead.
+- After paying: the banner clears and the gated rounds load on their own.
+
+## What this does not do
+
+The 224 prerendered college pages still show 2025 and 2026 cutoffs, because they
+are the pages search engines index. Someone determined could rebuild the dataset
+from them. What the paywall now protects is the searchable, filterable full list
+— not the secrecy of every number. Trimming the college pages to 2024 and older
+would close that gap, at the cost of the pages' current SEO value.

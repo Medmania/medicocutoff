@@ -12,3 +12,10 @@ project_id = "udwlruggphsrauusyauc"
 [functions.verify-payment]
 enabled = true
 verify_jwt = false
+
+# verify_jwt = false for the same reason as verify-payment: the function checks
+# the caller itself with supabase.auth.getUser(), and the gateway check rejects
+# the project's newer signing keys before the code ever runs.
+[functions.cutoff-data]
+enabled = true
+verify_jwt = false

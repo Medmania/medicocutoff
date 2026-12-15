@@ -48,6 +48,9 @@ jobs:
             --exclude='node_modules' \
             --exclude='package.json' \
             --exclude='tailwind.config.js' \
+            --exclude='NEETPG_202[56]*' \
+            --exclude='NEETUG_202[56]*' \
+            --exclude='INICET_202[56]*' \
             ./ _site/
           echo "--- staged ---"
           ls -la _site | head -20

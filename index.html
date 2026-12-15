@@ -1240,6 +1240,12 @@
                     }
 
                     window.userHasPaid = true;
+                    // The refused rounds are allowed now: forget them and let the
+                    // next render fetch them for real.
+                    gatedState.needsAuth = false;
+                    gatedState.needsPayment = false;
+                    failedFiles.clear();
+                    clearDataError();
                     updateSubButton();
                     setStatus('Payment confirmed — full access unlocked for 6 months.');
                     document.getElementById('pro-badge').classList.remove('hidden');
@@ -1890,6 +1896,20 @@ function normalizeCourseName(raw) {
             const el = document.createElement('div');
             el.id = 'dataErrorBanner';
             el.className = 'mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex flex-wrap items-center gap-3';
+            // A gated round that was refused is not a network failure: say what
+            // is happening and offer the way forward, rather than a Retry button
+            // that cannot succeed.
+            if (gatedState.needsAuth || gatedState.needsPayment) {
+                const why = gatedState.needsAuth
+                    ? 'Sign in to load the 2025 and 2026 rounds.'
+                    : 'The 2025 and 2026 rounds are part of full access.';
+                const action = gatedState.needsAuth ? 'openLoginModal()' : 'triggerRazorpayPayment()';
+                const label = gatedState.needsAuth ? 'Sign in' : 'Unlock';
+                el.innerHTML = '<span>' + esc(why) + ' The 2021 to 2024 rounds are free and already shown.</span>' +
+                    '<button onclick="' + action + '" class="ml-auto font-bold underline">' + label + '</button>';
+                table.parentNode.insertBefore(el, table);
+                return;
+            }
             el.innerHTML = '<span>' + esc(failedFiles.size) + ' data file' + (failedFiles.size > 1 ? 's' : '') +
                 ' could not be loaded, so these results may be incomplete.</span>' +
                 '<button onclick="retryFailedFiles()" class="ml-auto font-bold underline">Retry</button>';
@@ -1923,14 +1943,50 @@ function normalizeCourseName(raw) {
                 (!exam || f.exam === exam) && (!year || f.year === year) && (!round || f.round === round));
         }
 
+        // ---------- gated rounds (2025 onwards) ----------
+        // These files are no longer published with the site. They live in a
+        // private Supabase bucket and come back only for a signed-in user whose
+        // paid_until is in the future. Everything up to 2024 is still a plain
+        // static file, so search engines and free users are unaffected.
+        const GATED_FROM_YEAR = 2025;
+        const gatedState = { needsAuth: false, needsPayment: false };
+
+        async function fetchGatedCutoff(meta) {
+            if (!supabaseClient) throw new Error('sign-in unavailable');
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                gatedState.needsAuth = true;
+                throw new Error('sign in to load this round');
+            }
+            const url = SUPABASE_URL + '/functions/v1/cutoff-data?file=' + encodeURIComponent(meta.file);
+            const res = await fetch(url, {
+                headers: { Authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_ANON_KEY }
+            });
+            if (res.status === 401) {
+                gatedState.needsAuth = true;
+                throw new Error('sign in to load this round');
+            }
+            if (res.status === 402) {
+                gatedState.needsPayment = true;
+                throw new Error('this round is part of full access');
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return await res.json();
+        }
+
         function fetchCutoffFile(meta) {
             if (loadedFiles.has(meta.file)) return Promise.resolve();
             if (inFlight.has(meta.file)) return inFlight.get(meta.file);
             const job = (async () => {
                 try {
-                    const res = await fetch('./' + meta.file);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const rows = await res.json();
+                    let rows;
+                    if (Number(meta.year) >= GATED_FROM_YEAR) {
+                        rows = await fetchGatedCutoff(meta);
+                    } else {
+                        const res = await fetch('./' + meta.file);
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        rows = await res.json();
+                    }
                     allData.push(...rows.map(r => decorateRow(r, meta)));
                     loadedFiles.add(meta.file);
                     failedFiles.delete(meta.file);
