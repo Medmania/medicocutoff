@@ -1120,17 +1120,26 @@
                 'Content-Type': 'application/json'
             };
 
-            let order;
+            let order = null, res = null, rawText = '';
             try {
-                const res = await fetch(fnUrl, { method: 'POST', headers: authHeader, body: JSON.stringify({ action: 'create_order' }) });
-                order = await res.json();
+                res = await fetch(fnUrl, { method: 'POST', headers: authHeader, body: JSON.stringify({ action: 'create_order' }) });
+                rawText = await res.text();
+                try { order = JSON.parse(rawText); } catch (e) { order = null; }
             } catch (e) {
                 setStatus('Could not reach the payment server. Check your connection and try again.');
                 return;
             }
-            if (!order || !order.ok) {
-                setStatus('Payments are not available right now. Please try again later.');
-                console.error('create_order failed', order);
+            if (!res.ok || !order || !order.ok) {
+                // Say what actually went wrong - a bare "not available" leaves
+                // no way to tell a missing deployment from a missing secret.
+                console.error('create_order failed', res.status, rawText.slice(0, 300));
+                let why;
+                if (res.status === 404) why = 'the payment function is not deployed yet (404)';
+                else if (res.status === 401) why = 'your sign-in expired — please sign out and in again';
+                else if (res.status === 403) why = 'the payment function rejected the request (403)';
+                else if (order && order.reason) why = order.reason;
+                else why = 'HTTP ' + res.status;
+                setStatus('Payment could not start: ' + why + '.');
                 return;
             }
 
