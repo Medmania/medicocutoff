@@ -46,7 +46,7 @@
       "operatingSystem": "Any",
       "inLanguage": "en-IN",
       "description": "Search NEET PG and INI-CET medical counselling cutoffs by rank, college, course, quota and category.",
-      "offers": { "@type": "Offer", "price": "20", "priceCurrency": "INR" }
+      "offers": { "@type": "Offer", "price": "99", "priceCurrency": "INR" }
     }
     </script>
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
@@ -157,10 +157,10 @@
                         Install app
                     </button>
 
-                    <button id="subBtn" onclick="triggerRazorpayPayment()" aria-label="Get 6 months of full access for 20 rupees"
+                    <button id="subBtn" onclick="triggerRazorpayPayment()" aria-label="Get 12 months of full access for 99 rupees"
                             class="hidden items-center gap-1.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-70 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
                         <span id="subBtnSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-900/30 border-t-slate-900 rounded-full animate-spin"></span>
-                        <span id="subBtnLabel"><span class="sm:hidden">Go Pro</span><span class="hidden sm:inline">Go Pro · ₹20</span></span>
+                        <span id="subBtnLabel"><span class="sm:hidden">Go Pro</span><span class="hidden sm:inline">Go Pro · ₹99</span></span>
                     </button>
 
                     <button id="login-btn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
@@ -817,10 +817,10 @@
                     <h4 class="font-extrabold text-xl text-slate-900 mb-2">Unlock the full comparison</h4>
                     <p class="text-sm text-slate-600 mb-4 max-w-md mx-auto">
                         The comparison is a PRO feature: the first 3 combinations are free, the rest need access.
-                        ₹20 once unlocks everything for 6 months — no subscription, no auto-renew.
+                        ₹99 once unlocks everything for a year — no subscription, no auto-renew.
                     </p>
                     <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm shadow-md">
-                        Unlock full access — ₹20
+                        Unlock full access — ₹99
                     </button>
                 </div>
             </div>
@@ -861,7 +861,7 @@
                 <p class="mb-2">This website is <strong>not affiliated</strong> with MCC, NBE, AIIMS or any government body.</p>
                 <p class="mb-2">Always verify final allotments on official websites.</p>
                 <p class="mb-2"><strong>What is free:</strong> search, filters, sorting and the first 50 rows of any list.
-                <strong>What costs ₹20 (once):</strong> the full list for 6 months. No subscription, no auto-renew.</p>
+                <strong>What costs ₹99 (once):</strong> the full list for a year. No subscription, no auto-renew.</p>
                 <p>By proceeding you accept the full Terms & Legal Disclaimer.</p>
             </div>
             <label class="flex items-start gap-3 cursor-pointer mb-6">
@@ -918,7 +918,7 @@
                 <div><h4 class="font-bold text-slate-800 text-sm mb-1">3. Fair Use & Trademarks</h4><p>All trademarks belong to their respective owners and are used for reference only.</p></div>
                 <div><h4 class="font-bold text-slate-800 text-sm mb-1">4. Payments &amp; Access</h4>
                 <p>Searching, filtering and the first 50 rows of every list are free and need no account.
-                A one-time payment of ₹20 opens the full lists for 6 months. It is not a subscription and does not renew.</p>
+                A one-time payment of ₹99 opens the full lists for a year. It is not a subscription and does not renew.</p>
                 <p>It is a charge for access, not a donation — nothing is charged unless you choose to unlock.
                 Refunds and billing questions: use the contact link in the footer.</p></div>
             </div>
@@ -1167,7 +1167,7 @@
 
             try { await ensureRazorpay(); }
             catch (err) {
-                setBusy(false, 'Go Pro · ₹20');
+                setBusy(false, 'Go Pro · ₹99');
                 setStatus('Could not load the payment window. Check your connection and try again.');
                 return;
             }
@@ -1188,7 +1188,7 @@
                 rawText = await res.text();
                 try { order = JSON.parse(rawText); } catch (e) { order = null; }
             } catch (e) {
-                setBusy(false, 'Go Pro · ₹20');
+                setBusy(false, 'Go Pro · ₹99');
                 setStatus('Could not reach the payment server. Check your connection and try again.');
                 return;
             }
@@ -1202,7 +1202,7 @@
                 else if (res.status === 403) why = 'the payment function rejected the request (403)';
                 else if (order && order.reason) why = order.reason;
                 else why = 'HTTP ' + res.status;
-                setBusy(false, 'Go Pro · ₹20');
+                setBusy(false, 'Go Pro · ₹99');
                 setStatus('Payment could not start: ' + why + '.');
                 return;
             }
@@ -1213,7 +1213,7 @@
                 amount: order.amount,
                 currency: order.currency || "INR",
                 name: "MedicoCutoff",
-                description: "6-months Full Access",
+                description: "12-months Full Access",
                 prefill: { email: session.user.email },
                 theme: { color: "#4f46e5" },
                 handler: async function (response) {
@@ -1241,7 +1241,7 @@
 
                     window.userHasPaid = true;
                     updateSubButton();
-                    setStatus('Payment confirmed — full access unlocked for 6 months.');
+                    setStatus('Payment confirmed — full access unlocked for a year.');
                     document.getElementById('pro-badge').classList.remove('hidden');
                     document.getElementById('pro-badge').classList.add('flex');
                     const validTill = document.getElementById('valid-till');
@@ -1255,12 +1255,12 @@
                 }
             };
             const rzp = new Razorpay(options);
-            setBusy(false, 'Go Pro · ₹20');
+            setBusy(false, 'Go Pro · ₹99');
             rzp.on('payment.failed', function (response) {
                 setStatus('Payment failed: ' + (response.error && response.error.description ? response.error.description : 'please try again'));
             });
             rzp.on('modal.ondismiss', function () {
-                setBusy(false, 'Go Pro · ₹20');
+                setBusy(false, 'Go Pro · ₹99');
                 setStatus('');
             });
             rzp.open();
@@ -2380,7 +2380,7 @@ function normalizeCourseName(raw) {
           { icon: '📊', title: 'Rank lookup and Compare',
             body: 'Rank lookup answers “what did rank 5,000 get?”. Compare puts the same college side by side across years and shows what got easier or tougher.' },
           { icon: '🔓', title: 'The first 50 rows are free',
-            body: 'Search, filters and the first 50 rows of any list cost nothing. ₹20 once unlocks everything for 6 months — no subscription, no auto-renew.' }
+            body: 'Search, filters and the first 50 rows of any list cost nothing. ₹99 once unlocks everything for a year — no subscription, no auto-renew.' }
         ];
         let tourAt = 0;
 
@@ -3208,17 +3208,17 @@ function normalizeCourseName(raw) {
                             <div class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-indigo-100 space-y-4">
                                 <div>
                                     <span class="inline-block bg-indigo-100 text-indigo-800 text-[11px] font-bold px-3 py-1 rounded-full border border-indigo-200">
-                                        ₹20 one-time · 6 months of access
+                                        ₹99 one-time · 12 months of access
                                     </span>
                                 </div>
                                 <h4 class="font-extrabold text-xl sm:text-2xl text-slate-900">Unlock the full list</h4>
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                     You are seeing the first ${freePreviewCount} of ${totalMatches.toLocaleString()} results.
-                                    A one-time ₹20 opens every row — all ${hidden.toLocaleString()} hidden cutoffs — for 6 months.
+                                    A one-time ₹99 opens every row — all ${hidden.toLocaleString()} hidden cutoffs — for a year.
                                 </p>
                                 <div class="pt-2">
                                     <button onclick="triggerRazorpayPayment()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow-md active:scale-95 flex items-center justify-center gap-2 mx-auto">
-                                        Unlock full access — ₹20
+                                        Unlock full access — ₹99
                                     </button>
                                 </div>
                                 <span class="text-[10px] text-slate-400 block">One-time payment · UPI, cards or netbanking · No subscription, no auto-renew</span>
@@ -3264,9 +3264,9 @@ function normalizeCourseName(raw) {
                     cards += `
                         <div class="p-5 bg-slate-50 text-center">
                             <h4 class="font-extrabold text-lg text-slate-900 mb-1">Unlock all ${totalMatches.toLocaleString()} cutoffs</h4>
-                            <p class="text-xs text-slate-600 mb-3">${hiddenCards.toLocaleString()} more results are hidden. ₹20 once, for 6 months of full access.</p>
+                            <p class="text-xs text-slate-600 mb-3">${hiddenCards.toLocaleString()} more results are hidden. ₹99 once, for a year of full access.</p>
                             <button onclick="triggerRazorpayPayment()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm shadow-md active:scale-95">
-                                Unlock full access — ₹20
+                                Unlock full access — ₹99
                             </button>
                         </div>`;
                 }
@@ -3540,7 +3540,7 @@ function normalizeCourseName(raw) {
                     ${limit < rows.length ? `
                         <div class="p-5 bg-slate-50 text-center border-t border-slate-200">
                             <p class="text-xs text-slate-600 mb-3">${(rows.length - limit).toLocaleString()} more rows for this college are locked.</p>
-                            <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md">Unlock full access — ₹20</button>
+                            <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md">Unlock full access — ₹99</button>
                         </div>` : ''}
                 </div>`;
         }

@@ -5,7 +5,7 @@
 // or when Razorpay calls us with a verified webhook (tab closed / UPI app).
 //
 //   { action: "create_order" } -> creates the Razorpay order, amount fixed here
-//   { action: "verify" }       -> verifies the HMAC, then grants 6 months
+//   { action: "verify" }       -> verifies the HMAC, then grants 12 months
 //   webhook                    -> payment.captured, verified with the webhook secret
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -15,8 +15,8 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-razorpay-signature",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-const AMOUNT_PAISE = 2000; // ₹20
-const ACCESS_MONTHS = 6;
+const AMOUNT_PAISE = 9900; // ₹99, charged once a year
+const ACCESS_MONTHS = 12;
 
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });

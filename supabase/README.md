@@ -21,9 +21,9 @@ by Supabase — do not set them yourself.
 
 ## Verify
 
-1. Sign in on the site, press **Unlock ₹20**.
+1. Sign in on the site, press **Unlock ₹99**.
 2. The Razorpay window should open with UPI / cards.
-3. Pay ₹20 with an account you control.
+3. Pay ₹99 with an account you control.
 4. The PRO badge should appear and the full list unlock.
 5. `payments` should hold one row for the payment id.
 
