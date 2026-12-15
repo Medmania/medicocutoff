@@ -1142,5 +1142,4289 @@
   "to": "DISTRICT HOSPITAL, DISTRICT HOSPITAL NEXT TO SAINIK SCHOOL SECOND GATE ATHANI, PIN 586103 [DHDHNSSSGA]",
   "sim": null,
   "source": "abbreviation review"
+ },
+ {
+  "pair": null,
+  "from": "JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH MUSLIM UNIVERSITY STATE UTTAR [JNMCAMUSU]",
+  "to": "JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ACSR GOVERNMENT MEDICAL COLLEGE, NELLORE [AGMCN]",
+  "to": "ACSR GOVERNMENT MEDICAL COLLEGE [AGMC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AGARTALA GOVERNMENT MEDICAL COLLEGE, TRIPURA [AGMCT]",
+  "to": "AGARTALA GOVERNMENT MEDICAL COLLEGE, AGARTALA [AGMCA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALL INDIA INSTITUTE OF HYGIENE AND PUBLIC HEALTH, 110 [AIIHPH]",
+  "to": "ALL INDIA INSTITUTE OF HYGIENE & PUBLIC HEALTH, KOLKATA [AIIHPHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANDHRA MEDICAL COLLEGE, ANDHRA PRADESH [AMCAP]",
+  "to": "ANDHRA MEDICAL COLLEGE, VISAKHAPATNAM [AMCV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANUGRAH NARAYAN MAGADH MEDICAL COLLEGE, BIHAR [ANMMCB]",
+  "to": "ANUGRAH NARAYAN MAGADH MEDICAL COLLEGE, GAYA [ANMMCG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BPS Government. MEDICAL COLLEGE FOR WOMEN, KHANPUR KALAN SONEPAT [BGMCWKKS]",
+  "to": "BPS GOVERNMENT MEDICAL COLLEGE FOR WOMEN, SONEPAT [BGMCWS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BANKURA SAMMILANI MEDICAL COLLEGE, WEST BENGAL [BSMCWB]",
+  "to": "BANKURA SAMMILANI MEDICAL COLLEGE, BANKURA [BSMCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BURDWAN MEDICAL COLLEGE, WEST BENGAL [BMCWB]",
+  "to": "BURDWAN MEDICAL COLLEGE, BURDWAN [BMCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CALCUTTA NATIONAL MEDICAL COLLEGE, CALCUTTA NATIONAL MEDICAL COLLEGE 32 [CNMCCNMC]",
+  "to": "CALCUTTA NATIONAL MEDICAL COLLEGE, KOLKATA [CNMCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHHATTISGARH INSTITUTE OF MEDICAL SCIENCES, CHHATTISGARH [CIMSC]",
+  "to": "CHHATTISGARH INSTITUTE OF MEDICAL SCIENCES, BILASPUR [CIMSB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHITTARANJAN SEVA SADAN HOSPITAL, 37 [CSSH]",
+  "to": "CHITTARANJAN SEVA SADAN HOSPITAL, KOLKATA [CSSHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "COLLEGE OF MEDICINE & SAGORE DUTTA HOSPITAL, WEST BENGAL [CMSDHWB]",
+  "to": "COLLEGE OF MEDICINE AND SAGORE DUTTA HOSPITAL, KOLKATA [CMSDHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DARBHANGA MEDICAL COLLEGE, SHEETAL PRASAD [DMCSP]",
+  "to": "DARBHANGA MEDICAL COLLEGE, LEHRIASARAI [DMCL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DIPHU MEDICAL COLLEGE & HOSPITAL, THANA [DMCHT]",
+  "to": "DIPHU MEDICAL COLLEGE & HOSPITAL, DIPHU [DMCHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. B. C. ROY POST GRADUATE INSTITUTE OF PAEDIATRIC SCIENCES, 111 NARKELDANGA MAIN [DRPGIPSNM]",
+  "to": "Dr.. B C ROY POST GRADUATE INSTITUTE OF PAEDIATRIC SCIENCES, KOLKATA [DRPGIPSK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RADHAKRISHNAN Government. MEDICAL COLLEGE, Dr.. RADHAKRISHNAN Government. MEDICAL COLLEGE HAMIRPUR HP [DRGMCDRGMCH]",
+  "to": "Dr.. RADHAKRISHNAN GOVERNMENT MEDICAL COLLEGE, HAMIRPUR [DRGMCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GANDHI MEDICAL COLLEGE, TELANGANA [GMCT]",
+  "to": "GANDHI MEDICAL COLLEGE, SECUNDERABAD [GMCS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT ALLOPATHIC MEDICAL COLLEGE, UTTAR PRADESH [GAMCUP]",
+  "to": "GOVERNMENT ALLOPATHIC MEDICAL COLLEGE, BANDA [GAMCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT MEDICAL COLLEGE AND ESIC HOSPITAL, COIMBATORE [GMCEHC]",
+  "to": "GOVERNMENT MEDICAL COLLEGE & ESIC HOSPITAL, COIMBATORE [GMCEHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT MEDICAL COLLEGE AND SUPER FACILITY HOSPITAL, DISTT.-AZAMGARH [GMCSFHD]",
+  "to": "GOVERNMENT MEDICAL COLLEGE & SUPER FACILITY HOSPITAL, AZAMGARH [GMCSFHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT VELLORE MEDICAL COLLEGE, TAMIL NADU [GVMCTN]",
+  "to": "GOVERNMENT VELLORE MEDICAL COLLEGE, VELLORE [GVMCV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GULBARGA INSTITUTE OF MEDICAL SCIENCES, KALABURAGI [GIMSK]",
+  "to": "GULBARGA INSTITUTE OF MEDICAL SCIENCES, GULBARGA [GIMSG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GUNTUR MEDICAL COLLEGE, ANDHRA PRADESH [GMCAP]",
+  "to": "GUNTUR MEDICAL COLLEGE, GUNTUR [GMCG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HAVERI INSTITUTE OF MEDICAL SCIENCES, DEVAGIRI YELLAPURA [HIMSDY]",
+  "to": "HAVERI INSTITUTE OF MEDICAL SCIENCES, HAVERI [HIMSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HOMI BHABHA CANCER HOSPITAL AND RESEARCH CENTRE, AGANAMPUDI VILLAGE GAJUWAKA MANDAL VISAKHAPATNAM [HBCHRCAVGMV]",
+  "to": "HOMI BHABHA CANCER HOSPITAL AND RESEARCH CENTRE, VISAKHAPATNAM [HBCHRCV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INSTITUTE OF HUMAN BEHAVIOUR AND ALLIED SCIENCES, DILSHAD GARDEN [IHBASDG]",
+  "to": "INSTITUTE OF HUMAN BEHAVIOUR AND ALLIED SCIENCES, DELHI [IHBASD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JORHAT MEDICAL COLLEGE & HOSPITAL, ASSAM [JMCHA]",
+  "to": "JORHAT MEDICAL COLLEGE & HOSPITAL, JORHAT [JMCHJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAKATIYA MEDICAL COLLEGE, TELANGANA [KMCT]",
+  "to": "KAKATIYA MEDICAL COLLEGE, WARANGAL [KMCW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KANYAKUMARI GOVERNMENT MEDICAL COLLEGE, TAMIL NADU [KGMCTN]",
+  "to": "KANYAKUMARI GOVERNMENT MEDICAL COLLEGE, ASARIPALLAM [KGMCA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KASTURBA HOSPITAL, DARYAGANJ [KHD]",
+  "to": "KASTURBA HOSPITAL, NEW DELHI [KHND]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KODAGU INSTITUTE OF MEDICAL SCIENCES, KARNATAKA [KIMSK]",
+  "to": "KODAGU INSTITUTE OF MEDICAL SCIENCES, KODAGU [KIMSK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KURNOOL MEDICAL COLLEGE, ANDHRA PRADESH [KMCAP]",
+  "to": "KURNOOL MEDICAL COLLEGE, KURNOOL [KMCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAKHIMPUR MEDICAL COLLEGE, CHOWKHAM [LMCC]",
+  "to": "LAKHIMPUR MEDICAL COLLEGE, SABOTI [LMCS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MADURAI MEDICAL COLLEGE, TAMIL NADU [MMCTN]",
+  "to": "MADURAI MEDICAL COLLEGE, MADURAI [MMCM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MANDYA INSTITUTE OF MEDICAL SCIENCES, MANDYA INSTITUTE OF MEDICAL SCIENCES MANDYA [MIMSMIMSM]",
+  "to": "MANDYA INSTITUTE OF MEDICAL SCIENCES, MANDYA [MIMSM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NAMO MEDICAL EDUCATION AND RESEARCH INSTITUTE, DADRA & NAGAR HAVELI & DAMAN & DIU [NMERIDNHDD]",
+  "to": "NAMO MEDICAL EDUCATION AND RESEARCH INSTITUTE, SILVASSA (FORMERLY KNOWN AS SHRI VINOBA BHAVE INSTITUTE OF MEDICAL SCIENCES [NMERISKSVBIMS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NIZAMS INSTITUTE OF MEDICAL SCIENCES, NIZAMS INSTITUTE OF MEDICAL SCIENCES PANJAGUTTA HYDERABAD [NIMSNIMSPH]",
+  "to": "NIZAMS INSTITUTE OF MEDICAL SCIENCES, HYDERABAD [NIMSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NORTH BENGAL MEDICAL COLLEGE, WEST BENGAL [NBMCWB]",
+  "to": "NORTH BENGAL MEDICAL COLLEGE, DARJEELING [NBMCD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PANDIT RAGHUNATH MURMU MEDICAL COLLEGE AND HOSPITAL, ORISSA [PRMMCHO]",
+  "to": "PANDIT RAGHUNATH MURMU MEDICAL COLLEGE AND HOSPITAL, AT-RANGAMATIA [PRMMCHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAICHUR INSTITUTE OF MEDICAL SCIENCES, KARNATAKA [RIMSK]",
+  "to": "RAICHUR INSTITUTE OF MEDICAL SCIENCES, RAICHUR [RIMSR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES, RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES ADILABAD - TELANGANA STATE [RGIMSRGIMSATS]",
+  "to": "RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES, SRIKAKULAM [RGIMSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJIV GANDHI MEDICAL COLLEGE AND CHHATRAPATI SHIVAJI MAHARAJ HOSPITAL, RAJIV GANDHI MEDICAL COLLEGE [RGMCCSMHRGMC]",
+  "to": "RAJIV GANDHI MEDICAL COLLEGE AND CHHATRAPATI SHIVAJI MAHARAJ HOSPITAL, THANE [RGMCCSMHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAMPURHAT Government. MEDICAL COLLEGE AND HOSPITAL, RAMPURHAT GOVERNMENT MEDICAL COLLEGE AND HOSPITAL [RGMCHRGMCH]",
+  "to": "RAMPURHAT Government. MEDICAL COLLEGE AND HOSPITAL, RAMPURHAT [RGMCHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RANGARAYA MEDICAL COLLEGE, RANGARAYA MEDICAL COLLEGE BESIDE SP OFFICE [RMCRMCBO]",
+  "to": "RANGARAYA MEDICAL COLLEGE, KAKINADA [RMCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "REGIONAL CANCER CENTRE, KERALA [RCCK]",
+  "to": "REGIONAL CANCER CENTRE, THIRUVANTHAPURAM [RCCT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANJAY GANDHI INSTITUTE OF TRAUMA AND ORTHOPAEDICS, KARNATAKA [SGITOK]",
+  "to": "SANJAY GANDHI INSTITUTE OF TRAUMA AND ORTHOPAEDICS, BANGALORE [SGITOB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHAHEED NIRMAL MAHTO MEDICAL COLLEGE & HOSPITAL, PO BCCL TOWNSHIP KOYALANAGAR DHANBAD [SNMMCHBTKD]",
+  "to": "SHAHEED NIRMAL MAHTO MEDICAL COLLEGE & HOSPITAL, DHANBAD (FORMELY KNOWN AS PATLIPUTRA MEDICAL COLLEGE [SNMMCHDKPMC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHIMOGA INSTITUTE OF MEDICAL SCIENCES, KARNATAKA [SIMSK]",
+  "to": "SHIMOGA INSTITUTE OF MEDICAL SCIENCES, SHIMOGA [SIMSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHYAM SHAH MEDICAL COLLEGE, DEANMCREWA@REDIFFMAIL.COM [SSMCD]",
+  "to": "SHYAM SHAH MEDICAL COLLEGE, REWA [SSMCR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES (SVIMS), A STATE UNIVERSITY ESTD. BY Government. OF A.P. [SVIMSSUEGA]",
+  "to": "SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES (SVIMS), TIRUPATI [SVIMST]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "STANLEY MEDICAL COLLEGE, STANLEY MEDICAL COLLEGE NO.1 [SMCSMCN]",
+  "to": "STANLEY MEDICAL COLLEGE, CHENNAI [SMCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TOMO RIBA INSTITUTE OF HEALTH AND MEDICAL SCIENCES, TRIHMS. OLD ASSEMBLY BLOCK. [TRIHMSTOAB]",
+  "to": "TOMO RIBA INSTITUTE OF HEALTH AND MEDICAL SCIENCES, LUMMER DAI [TRIHMSLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "UTTAR PRADESH UNIVERSITY OF MEDICAL SCIENCES, SAIFAI [UPUMSS]",
+  "to": "UTTAR PRADESH UNIVERSITY OF MEDICAL SCIENCES, (PREV. UP RURAL Institute.OF Medical.SC&R) ETAWAH [UPUMSRIME]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AAKASH HOSPITAL, TAMIL NADU [AHTN]",
+  "to": "AAKASH HOSPITAL, NO:393/1 T.H [AHNT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ADK JAIN EYE HOSPITAL, UTTAR PRADESH [AJEHUP]",
+  "to": "ADK JAIN EYE HOSPITAL, PATHSHALA [AJEHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALL IS WELL MULTI SPECIALITY HOSPITAL, MADHYA PRADESH [AWMSHMP]",
+  "to": "ALL IS WELL MULTI SPECIALITY HOSPITAL, MOHAMMADPURA [AWMSHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AMAR HOSPITAL, KARNATAKA [AHK]",
+  "to": "AMAR HOSPITAL, JULAI NAGAR [AHJN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AMARA HOSPITAL, ANDHRA PRADESH [AHAP]",
+  "to": "AMARA HOSPITAL, A UNIT OF G2 HEALTHCARE PRIVATE LIMITED) 7-3-166 [AHUHPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANKURA HOSPITAL FOR WOMEN AND CHILDREN(A UNIT OF ANKURA TIRUPATI HOSPITALS PVT LTD), ANDHRA PRADESH [AHWCUATHPLAP]",
+  "to": "ANKURA HOSPITAL FOR WOMEN AND CHILDREN(A UNIT OF ANKURA TIRUPATI HOSPITALS PVT LTD), D.NO.19-3-14/N [AHWCUATHPLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANKURA MEDICAL AND RESEARCH CENTRE PVT.LTD., TELANGANA [AMRCPT]",
+  "to": "ANKURA MEDICAL AND RESEARCH CENTRE PVT.LTD., PLOT NO1-18 [AMRCPPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANURADHA SUPERSPECIALITY EYE HOSPITAL LLP, MAHARASHTRA [ASEHLM]",
+  "to": "ANURADHA SUPERSPECIALITY EYE HOSPITAL LLP, PLOT NO 9652 [ASEHLP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO PROTON CANCER CENTRE, TAMIL NADU [APCCTN]",
+  "to": "APOLLO PROTON CANCER CENTRE, 4/661 [APCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AREA HOSPITAL, THIRUPATHI, PIN 517590 [AHT]",
+  "to": "AREA HOSPITAL, RAMACHANDRAPURAM MAIN, PIN 533255 [AHRM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AROKYA HOSPITAL, SALEM [AHS]",
+  "to": "AROKYA HOSPITAL, 3 ROADS. OLD SURAMANGALAM [AHROS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ARORA EYE HOSPITAL AND RETINA CENTRE, PUNJAB [AEHRCP]",
+  "to": "ARORA EYE HOSPITAL AND RETINA CENTRE, 7A-LAJPAT NAGAR [AEHRCN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASYM DISTRICT HOSPITAL, JAMMU AND KASHMIR [ADHJK]",
+  "to": "ASYM DISTRICT HOSPITAL, BUDGAM [ADHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AADHAR HEALTH INSTITUTE, (A UNIT OF VLCOM HEALTHCARE P LTD.) [AHIUVHL]",
+  "to": "AADHAR HEALTH INSTITUTE, (A UNIT OF VLCOM HEALTHCARE P LTD.) SOUTH BYE PASS CROSSING [AHIUVHLSBPC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AARVY HEALTHCARE PRIVATE LIMITED, HARYANA [AHPLH]",
+  "to": "AARVY HEALTHCARE PRIVATE LIMITED, SECTOR 90 [AHPLS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AAYUSH NRI LEPL HEALTHCARE PRIVATE LIMITED, ANDHRA PRADESH [ANLHPLAP]",
+  "to": "AAYUSH NRI LEPL HEALTHCARE PRIVATE LIMITED, 48 -13 - 3 AND 3A [ANLHPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ABHI EYE HOSPITAL, TAMIL NADU [AEHTN]",
+  "to": "ABHI EYE HOSPITAL, JOTHI MILL [AEHJM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ADITYA BIRLA MEMORIAL HOSPITAL, MAHARASHTRA [ABMHM]",
+  "to": "ADITYA BIRLA MEMORIAL HOSPITAL, P.O. CHINCHWAD [ABMHPC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AHALIA DIABETES HOSPITAL, KERALA [ADHK]",
+  "to": "AHALIA DIABETES HOSPITAL, AHALIA [ADHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AHALIA FOUNDATION EYE HOSPITAL, AHALIA [AFEHA]",
+  "to": "AHALIA FOUNDATION EYE HOSPITAL, PALAKKAD [AFEHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AL-AAFIA CIVIL HOSPITAL, DELHI ALWAR [ACHDA]",
+  "to": "AL-AAFIA CIVIL HOSPITAL, MANDIKHERA DISTT NUH (MEWAT) HARYANA [ACHMDNH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALAM HOSPITAL AND RESEARCH CENTRE, JHARKHAND [AHRCJ]",
+  "to": "ALAM HOSPITAL AND RESEARCH CENTRE, BOOTY [AHRCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALCHEMIST HOSPITAL, HARYANA [AHH]",
+  "to": "ALCHEMIST HOSPITAL, SECTOR-21 [AHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALLIANCE MULTISPECIALITY HOSPITAL LLP, MAHARASHTRA [AMHLM]",
+  "to": "ALLIANCE MULTISPECIALITY HOSPITAL LLP, W.NO-15 [AMHLW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ALMADEENA INSTITUTE OF MEDICAL SCIENCE, ALMAS HOSPITAL [AIMSAH]",
+  "to": "ALMADEENA INSTITUTE OF MEDICAL SCIENCE, CHANGUVETTY [AIMSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANAND HOSPITAL AND EYE CENTRE, 21 BHARAT MATA LANE JAMNA LAL BAJAJ [AHECBMLJLB]",
+  "to": "ANAND HOSPITAL AND EYE CENTRE, 21 [AHEC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ANKURA HOSPITAL FOR WOMEN AND CHILDREN, PLOT NO 55-56 [AHWCP]",
+  "to": "ANKURA HOSPITAL FOR WOMEN AND CHILDREN, LB NAGAR PLOT NO. 10 [AHWCNPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APEX HOSPITAL, N7 2A 5D BLW HYDEL [AHBH]",
+  "to": "APEX HOSPITAL, N7/2A-5D [AHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APEX SUPERSPECIALITY HOSPITAL AND IVF CENTRE, CHHATTISGARH [ASHICC]",
+  "to": "APEX SUPERSPECIALITY HOSPITAL AND IVF CENTRE, ATAL CHOWK [ASHICAC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO BGS HOSPITAL, APOLLO BGS HOSPITALS [ABHABH]",
+  "to": "APOLLO BGS HOSPITAL, ADICHUNCHANAGIRI [ABHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO EXCELCARE HOSPITAL, ASSAM [AEHA]",
+  "to": "APOLLO EXCELCARE HOSPITAL, NH-37 [AEHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO HOSPITAL, APOLLO HOSPITALS BANGALORE A UNIT OF IMPERIAL HOSPITALS AND RESEARCH CENTRE LIMITED 154/11 [AHAHBUIHRCL]",
+  "to": "APOLLO HOSPITAL, (UNIT INTERNATIONAL HOSPITALS) LOTUS TOWER [AHIHLT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO HOSPITAL, MS. HILDA SUJATHA PR NO 3-5-836 [AHMHS]",
+  "to": "APOLLO HOSPITAL, D. NO. 13-1-3 [AHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO HOSPITAL, PLOTNO-251 [AHP]",
+  "to": "APOLLO HOSPITAL, PLOT NO. 251 SAINIK SCHOOL [AHPNSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO KH HOSPITAL, TAMIL NADU [AHTN]",
+  "to": "APOLLO KH HOSPITAL, RANIPET-VELLORE BYEPASS [AHRB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLO SPECIALTY HOSPITAL, NO. 320 [ASHN]",
+  "to": "APOLLO SPECIALTY HOSPITAL, NO. 64 [ASHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "APOLLOMEDICS SUPERSPECIALITY HOSPITAL, KBC 31 [ASHK]",
+  "to": "APOLLOMEDICS SUPERSPECIALITY HOSPITAL, SECTOR B [ASHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ARASAN EYE HOSPITAL, 44 [AEH]",
+  "to": "ARASAN EYE HOSPITAL, 26 AANNAMALAI LAYOUT [AEHAL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ARAVIND EYE HOSPITAL, ARAVIND EYE HOSPITAL POONAMALLEE HIGH RD [AEHAEHPH]",
+  "to": "ARAVIND EYE HOSPITAL, POONAMALLEE HIGH [AEHPH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AREA HOSPITAL, ANDHRA PRADESH, PIN 524101 [AHAP]",
+  "to": "AREA HOSPITAL, GUDUR HOSPITAL, PIN 524101 [AHGH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ARVIND EYE HOSPITAL, ARAVIND EYE HOSPITAL AND POSTGRADUATE INSTITUTE OF OPHTHALMOLOGY [AEHAEHPIO]",
+  "to": "ARVIND EYE HOSPITAL, AVINASHI [AEHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASARFI HOSPITAL, JHARKHAND [AHJ]",
+  "to": "ASARFI HOSPITAL, BARAMURI [AHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASHOKA MEDICOVER HOSPITAL, ASHOKA MEDICOVER HOSPITALS [AMHAMH]",
+  "to": "ASHOKA MEDICOVER HOSPITAL, INDIRA NAGAR [AMHIN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASHWANI SAHAKARI RUGNALAYA, SURVEY NO 7107/1 TANK PLOT NO 180 [ASRSTP]",
+  "to": "ASHWANI SAHAKARI RUGNALAYA, SURVEY NO.7107-1 [ASRSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASHWINI HOSPITAL, CUTTACK ORISSA [AHCO]",
+  "to": "ASHWINI HOSPITAL, PLOT NO. 3(P) [AHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASHWINI TRAUMA CENTRE, PLOT NO.1-COM-14-SECTOR-1 CDA BIDANASHI CUTTACK [ATCPNCBC]",
+  "to": "ASHWINI TRAUMA CENTRE, PLOT NO. 1-COM-14-SECTOR -1 [ATCPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASIAN INSTITUTE OF MEDICAL SCIENCES, BADHKAL FLYOVER [AIMSBF]",
+  "to": "ASIAN INSTITUTE OF MEDICAL SCIENCES, SECTOR 21-A [AIMSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASIAN VIVEKANAND SUPER SPECIALITY HOSPITAL, MORADABAD [AVSSHM]",
+  "to": "ASIAN VIVEKANAND SUPER SPECIALITY HOSPITAL, KANTH [AVSSHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASTER AADHAR HOSPITAL, RS NO 628 [AAH]",
+  "to": "ASTER AADHAR HOSPITAL, R.S. NO. 628 B WARD [AAHRNW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASTER CMI HOSPITAL, 43/2 NEW AIRPORT [ACHNA]",
+  "to": "ASTER CMI HOSPITAL, #43/2 [ACH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ASTER RV HOSPITAL, KARNATAKA [AHK]",
+  "to": "ASTER RV HOSPITAL, CA [AH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "AYUSHMAN HOSPITAL AND HEALTH SERVICES, DWARKA [AHHSD]",
+  "to": "AYUSHMAN HOSPITAL AND HEALTH SERVICES, SECTOR 10 [AHHSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "B.M. BIRLA HEART RESEARCH CENTRE, WEST BENGAL [BBHRCWB]",
+  "to": "B.M. BIRLA HEART RESEARCH CENTRE, 1/1 NATIONAL LIBRARY AVENUE [BBHRCNLA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "B.M. GUPTA HOSPITAL, NEW DELHI [BGHND]",
+  "to": "B.M. GUPTA HOSPITAL, H-9 [BGHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BABY MEMORIAL HOSPITAL KANNUR, KERALA [BMHKK]",
+  "to": "BABY MEMORIAL HOSPITAL KANNUR, (A UNIT OF GENESIS INSTITUTE OF MEDICAL SCIENCES PVT LTD) CHALA BYPASS [BMHKUGIMSPLCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BALURGHAT DH AND SSH, WEST BENGAL [BSWB]",
+  "to": "BALURGHAT DH AND SSH, P.O - B.T.PARK PS - BALURGHAT DIST - DAKSHIN DINAJPUR [BSPBBDDD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BASEL MISSION CSI HOSPITAL, KARNATAKA [BMCHK]",
+  "to": "BASEL MISSION CSI HOSPITAL [BMCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BBC TRUST MULTISPECIALITY HOSPITAL, KOPPAL DISTRICT [BTMHKD]",
+  "to": "BBC TRUST MULTISPECIALITY HOSPITAL, BEHIND SBI BANK RELIANCE SMART [BTMHBSBRS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHAGIRATHI NEOTIA WOMAN AND CHILD CARE CENTRE, WEST BENGAL [BNWCCCWB]",
+  "to": "BHAGIRATHI NEOTIA WOMAN AND CHILD CARE CENTRE, 2 [BNWCCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHEL KASTURBA HOSPITAL, KASTURBA HOSPITAL [BKHKH]",
+  "to": "BHEL KASTURBA HOSPITAL, BHOPAL [BKHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHIMAVARAM HOSPITALS LIMITED, WEST GODAVARI DISTRICT [BHLWGD]",
+  "to": "BHIMAVARAM HOSPITALS LIMITED, D.NO. 7-32/2 [BHLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BAI JERBAI WADIA HOSPITAL FOR CHILDREN, PAREL [BJWHCP]",
+  "to": "BAI JERBAI WADIA HOSPITAL FOR CHILDREN, INSTITUTE OF CHILD HEALTH AND RESEARCH CENTRE [BJWHCICHRC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BAKIN PERTIN GENERAL HOSPITAL AND TRAINING CENTRE, ARUNACHAL PRADESH [BPGHTCAP]",
+  "to": "BAKIN PERTIN GENERAL HOSPITAL AND TRAINING CENTRE, PO PASIGHAT [BPGHTCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BALRAMPUR HOSPITAL, GOLA GANJ [BHGG]",
+  "to": "BALRAMPUR HOSPITAL, GOLAGANJ LUCKNOW [BHGL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BANSAL HOSPITAL, C-SECTOR SHAHPURA [BHCS]",
+  "to": "BANSAL HOSPITAL, C SECTOR [BHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BETHANY HOSPITAL, MEGHALAYA [BHM]",
+  "to": "BETHANY HOSPITAL, NONGRIM HILLS [BHNH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHAGAT PHOOL SINGH Government. MEDICAL COLLEGE FOR WOMEN, BHAGAT PHOOL SINGH Government. MEDICAL COLLEGE FOR WOMEN KHANPUR KALAN SONEPAT [BPSGMCWBPSGMCWKKS]",
+  "to": "BHAGAT PHOOL SINGH Government. MEDICAL COLLEGE FOR WOMEN, KHANPUR KALAN (SONEPAT) [BPSGMCWKK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHAGWAN MAHAVIR CANCER HOSPITAL AND RESEARCH CENTRE, MANAGED BY K G KOTHARI MEMORIAL TRUST JAWAHAR LAL NEHRU [BMCHRCMKMTJLN]",
+  "to": "BHAGWAN MAHAVIR CANCER HOSPITAL AND RESEARCH CENTRE, JAWAHAR LAL NEHRU [BMCHRCJLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHAGYODAY TIRTH CHIKITSALAY, SAGAR [BTCS]",
+  "to": "BHAGYODAY TIRTH CHIKITSALAY, KHURAI [BTCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHAILAL AMIN GENERAL HOSPITAL, VADODARA [BAGHV]",
+  "to": "BHAILAL AMIN GENERAL HOSPITAL, BHAILAL AMIN [BAGHBA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHARAT RATNA LATE SHRI ATAL BIHARI VAJPAYEE MEMORIAL MEDICAL COLLEGE, CHHATTISGARH [BRLSABVMMCC]",
+  "to": "BHARAT RATNA LATE SHRI ATAL BIHARI VAJPAYEE MEMORIAL MEDICAL COLLEGE, VILLAGE:PENDRI [BRLSABVMMCV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHARATRATNA Dr.. BABASAHEB AMBEDKAR MUNICIPAL GENERAL HOSPITAL, KANDIVALI (WEST) [BDBAMGHK]",
+  "to": "BHARATRATNA Dr.. BABASAHEB AMBEDKAR MUNICIPAL GENERAL HOSPITAL, S V [BDBAMGH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHARATH HOSPITAL, KERALA [BHK]",
+  "to": "BHARATH HOSPITAL, AZAD LANE KOTTAYAM-1 KERALA [BHALKK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHATIA GENERAL HOSPITAL, MAHARASHTRA [BGHM]",
+  "to": "BHATIA GENERAL HOSPITAL, TUKARAM JAVJI [BGHTJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BHIMA BHOI MEDICAL COLLEGE AND HOSPITAL, BALANGIR [BBMCHB]",
+  "to": "BHIMA BHOI MEDICAL COLLEGE AND HOSPITAL, BALANGIR AT-LALTIKRA PO-RAJENDRA COLLEGE [BBMCHBAPC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BOKARO GENERAL HOSPITAL, SECTOR - 4 BOKARO STEEL CITY DIST - BOKARO [BGHSBSCDB]",
+  "to": "BOKARO GENERAL HOSPITAL, BOKARO STEEL CITY [BGHBSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BOMBAY HOSPITAL, RING [BHR]",
+  "to": "BOMBAY HOSPITAL, IDA SCHEME NO 94/95 [BHIS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "BURNPUR HOSPITAL, WEST BENGAL [BHWB]",
+  "to": "BURNPUR HOSPITAL, BURNPUR [BHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CITY HOSPITAL, MOGLAHA, CITY SUPER SPECIALITY HOSPITAL PVT [CHM]",
+  "to": "CITY HOSPITAL, MOGLAHA, MEDICAL COLLEGE [CHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CKS HOSPITAL (A UNIT OF CKS MEDICARE PRIVATE LIMITED), RAJASTHAN [CHUCMPLR]",
+  "to": "CKS HOSPITAL (A UNIT OF CKS MEDICARE PRIVATE LIMITED), F-98A [CHUCMPLF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CACHAR CANCER HOSPITAL AND RESEARCH CENTRE, ASSAM [CCHRCA]",
+  "to": "CACHAR CANCER HOSPITAL AND RESEARCH CENTRE, MEHERPUR [CCHRCM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CANCER HOSPITAL AND RESEARCH INSTITUTE, MADHYA PRADESH [CHRIMP]",
+  "to": "CANCER HOSPITAL AND RESEARCH INSTITUTE, CANCER HILLS [CHRICH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CAPITAL HOSPITAL, ORISSA [CHO]",
+  "to": "CAPITAL HOSPITAL, BHUBANESWAR UNIT-6 [CHBU]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CAPITOL HOSPITAL, JALANDHAR PATHANKOT [CHJP]",
+  "to": "CAPITOL HOSPITAL, C/O CAPITOL HOSPITAL JALANDHAR PATHANKOT [CHCCHJP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CARITAS HOSPITAL, THELLAKOM P.O [CHTP]",
+  "to": "CARITAS HOSPITAL, THELLAKOM P. O KOTTAYAM [CHTK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CENTRAL HOSPITAL, CENTRAL HOSPITAL NF RAILWAY MALIGAON GUWAHATI [CHCHRMG]",
+  "to": "CENTRAL HOSPITAL, N F RAILWAY MALIGAON GUWAHATI [CHRMG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CENTRAL HOSPITAL, NORTH WESTERN RAILWAY [CHNWR]",
+  "to": "CENTRAL HOSPITAL, NORTH WESTERN RAILWAY GANAPTI NAGAR RAILWAYCOLONY [CHNWRGNR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CENTRE FOR SIGHT, B5-24 [CSB]",
+  "to": "CENTRE FOR SIGHT, B-5/24 SAFDARJUNG ENCLAVE [CSBSE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHAITHANYA EYE INSTITUTE, ERNAKULAM [CEIE]",
+  "to": "CHAITHANYA EYE INSTITUTE, (A UNIT OF KGR VISIONARY LLP PALARIVATTOM [CEIUKVLP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHANDAN HOSPITAL, VIJAYANT KHAND [CHVK]",
+  "to": "CHANDAN HOSPITAL, FAIZABAD [CHF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHANDRA MOTHER AND EYE CARE PVT LTD, UTTAR PRADESH [CMECPLUP]",
+  "to": "CHANDRA MOTHER AND EYE CARE PVT LTD, CHANDRATOWER: TC-13 V-III VIBHUTI KHAND NEXT TO HYATT REGENCY GOMTI NAGAR LUCKNOW [CMECPLCTVVKNHRGNL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHANDULAL CHANDRAKAR MEMORIAL HOSPITAL, CHANDULALCHANDRAKARHOSPITAL@GMAIL.COM [CCMHC]",
+  "to": "CHANDULAL CHANDRAKAR MEMORIAL HOSPITAL, NEHRU NAGAR CHOWK [CCMHNNC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHARAK HOSPITAL AND RESEARCH CENTER, UTTAR PRADESH [CHRCUP]",
+  "to": "CHARAK HOSPITAL AND RESEARCH CENTER, HARDOI [CHRCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHINMAYA MISSION HOSPITAL, 80 FEET CMH [CMHFC]",
+  "to": "CHINMAYA MISSION HOSPITAL, 1/1 [CMH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHITTARANJAN SEVA SADAN COLLEGE OF OBSTETRICS, 37 [CSSCO]",
+  "to": "CHITTARANJAN SEVA SADAN COLLEGE OF OBSTETRICS, GYNAECOLOGY AND CHILD HEALTH 37 [CSSCOGCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHOITHRAM NETRALAYA, CHOITHRAM NETRALAYA PLOT NO 54-56 SHREE RAM TALAWALI DHAR [CNCNPSRTD]",
+  "to": "CHOITHRAM NETRALAYA, PLOT NO. 54-56 [CNPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHOUDHURY EYE HOSPITAL AND RESEARCH CENTRE, ASSAM [CEHRCA]",
+  "to": "CHOUDHURY EYE HOSPITAL AND RESEARCH CENTRE, SHYAMAPRASAD [CEHRCS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHRISTIAN MEDICAL COLLEGE, TAMIL NADU [CMCTN]",
+  "to": "CHRISTIAN MEDICAL COLLEGE, VELLORE [CMCV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CIVIL HOSPITAL (GOV) RANI DURGAWATI HOSPITAL, JABALPUR, MADHYA PRADESH [CHRDHJ]",
+  "to": "CIVIL HOSPITAL (GOV) RANI DURGAWATI HOSPITAL, BESIDE HIGH COURT SOUTH CIVIL LINE JABALPUR, MADHYA PRADESH- [CHRDHBHCSCLJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CIVIL HOSPITAL GURDASPUR, PUNJAB, SMODHGSP@GMAIL.COM [CHGP]",
+  "to": "CIVIL HOSPITAL GURDASPUR, PIN 143521 [CHG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CIVIL HOSPITAL PALWAL, PALWAL, HARYANA [CHPP]",
+  "to": "CIVIL HOSPITAL PALWAL, PIN 121102 [CHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CIVIL HOSPITAL SHILLONG, MEGHALAYA, CIVIL HOSPITAL SHILLONG LABAN SHIL [CHSM]",
+  "to": "CIVIL HOSPITAL SHILLONG, LABAN, LACHUMIERE [CHSL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "COIMBATORE CHILDTRUST HOSPITALS PVT LTD, TAMIL NADU [CCHPLTN]",
+  "to": "COIMBATORE CHILDTRUST HOSPITALS PVT LTD, 111 [CCHPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "COLLEGE OF MEDICINE AND JNM HOSPITAL, WBUHS [CMJHW]",
+  "to": "COLLEGE OF MEDICINE AND JNM HOSPITAL, P. O.: KALYANI DISTRICT [CMJHOKD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CONTINENTAL HOSPITAL, CONTINENTAL HOSPITALS PVT LTD. [CHCHPL]",
+  "to": "CONTINENTAL HOSPITAL, PLOT NO. 3 [CHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "COSMOPOLITAN HOSPITAL, COSMOPOLITAN HOSPITALS PVT.LTD [CHCHP]",
+  "to": "COSMOPOLITAN HOSPITAL, MURINJAPALAM [CHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "COTTAGE HOSPITAL, GUJARAT [CHG]",
+  "to": "COTTAGE HOSPITAL, STATION [CHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CURE WELL HOSPITAL, WARANGAL [CWHW]",
+  "to": "CURE WELL HOSPITAL, 15-1-48 SRINIVASA COLONY [CWHSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DEEP NURSING HOME AND CHILDREN HOSPITAL, PUNJAB [DNHCHP]",
+  "to": "DEEP NURSING HOME AND CHILDREN HOSPITAL, 481 [DNHCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISHARI HEALTH POINT PRIVATE LIMITED, WEST BENGAL [DHPPLWB]",
+  "to": "DISHARI HEALTH POINT PRIVATE LIMITED, 19 [DHPPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT HEADQUARTER HOSPITAL, ORISSA [DHHO]",
+  "to": "DISTRICT HEADQUARTER HOSPITAL, GRAND [DHHG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT WOMEN HOSPITAL BARABANKI, BARABANKI [DWHBB]",
+  "to": "DISTRICT WOMEN HOSPITAL BARABANKI, NAKA SATRIKH [DWHBNS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DIVISIONAL DISTRICT HOSPITAL, UTTAR PRADESH [DDHUP]",
+  "to": "DIVISIONAL DISTRICT HOSPITAL, DEEN DAYAL UPADHYAY [DDHDDU]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr. RAJAN EYECARE HOSPITAL, PUNJAB [DREHP]",
+  "to": "Dr. RAJAN EYECARE HOSPITAL, GURU HARGOBIND NAGAR [DREHGHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr. RAMANARAJUS VISIONTREE SUPERSPECIALITY EYE CARE CENTER, VISAKHAPATNAM [DRVSECCV]",
+  "to": "Dr. RAMANARAJUS VISIONTREE SUPERSPECIALITY EYE CARE CENTER, D.NO.10-171-1/1 VISALAKSHINAGAR [DRVSECCDV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DAYA GENERAL HOSPITAL, DAYA GENERAL HOSPITAL LIMITED SHORNUR [DGHDGHLS]",
+  "to": "DAYA GENERAL HOSPITAL, SHORNUR [DGHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DEEN DAYAL UPADHYAY HOSPITAL, DDU HOSPITAL [DDUHDH]",
+  "to": "DEEN DAYAL UPADHYAY HOSPITAL, HARI NAGAR [DDUHHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DELHI HOSPITAL AND NURSING HOME, HARYANA [DHNHH]",
+  "to": "DELHI HOSPITAL AND NURSING HOME, DELHI ROHTAK [DHNHDR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DESUN HOSPITAL AND HEART INSTITUTE, WEST BENGAL [DHHIWB]",
+  "to": "DESUN HOSPITAL AND HEART INSTITUTE, DESUN MORE [DHHIDM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DHANVANTRI CRITICAL CARE CENTER, TAMIL NADU [DCCCTN]",
+  "to": "DHANVANTRI CRITICAL CARE CENTER, 27-28 [DCCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DHANYA MISSION HOSPITAL, KERALA [DMHK]",
+  "to": "DHANYA MISSION HOSPITAL, POTTA [DMHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DHARAN HOSPITAL, TAMIL NADU [DHTN]",
+  "to": "DHARAN HOSPITAL, 14 [DH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DHAYAL HOSPITAL AND RESEARCH CENTRE, RAJASTHAN [DHRCR]",
+  "to": "DHAYAL HOSPITAL AND RESEARCH CENTRE, NH52 [DHRCN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DHIR HOSPITAL, DHIR HOSPITAL MEHAM GATE BHIWANI HARYANA [DHDHMGBH]",
+  "to": "DHIR HOSPITAL, MEHAM CHOWK CIRCULAR [DHMCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DINHATA SUB-DIVISIONAL HOSPITAL, WEST BENGAL [DSHWB]",
+  "to": "DINHATA SUB-DIVISIONAL HOSPITAL, DINHATA MAIN [DSHDM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRIC HOPITAL GWALIOR, MADHYA PRADESH [DHGMP]",
+  "to": "DISTRIC HOPITAL GWALIOR, MALL [DHGM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT COMBINED HOSPITAL, NOIDA GAUTAM BUDH NAGAR [DCHNGBN]",
+  "to": "DISTRICT COMBINED HOSPITAL, SEC 23 SANJAY NAGAR GHAZIABAD [DCHSSNG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT HOSPITAL FARIDKOT, CIVIL HOSPITAL FARIDKOT, PUNJAB [DHFCHF]",
+  "to": "DISTRICT HOSPITAL FARIDKOT, CIVIL HOSPITAL FARIDKOT, PIN 151203 [DHFCHF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DISTRICT WOMEN HOSPITAL, MAHARASHTRA [DWHM]",
+  "to": "DISTRICT WOMEN HOSPITAL, AMRAVATI MAHARASHTRA [DWHAM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DIVINE HEART AND MULTISPECIALTY HOSPITAL, UTTAR PRADESH [DHMHUP]",
+  "to": "DIVINE HEART AND MULTISPECIALTY HOSPITAL, (AN UNIT OF DIVINE HEART HOSPITAL AND RESEARCH CENTRE (P) LTD.) VIRAJ KHAND INSTITUTIONAL AREA-5 [DHMHUDHHRCLVKIA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DIVISIONAL RAILWAY HOSPITAL, WEST BENGAL [DRHWB]",
+  "to": "DIVISIONAL RAILWAY HOSPITAL, KALYAN WEST [DRHKW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DOMKAL SUB DIVISIONAL AND SUPER SPECIALITY HOSPITAL, WEST BENGAL [DSDSSHWB]",
+  "to": "DOMKAL SUB DIVISIONAL AND SUPER SPECIALITY HOSPITAL [DSDSSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr. KAMDAR EYE HOSPITAL, RAJASTHAN [DKEHR]",
+  "to": "Dr. KAMDAR EYE HOSPITAL, 123 SECOND POLO [DKEHSP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. AGARWAL`S EYE HOSPITAL AND RESEARCH CENTRE, 222 [DAEHRC]",
+  "to": "Dr.. AGARWAL`S EYE HOSPITAL AND RESEARCH CENTRE, 19 CATHEDRAL [DAEHRCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. ANJI REDDY MULTI SPECIALITY HOSPITALS PRIVATE LIMITED, ANDHRA PRADESH [DARMSHPLAP]",
+  "to": "Dr.. ANJI REDDY MULTI SPECIALITY HOSPITALS PRIVATE LIMITED, D.NO.7-319 [DARMSHPLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. ANJI REDDY SUPER SPECIALITIES HOSPITAL, ANDHRA PRADESH [DARSSHAP]",
+  "to": "Dr.. ANJI REDDY SUPER SPECIALITIES HOSPITAL, 2-10-10 [DARSSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. BABA SAHEB AMBEDKAR HOSPITAL, SEC 6 ROHINI DELHI [DBSAHSRD]",
+  "to": "Dr.. BABA SAHEB AMBEDKAR HOSPITAL, SECTOR-06 ROHINI [DBSAHSR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. BABASAHEB AMBEDKAR CENTRAL RAILWAY HOSPITAL, BHARATRATNA Dr.. BABASAHEB AMBEDKAR MEMORIAL HOSPITAL [DBACRHBDBAMH]",
+  "to": "Dr.. BABASAHEB AMBEDKAR CENTRAL RAILWAY HOSPITAL [DBACRH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. BIDARIS ASHWINI HOSPITAL, ASHWINI INSTITUTE OF CHILD HEALTH & RESEARCH CENTER BLDE [DBAHAICHRCB]",
+  "to": "Dr.. BIDARIS ASHWINI HOSPITAL, B.L.D.E [DBAHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. HEDGEWAR RUGNALAYA, Dr. HEDGEWAR RUGNALAYA GARKHEDA AURANGABAD [DHRDHRGA]",
+  "to": "Dr.. HEDGEWAR RUGNALAYA [DHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. JEYASEKHARAN HOSPITAL AND NURSING HOME, Dr.JEYASEKHARAN HOSPITAL AND NURSING HOME [DJHNHDHNH]",
+  "to": "Dr.. JEYASEKHARAN HOSPITAL AND NURSING HOME, K P [DJHNH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. MOHANLAL MEMORIAL GANDHI EYE HOSPITAL, RAMGHAT [DMMGEHR]",
+  "to": "Dr.. MOHANLAL MEMORIAL GANDHI EYE HOSPITAL, ALIGARH [DMMGEHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. OM PARKASH EYE INSTITUTE PVT. LTD, PUNJAB [DPEIPLP]",
+  "to": "Dr.. OM PARKASH EYE INSTITUTE PVT. LTD., 117-A [DPEIPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RAJENDRA PRASAD Government. MEDICAL COLLEGE, Dr.RAJENDRA PRASAD GovernmentMEDICAL COLLEGE KANGRA AT TANDA. [DRPGMCDPGCKT]",
+  "to": "Dr.. RAJENDRA PRASAD Government. MEDICAL COLLEGE, DIST. KANGRA AT TANDA [DRPGMCDKT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RAMESH CARDIAC AND MULTI SPECIALITY HOSPITAL, COLLECTOR OFFICE [DRCMSHCO]",
+  "to": "Dr.. RAMESH CARDIAC AND MULTI SPECIALITY HOSPITAL, D. NO. 26-14-1 [DRCMSHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RAMESH CARDIAC AND MULTISPECIALITY HOSPITAL, Dr. RAMESH HOSPITAL RD [DRCMHDRH]",
+  "to": "Dr.. RAMESH CARDIAC AND MULTISPECIALITY HOSPITAL, (FORMERLY CITI CARDIAC RESEARCH CENTRE LTD.) RING [DRCMHCCRCLR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RANGARAJAN MEMORIAL HOSPITAL, (SUNDARAM MEDICAL FOUNDATION) [DRMHMF]",
+  "to": "Dr.. RANGARAJAN MEMORIAL HOSPITAL, (SUNDARAM MEDICAL FOUNDATION) SANTHI COLONY [DRMHMFSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RAOS ENT SUPER SPECIALITY HOSPITALS, HYDERABAD [DRESSHH]",
+  "to": "Dr.. RAOS ENT SUPER SPECIALITY HOSPITALS, PLOT NO - 29 [DRESSHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Dr.. RELA INSTITUTE AND MEDICAL CENTRE, TAMIL NADU [DRIMCTN]",
+  "to": "Dr.. RELA INSTITUTE AND MEDICAL CENTRE, A UNIT OF JR SUPER SPECIALITY HOSPITALS PVT. LTD. NO. 7 [DRIMCUSSHPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DRASHTI NETHRALAYA, DRASHTI NETRALAYA CHAKALIA [DNDNC]",
+  "to": "DRASHTI NETHRALAYA, CHAKALIA [DNC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DURGABAI DESHMUKH HOSPITAL, OSMANIA UNIVERSITY [DDHOU]",
+  "to": "DURGABAI DESHMUKH HOSPITAL, ANDHRA MAHILA SABHA [DDHAMS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "DURGAPUR STEEL PLANT HOSPITAL, J M SENGUPTA [DSPHS]",
+  "to": "DURGAPUR STEEL PLANT HOSPITAL, DURGAPUR [DSPHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ESIC HOSPITAL, UTTAR PRADESH [EHUP]",
+  "to": "ESIC HOSPITAL, UDYOGMANDAL UDYOGMANDAL (P.O) ERNAKULAM(DIST) [EHUUE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ESIC MODEL HOSPITAL, A-3 [EMHA]",
+  "to": "ESIC MODEL HOSPITAL, SECTOR 9-A [EMHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "EDAPPAL HOSPITAL, EDAPPAL HOSPITALS PVT LKTD [EHEHPL]",
+  "to": "EDAPPAL HOSPITAL, EDAPPAL [EHE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "EMERGENCY MEDICAL CARE (EMC) HOSPITAL, BACK SIDE DC RESIDENCE LANE [EMCHBSRL]",
+  "to": "EMERGENCY MEDICAL CARE (EMC) HOSPITAL, GREEN AVENUE [EMCHGA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ENDOWORLD HOSPITAL PRIVATE LIMITED, MAHARASHTRA [EHPLM]",
+  "to": "ENDOWORLD HOSPITAL PRIVATE LIMITED, 723 [EHPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ERNAKULAM MEDICAL CENTRE, ERNAKULAM MEDICAL CENTRE NH BYPASS [EMCEMCB]",
+  "to": "ERNAKULAM MEDICAL CENTRE, NH - BYE PASS [EMCBP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ERODE MEDICAL CENTRE, TAMIL NADU [EMCTN]",
+  "to": "ERODE MEDICAL CENTRE, R.S. NO.: 374/2B [EMCRN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "FIMS HOSPITAL(FRANK INSTITUTE OF MEDICAL SCIENCES), HARYANA [FHIMSH]",
+  "to": "FIMS HOSPITAL(FRANK INSTITUTE OF MEDICAL SCIENCES), SONIPAT-BAHALGARH [FHIMSS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "FELIX HOSPITAL, NH-01 SECTOR 137 NOIDA EXPRESSWAY UP [FHNSNE]",
+  "to": "FELIX HOSPITAL, NH-01 [FHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "FERNANDEZ HOSPITAL, TELANGANA [FHT]",
+  "to": "FERNANDEZ HOSPITAL, NO.8-2-698 [FHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "FORTIS ESCORTS HEART INSTITUTE, FORTIS ESCORTS HEART INSTITUTE AND RESEARCH CENTRE [FEHIFEHIRC]",
+  "to": "FORTIS ESCORTS HEART INSTITUTE, OKHLA [FEHIO]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "FORTUNE HOSPITAL, KANPUR UTTAR PRADESH [FHKUP]",
+  "to": "FORTUNE HOSPITAL, 117/Q/40A41 SHARDA NAGAR KANPUR UTTAR PRADESH [FHSNKUP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GMERS MEDICAL COLLEGE AND HOSPITAL, GMERS MEDICAL COLLEGE [GMCHGMC]",
+  "to": "GMERS MEDICAL COLLEGE AND HOSPITAL, BEHIND GMERS MEDICAL COLLEGE MAJEVDI GATE JUNAGADH [GMCHBGMCMGJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GABA HOSPITAL, HARYANA [GHH]",
+  "to": "GABA HOSPITAL, YAMUNA NAGAR [GHYN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GANGA MEDICAL CENTRE AND HOSPITAL, 313 METTUPALAYAM [GMCHM]",
+  "to": "GANGA MEDICAL CENTRE AND HOSPITAL, 313 [GMCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GEETANJALI MEDICAL COLLEGE AND HOSPITAL, RAJASTHAN [GMCHR]",
+  "to": "GEETANJALI MEDICAL COLLEGE AND HOSPITAL, NH 8 BYPASS [GMCHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GENERAL HOSPITAL SHIKARIPURA, MOHSHIKARIPUR, KARNATAKA [GHSM]",
+  "to": "GENERAL HOSPITAL SHIKARIPURA, PIN 577427 [GHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GHATAL S.D HOSPITAL, WEST BENGAL [GSHWB]",
+  "to": "GHATAL S.D HOSPITAL, KUSHPATA [GSHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GHEESIBAI MEMORIAL MITTAL HOSPITAL AND RESEARCH CENTRE, GHEESI BAI MEMORIAL MITTAL HOSPITAL AND RESEARCH CENTRE [GMMHRCGBMMHRC]",
+  "to": "GHEESIBAI MEMORIAL MITTAL HOSPITAL AND RESEARCH CENTRE, PUSHKAR [GMMHRCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GLOBAL HOSPITAL INSTITUTE OF OPHTHALMOLOGY, GLOBAL HOSPITAL INSTITUTE OF OPHTHALMOLOGY TALHATI POST SHANTIVAN ABU [GHIOGHIOTPSA]",
+  "to": "GLOBAL HOSPITAL INSTITUTE OF OPHTHALMOLOGY, SHANTIVAN [GHIOS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOPALA GOWDA SHANTHAVERI MEMORIAL HOSPITAL, KARNATAKA [GGSMHK]",
+  "to": "GOPALA GOWDA SHANTHAVERI MEMORIAL HOSPITAL, T. NARASIPUR [GGSMHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERMENT DISTRICT HOSPITAL BUNDI, IN FRONT OF COLLECTORATE BUNDI [GDHBFCB]",
+  "to": "GOVERMENT DISTRICT HOSPITAL BUNDI, GOVERMENT DISTRICT HOSPITAL IN FRONT OF BUS STAND BUNDI RAJASTHAN [GDHBGDHFBSBR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT HEAD QUARTERS HOSPITAL, NO.5 RAILWAY [GHQHNR]",
+  "to": "GOVERNMENT HEAD QUARTERS HOSPITAL, NO. 5 [GHQHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT HEADQUARTERS HOSPITAL PADMANABHAPURAM, TAMIL NADU [GHHPTN]",
+  "to": "GOVERNMENT HEADQUARTERS HOSPITAL PADMANABHAPURAM, NAGERCOIL TRIVANDRUM HIGHWAY THUCKALAY [GHHPNTHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT MEDICAL COLLEGE ALIBAG RAIGAD DISTRICT HOSPITAL, MAHARASHTRA [GMCARDHM]",
+  "to": "GOVERNMENT MEDICAL COLLEGE ALIBAG RAIGAD DISTRICT HOSPITAL, RAIGAD ALIBAG GOVERNMENT MEDICAL COLLEGE ALIBAG RAIGAD [GMCARDHRAGMCAR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT MEDICAL COLLEGE AND ASSOCIATED HOSPITAL, JANGLAT MANDI ANANTNAG [GMCAHJMA]",
+  "to": "GOVERNMENT MEDICAL COLLEGE AND ASSOCIATED HOSPITAL, JANGLAT MANDI [GMCAHJM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT MENTAL HEALTH CENTRE, Government MENTAL HEALTH CENTRE [GMHCGMHC]",
+  "to": "GOVERNMENT MENTAL HEALTH CENTRE, KUTHIRAVATTOM KOZHIKODE [GMHCKK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GOVERNMENT PERIYAR HOSPITAL, TAMIL NADU [GPHTN]",
+  "to": "GOVERNMENT PERIYAR HOSPITAL, G. H. [GPH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Government AMRIT KAUR HOSPITAL, PRINCIPAL MEDICAL OFFICER Government. AMRIT KAUR HOSPITAL BEAWAR [GAKHPMOGAKHB]",
+  "to": "Government AMRIT KAUR HOSPITAL, BEAWAR [GAKHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Government. DISTRICT SAADAT HOSPITAL [GDSH]",
+  "to": "Government. DISTRICT SAADAT HOSPITAL, TONK [GDSHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Government. MAHATMA GANDHI DISTRICT HOSPITAL, COLLETOR ATE CHORAHA [GMGDHCAC]",
+  "to": "Government. MAHATMA GANDHI DISTRICT HOSPITAL, COLLECTOR-ATE CHORAHA [GMGDHCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "Government SETH GOVIND DAS VICTORIA DISTRICT HOSPITAL, MADHYA PRADESH [GSGDVDHMP]",
+  "to": "Government. SETH GOVIND DAS (VICTORIA) DISTRICT HOSPITAL, OMTI [GSGDDHO]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GUJARAT INSTITUTE OF MENTAL HEALTH HOSPITAL, HOSPITAL FOR MENTAL HEALTH [GIMHHHMH]",
+  "to": "GUJARAT INSTITUTE OF MENTAL HEALTH HOSPITAL, FOR MENTAL HEALTH O/S DELHI GATE [GIMHHMHODG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GURU GOBIND SINGH Government. HOSPITAL, DELHI [GGSGHD]",
+  "to": "GURU GOBIND SINGH Government. HOSPITAL, GNCT OF DELHI RAGHUBIR NAGAR [GGSGHGDRN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "GURU HASTI CHIKITSALYA (A UNIT OF SHREE PCB TRUST), RAJASTHAN [GHCUSPTR]",
+  "to": "GURU HASTI CHIKITSALYA (A UNIT OF SHREE PCB TRUST), MUNDRA CIRCLE [GHCUSPTMC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HCG PANDA CANCER HOSPITAL, ORISSA [HPCHO]",
+  "to": "HCG PANDA CANCER HOSPITAL, N H - 16 [HPCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HEALTH CITY HOSPITAL, ASSAM [HCHA]",
+  "to": "HEALTH CITY HOSPITAL, (A UNIT OF NORTH EAST PRIVATE LIMITED) NH - 37 [HCHUNEPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HANNAH JOSEPH HOSPITAL, TAMIL NADU [HJHTN]",
+  "to": "HANNAH JOSEPH HOSPITAL, R.S. NO: 115/3B2 AND 116/1A2 [HJHRN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HARIA L G ROTARY HOSPITAL, PLOT NO.363\\1 & 364 HOUSING SECTOR GIDC VAPI GUJARAT [HRHPNHSGVG]",
+  "to": "HARIA L G ROTARY HOSPITAL, PLOT NUMBER 363/1 AND 364 [HRHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HARTEJ HOSPITAL (HARTEJ NURSING HOME), AMRITSAR [HHNHA]",
+  "to": "HARTEJ HOSPITAL (HARTEJ NURSING HOME), A-290-192 [HHNHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HEALTHWAY HOSPITAL, GOA [HHG]",
+  "to": "HEALTHWAY HOSPITAL, PLOT NO.132/1 (PART) [HHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HEALTHWORLD HOSPITAL, HEALTHWORLD HOSPITALS [A UNIT OF PARASHMANI MEDICAL CENTRE PVT.LTD.] [HHHHUPMCP]",
+  "to": "HEALTHWORLD HOSPITAL, C-49 [HHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HINDUSTAN AERONAUTICS HOSPITAL, SURANJANDAS [HAHS]",
+  "to": "HINDUSTAN AERONAUTICS HOSPITAL, VIMANAPURA PO [HAHV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HINDUSTHAN HOSPITAL, TAMIL NADU [HHTN]",
+  "to": "HINDUSTHAN HOSPITAL, 522/3 [HH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HIRANANDANI HOSPITAL, MAHARASHTRA [HHM]",
+  "to": "HIRANANDANI HOSPITAL, VASHI. A FORTIS NETWORK HOSPITAL. MINI SEASHORE [HHVFNHMS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HOMI BHABHA CANCER HOSPITAL, UTTAR PRADESH [HBCHUP]",
+  "to": "HOMI BHABHA CANCER HOSPITAL, OLD LOCO COLONY [HBCHOLC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "HUMAN CARE MEDICAL CHARITABLE TRUST, HUMAN CARE MEDICAL CHARITABLE TRUST. MANIPAL HOSPITAL [HCMCTHCMCTMH]",
+  "to": "HUMAN CARE MEDICAL CHARITABLE TRUST, SECTOR-06 [HCMCTS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ICON HOSPITAL, UTTAR PRADESH [IHUP]",
+  "to": "ICON HOSPITAL, NH-1 [IHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INFECTIOUS DISEASES AND BELIAGHATA GENERAL HOSPITAL, WEST BENGAL [IDBGHWB]",
+  "to": "INFECTIOUS DISEASES AND BELIAGHATA GENERAL HOSPITAL, KOLKATA 57 BELIAGHATA MAIN [IDBGHKBM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "IQRAA HOSPITAL, KERALA [IHK]",
+  "to": "IQRAA HOSPITAL, KOTTAKUNNU [IHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "IQRAA INTERNATIONAL HOSPITAL AND RESEARCH CENTRE, IQRAA INTERNATIONAL HOSPITAL AND RESEARCH CENTRE MALAPARAMBA CALICUT [IIHRCIIHRCMC]",
+  "to": "IQRAA INTERNATIONAL HOSPITAL AND RESEARCH CENTRE, MALAPARAMBA [IIHRCM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INDIANA HOSPITAL AND HEART INSTITUTE, MAHAVEER CIRLCE [IHHIMC]",
+  "to": "INDIANA HOSPITAL AND HEART INSTITUTE [IHHI]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INDO AMERICAN HOSPITAL, INSTITUTE OF BRAIN & SPINE [IAHIBS]",
+  "to": "INDO AMERICAN HOSPITAL, BRAIN AND SPINE CENTRE [IAHBSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INDRAPRASTHA APOLLO HOSPITAL, SARITA VIHAR [IAHSV]",
+  "to": "INDRAPRASTHA APOLLO HOSPITAL, DELHI-MATHURA [IAHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INDUS INTERNATIONAL HOSPITAL, CHANDIGARH-AMBALA [IIHC]",
+  "to": "INDUS INTERNATIONAL HOSPITAL [IIH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INSTITUTE OF CHILD HEALTH, 11 [ICH]",
+  "to": "INSTITUTE OF CHILD HEALTH, 11 Dr.. BIRESH GUHA [ICHDBG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ISPAT GENERAL HOSPITAL, ISPAT GENERAL HOSPITAL ROURKELA STEEL PLANT SAIL ROURKELA [IGHIGHRSPSR]",
+  "to": "ISPAT GENERAL HOSPITAL, IGH [IGHI]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAG PRAVESH CHANDRA HOSPITAL, DELHI [JPCHD]",
+  "to": "JAG PRAVESH CHANDRA HOSPITAL, PANDUK SHILA [JPCHPS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JBMM DISTRICT HOSPITAL, JBMM DISTRICT HOSPITAL RAM BAGH PHATAK NANDAN CINEMA CHOWK AMRITSAR AMRITSAR AMRITSAR IN [JDHJDHRBPNCCAAA]",
+  "to": "JBMM DISTRICT HOSPITAL, RAM BAGH PHATAK [JDHRBP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JLNM HOSPITAL, JLNM HOSPITAL RAINAWARI SRINAGAR [JHJHRS]",
+  "to": "JLNM HOSPITAL, RAINAWARI SRINAGAR [JHRS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JOSHI HOSPITAL, PUNJAB [JHP]",
+  "to": "JOSHI HOSPITAL, KAPURTHALA CHOWK [JHKC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JYOTHI HOSPITAL, TELANGANA [JHT]",
+  "to": "JYOTHI HOSPITAL, 19-1350 [JH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JABALPUR HOSPITAL AND RESEARCH CENTRE, JABALPUR [JHRCJ]",
+  "to": "JABALPUR HOSPITAL AND RESEARCH CENTRE, RUSSEL CROSSING [JHRCRC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAI PRAKASH DISTRICT GOVERNMENT HOSPITAL, JAI PRAKASH DISTRICT GOVERMENT HOSPITAL [JPDGHJPDGH]",
+  "to": "JAI PRAKASH DISTRICT GOVERNMENT HOSPITAL, 1250 QUARTERS [JPDGHQ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAIPRAKASH HOSPITAL AND RESEARCH CENTRE PVT. LTD, ODISHA [JHRCPLO]",
+  "to": "JAIPRAKASH HOSPITAL AND RESEARCH CENTRE PVT. LTD, DAYANAND NAGAR [JHRCPLDN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAIPUR GOLDEN HOSPITAL, 2 INSTITUTIONAL AREA [JGHIA]",
+  "to": "JAIPUR GOLDEN HOSPITAL, 2 [JGH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAN SWASTHYA SAHYOG, VILLAGE AND PO GANIYARI - [JSSVG]",
+  "to": "JAN SWASTHYA SAHYOG, VILL. AND PO GANIYARI DISTRICT BILASPUR [JSSVGDB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAWAHAR LAL NEHRU CANCER HOSPITAL AND RES. CENTRE, MADHYA PRADESH [JLNCHRCMP]",
+  "to": "JAWAHAR LAL NEHRU CANCER HOSPITAL AND RES. CENTRE, IDGAH HILLS [JLNCHRCIH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JAYPRABHA MEDANTA SUPERSPECIALITY HOSPITAL, BIHAR [JMSHB]",
+  "to": "JAYPRABHA MEDANTA SUPERSPECIALITY HOSPITAL, KANKARBAGH MAIN [JMSHKM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JEHANGIR HOSPITAL, 32 SASOON [JHS]",
+  "to": "JEHANGIR HOSPITAL, 32 [JH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JOTHI EYE CARE CENTRE, PONDICHERRY [JECCP]",
+  "to": "JOTHI EYE CARE CENTRE, NO.152 AND 154 [JECCN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "JUBILEE MISSION HOSPITAL, BISHOP ALAPPATT [JMHBA]",
+  "to": "JUBILEE MISSION HOSPITAL, P B NO-737 [JMHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "K B BHABHA MUNICIPAL GENERAL HOSPITAL, R K PATKAR [BMGHP]",
+  "to": "K B BHABHA MUNICIPAL GENERAL HOSPITAL, BANDRA (WEST) [BMGHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "K.G. PATEL CHILDREN HOSPITAL AND JAYODIA RESEARCH INSTITUTE, MEDICAL CARE CENTRE TRUST K.G. PATEL CHILDREN HOSPITAL [KPCHJRIMCCTKPCH]",
+  "to": "K.G. PATEL CHILDREN HOSPITAL AND JAYODIA RESEARCH INSTITUTE, JALARAM [KPCHJRIJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "K.J. SOMAIYA MEDICAL COLLEGE, SOMAIYA AYURVIHAR [KSMCSA]",
+  "to": "K.J. SOMAIYA MEDICAL COLLEGE, EASTERN HIGHWAY [KSMCEH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KALNA SD AND SS HOSPITAL, WEST BENGAL [KHWB]",
+  "to": "KALNA SD AND SS HOSPITAL, S.T.K.K. [KHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAMAKSHI HOSPITAL, KARNATAKA [KHK]",
+  "to": "KAMAKSHI HOSPITAL, KUVEMPU NAGAR [KHKN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAUSHALYA DEVI EYE INSTITUE, CHAURAHA [KDEIC]",
+  "to": "KAUSHALYA DEVI EYE INSTITUE, MOH NAI BASTI [KDEIMNB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAUVERY HOSPITAL, KARNATAKA [KHK]",
+  "to": "KAUVERY HOSPITAL, (BENGALURU) PVT. LTD. 92/1A [KHPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KIMS AL SHIFA HOSPITAL, KIMS AL SHIFA HEALTHCARE PVT LTD. PB NO 26 . OOTTY [KSHKSHPLO]",
+  "to": "KIMS AL SHIFA HOSPITAL, PO BOX NO.26 [KSHBN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KIMS HOSPITAL, KIMS HOSPITALS [KHKH]",
+  "to": "KIMS HOSPITAL, (A UNIT OF KURNOOL RAINBOW HOSPITALS PRIVATE LIMITED) D.NO-69/213-K-9 [KHUKRHPLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KIMS ICON HOSPITAL, ANDHRA PRADESH [KIHAP]",
+  "to": "KIMS ICON HOSPITAL, (A UNIT OF ICONKRISHI INSTITUTE OF MEDICAL SCIENCES PVT.LTD) 32-11-02 [KIHUIIMSP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KABRA EYE HOSPITAL, RAJASTHAN [KEHR]",
+  "to": "KABRA EYE HOSPITAL, C-59 [KEHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAILASH HOSPITAL AND HEART INSTITUTE, UTTAR PRADESH [KHHIUP]",
+  "to": "KAILASH HOSPITAL AND HEART INSTITUTE, H-33 SECTOR 27 [KHHIHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAILASH HOSPITAL NEURO INSTITUTE, UTTAR PRADESH [KHNIUP]",
+  "to": "KAILASH HOSPITAL NEURO INSTITUTE, KAILASH HOSPITAL NEURO INSTITUTE NH-1 [KHNIKHNIN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KALINGA HOSPITAL, GD-2C [KHG]",
+  "to": "KALINGA HOSPITAL, BHUBANESWAR [KHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAMALNAYAN BAJAJ HOSPITAL (MARATHWADA MEDICAL AND RESEARCH INSTITUTES), KAMALNAYAN BAJAJ HOSPITAL [KBHMRIKBH]",
+  "to": "KAMALNAYAN BAJAJ HOSPITAL (MARATHWADA MEDICAL AND RESEARCH INSTITUTES), GUT NO. 43 [KBHMRIGN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAMINENI HOSPITAL, BOGGULKUNTA KING KOTI HYDERABAD [KHBKKH]",
+  "to": "KAMINENI HOSPITAL, KING KOTI [KHKK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KANDI SUB DIVISIONAL HOSPITAL, KANDI SUB DIVISIONAL HOSPITAL HOSPITAL [KSDHKSDHH]",
+  "to": "KANDI SUB DIVISIONAL HOSPITAL, MURSHIDABAD PO+PS-KANDI [KSDHMP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KANUMURI HOSPITAL, ANDHRA PRADESH [KHAP]",
+  "to": "KANUMURI HOSPITAL, D.NO-12 SANAKKAYALA FACTORY [KHDSF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KANYAKUMARI MEDICAL MISSION, TAMIL NADU [KMMTN]",
+  "to": "KANYAKUMARI MEDICAL MISSION, C.S.I. MISSION HOSPITAL [KMMCMH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KASHYAP MEMORIAL EYE HOSPITAL PVT. LTD., JHARKHAND [KMEHPLJ]",
+  "to": "KASHYAP MEMORIAL EYE HOSPITAL PVT. LTD., PURULIA [KMEHPLP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KASTURBA MEDICAL COLLEGE HOSPITAL (KMC HOSPITAL), KMC HOSPITAL [KMCHHKH]",
+  "to": "KASTURBA MEDICAL COLLEGE HOSPITAL (KMC HOSPITAL), Dr.. B R AMBEDKAR CIRCLE [KMCHHDAC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KATWA SUB DIVISIONAL HOSPITAL, WEST BENGAL [KSDHWB]",
+  "to": "KATWA SUB DIVISIONAL HOSPITAL, KACHARI [KSDHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAUSHALYA MEDICAL FOUNDATION, MAHARASHTRA [KMFM]",
+  "to": "KAUSHALYA MEDICAL FOUNDATION, GANESHWADI [KMFG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KAUVERY HOSPITAL MEDICAL SERVICES PVT LTD, VIJAY@KAUVERYHEALTHCARE.COM [KHMSPLV]",
+  "to": "KAUVERY HOSPITAL MEDICAL SERVICES PVT LTD, NO-35 [KHMSPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KERUDI HOSPITAL AND RESEARCH CENTRE, KARNATAKA [KHRCK]",
+  "to": "KERUDI HOSPITAL AND RESEARCH CENTRE [KHRC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KESHAVA NETRALAYA, KARNATAKA [KNK]",
+  "to": "KESHAVA NETRALAYA, HARSHAMAHAL [KNH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KHAN BAHADUR BHABHA HOSPITAL, MAHARASHTRA [KBBHM]",
+  "to": "KHAN BAHADUR BHABHA HOSPITAL, BELGRAMI [KBBHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KOLHAPUR CANCER CENTRE PVT. LTD., MAHARASHTRA [KCCPLM]",
+  "to": "KOLHAPUR CANCER CENTRE PVT. LTD., RS NO 238 [KCCPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KOTHARI MEDICAL AND RESEARCH INSTITUTE, NH-15 [KMRIN]",
+  "to": "KOTHARI MEDICAL AND RESEARCH INSTITUTE, BANGLA NAGAR [KMRIBN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KOVAI MEDICAL CENTRE, KOVAI MEDICAL CENTER AND HOSPITAL [KMCKMCH]",
+  "to": "KOVAI MEDICAL CENTRE, POST BOX NO. 3209 [KMCPBN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KOZHIKODE DISTRICT CO-OPERATIVE HOSPITAL, THE KOZHIKODE DISTRICT CO-OPERATIVE HOSPITAL [KDCHKDCH]",
+  "to": "KOZHIKODE DISTRICT CO-OPERATIVE HOSPITAL, ERANHIPALAM [KDCHE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KRISHNA INSTITUTE OF MEDICAL SCIENCES, ACADEMICS@KIMSHOSPITALS.COM [KIMSA]",
+  "to": "KRISHNA INSTITUTE OF MEDICAL SCIENCES, 1-8-31/1 [KIMS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KRISHNA MATERNITY HOME AND PEDIATRIC CENTRE, TAMIL NADU [KMHPCTN]",
+  "to": "KRISHNA MATERNITY HOME AND PEDIATRIC CENTRE, PLOT NO.4 [KMHPCPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KRISHNAKUMAR ORTHOPEDIC HOSPITAL, 15 82 E OVERBRIDGE PARVATHIPURAM NAGERCOIL KANYAKUMARI DISTRICT [KOHOPNKD]",
+  "to": "KRISHNAKUMAR ORTHOPEDIC HOSPITAL, K.K.NAGAR [KOHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KURJI HOLY FAMILY HOSPITAL, KURJI HOLY FAMILY HOSPITAL P.O - SADAQUAT ASHRAM [KHFHKHFHPSA]",
+  "to": "KURJI HOLY FAMILY HOSPITAL, PO SADAQUAT ASHRAM [KHFHSA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KUSHABHAU THAKRE DISTRICT HOSPITAL, MADHYA PRADESH [KTDHMP]",
+  "to": "KUSHABHAU THAKRE DISTRICT HOSPITAL, GOVINDGARH [KTDHG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAL BAHADUR SHASTRI HOSPITAL, VARANASI [LBSHV]",
+  "to": "LAL BAHADUR SHASTRI HOSPITAL, RAMNAGAR VARANASI [LBSHRV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LINK HOSPITAL, GWALIOR [LHG]",
+  "to": "LINK HOSPITAL, PLOT NO.C-1 [LHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAKSHMI MADHAVAN HOSPITAL, TIRUNELVELI [LMHT]",
+  "to": "LAKSHMI MADHAVAN HOSPITAL, NO:4A [LMHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAL BAHADUR SHASTRI HOSPTIAL, LBSH MAYUR VIHAR PHASE 2 KHICHRIPUR [LBSHLMVPK]",
+  "to": "LAL BAHADUR SHASTRI HOSPTIAL [LBSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LALBAGH SUB DIVISION HOSPITAL, WEST BENGAL [LSDHWB]",
+  "to": "LALBAGH SUB DIVISION HOSPITAL, GOLAPBAGH [LSDHG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAXMI CHARITABLE TRUST EYE HOSPITAL, VASANT KRUPA BUILDING [LCTEHVKB]",
+  "to": "LAXMI CHARITABLE TRUST EYE HOSPITAL, URAN [LCTEHU]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LAXMI NARASIMHA HOSPITAL, TELANGANA [LNHT]",
+  "to": "LAXMI NARASIMHA HOSPITAL, H. NO. 2-2-316 [LNHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LILAVATI HOSPITAL AND RESEARCH CENTRE, LILAVATI HOSPITAL AND RESEARCH CENTRE A-791 [LHRCLHRCA]",
+  "to": "LILAVATI HOSPITAL AND RESEARCH CENTRE, A-791 [LHRCA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LIONS CLUB SADHU RAM EYE HOSPITAL, 1-2-8 [LCSREH]",
+  "to": "LIONS CLUB SADHU RAM EYE HOSPITAL, 1-2-8 GAGAN MAHAL RD [LCSREHGM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LISIE MEDICAL INSTITUTION, KOCHI [LMIK]",
+  "to": "LISIE MEDICAL INSTITUTION, P.O. BOX 3053 [LMIPB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LIVASA HOSPITAL, MOHALI (A UNIT OF IVY HEALTH AND LIFE SCIENCES PRIVATE LIMITED) [LHMUIHLSPL]",
+  "to": "LIVASA HOSPITAL, MOHALI (FORMERLY KNOWN AS IVY HEALTH AND LIFE SCIENCES) (A UNIT OF IVY HEALTH AND LIFE SCIENCES PVT LTD.) SECTOR 71 [LHMKIHLSUIHLSPLS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LOK BANDHU RAJ NARAYAN COMBINED HOSPITAL, UTTAR PRADESH [LBRNCHUP]",
+  "to": "LOK BANDHU RAJ NARAYAN COMBINED HOSPITAL, LDA COLONY KANPUR [LBRNCHLCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LOKNAYAK JAIPRAKASH NARAYAN HOSPITAL, BIHAR [LJNHB]",
+  "to": "LOKNAYAK JAIPRAKASH NARAYAN HOSPITAL, RAJBANSHINAGAR [LJNHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "LOURDES HOSPITAL, ERNAKULAM [LHE]",
+  "to": "LOURDES HOSPITAL, PACHALAM [LHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "M R BANGUR HOSPITAL, 241&249 DESH PRAN SASHMAL [BHDPS]",
+  "to": "M R BANGUR HOSPITAL, 241 [BH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "M. K. HAJI ORPHANAGE HOSPITAL, (FORMERLY KNOWN AS MKH-CRESCENT PAEDIATRIC AND NEONATOLOGY CENTRE) [HOHKMPNC]",
+  "to": "M. K. HAJI ORPHANAGE HOSPITAL, (FORMERLY KNOWN AS MKH-CRESCENT PAEDIATRIC AND NEONATOLOGY CENTRE) MK HAJI ORPHANAGE HOSPITAL [HOHKMPNCHOH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "M.G.M. MUTHOOT HOSPITAL, MGM MUTHOOT MEDICAL CENTRE [MMHMMMC]",
+  "to": "M.G.M. MUTHOOT HOSPITAL, RING [MMHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "M.M. JOSHI EYE HOSPITAL, GOKUL [MJEHG]",
+  "to": "M.M. JOSHI EYE HOSPITAL, PADMANARAYANALAYA [MJEHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAGNUS HOSPITAL, RAJASTHAN [MHR]",
+  "to": "MAGNUS HOSPITAL, 24 [MH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MALANKARA MEDICAL MISSION HOSPITAL, THRISSUR [MMMHT]",
+  "to": "MALANKARA MEDICAL MISSION HOSPITAL, ADUPOOTTY HILLS KUNNAMKULAM P O THRISSUR [MMMHAHKT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MANASA NURSING HOME, KARNATAKA [MNHK]",
+  "to": "MANASA NURSING HOME, JPN [MNHJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAR SLEEVA MEDICITY PALAI, KERALA [MSMPK]",
+  "to": "MAR SLEEVA MEDICITY PALAI, KEZHUVANKULAM P.O. CHERPUNKAL KOTTAYAM DT. [MSMPKPCKD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MGM HEALTH CARE PRIVATE LIMITED, TAMIL NADU [MHCPLTN]",
+  "to": "MGM HEALTH CARE PRIVATE LIMITED, NEW NO 72 [MHCPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MMI NARAYANA MULTISPECIALTY HOSPITAL, DHAMTARI [MNMHD]",
+  "to": "MMI NARAYANA MULTISPECIALTY HOSPITAL, (UNIT OF NARAYANA HRUDAYALAYA LTD.) DHAMTARI [MNMHNHLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MVR CANCER CENTRE AND RESEARCH INSTITUTE, KERALA [MCCRIK]",
+  "to": "MVR CANCER CENTRE AND RESEARCH INSTITUTE, CP7/504 VELLALASSERI REC (NIT) VIA CALICUT [MCCRICVRVC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MADRAS MEDICAL MISSION HOSPITAL, NO-4A [MMMHN]",
+  "to": "MADRAS MEDICAL MISSION HOSPITAL, 4A Dr. JAYALALITHA NGR [MMMHDJN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHANADI NETRA CHITSALAYA, AT PANDAPALI PO & VIA BIRAMAHARAJPUR DIST SUBARNAPUR [MNCPVBDS]",
+  "to": "MAHANADI NETRA CHITSALAYA, PANDAPALI [MNCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHARAJA SUHEL DEV MEDICAL COLLEGE AND MAHRISHI BALARK HOSPITAL, UTTAR PRADESH [MSDMCMBHUP]",
+  "to": "MAHARAJA SUHEL DEV MEDICAL COLLEGE AND MAHRISHI BALARK HOSPITAL, BAHRAICH K. D. C. [MSDMCMBHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHARANA PRATAP DISTRICT COMBINED HOSPITAL, MAHARANA PRATAP DISTRICT COMBINED HOSPITAL BAREILLY [MPDCHMPDCHB]",
+  "to": "MAHARANA PRATAP DISTRICT COMBINED HOSPITAL, KUTUBKHAN [MPDCHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHARISHI VASHISTHA AUTONOMOUS STATE MEDICAL COLLEGE AND OPEC HOSPITAL, RAMPUR TAHSIL SADAR BASTI BASTI [MVASMCOHRTSBB]",
+  "to": "MAHARISHI VASHISTHA AUTONOMOUS STATE MEDICAL COLLEGE AND OPEC HOSPITAL, RAMPUR [MVASMCOHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHAVIR HOSPITAL MANISH IVF CENTER, GUJARAT [MHMICG]",
+  "to": "MAHAVIR HOSPITAL MANISH IVF CENTER, MAHAVIR HOSPITAL AND SAI SONOGRAPHY CENTER [MHMICMHSSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAHAVIR HOSPITAL AND RESEARCH CENTRE, 10 1 1 BHAGWAN MAHAVIR [MHRCBM]",
+  "to": "MAHAVIR HOSPITAL AND RESEARCH CENTRE, 10-1-1 [MHRC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAIN HOSPITAL, TELANGANA [MHT]",
+  "to": "MAIN HOSPITAL, THE SINGARENI COLLERIES COMPANY LIMITED KOTHAGUDEM [MHSCCLK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAITRI HOSPITAL, RAJASTHAN [MHR]",
+  "to": "MAITRI HOSPITAL, 2A [MH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MALABAR HOSPITALS PVT. LTD., KERALA [MHPLK]",
+  "to": "MALABAR HOSPITALS PVT. LTD., KARUVAMBRUM POST [MHPLKP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MALABAR INSTITUTE OF MEDICAL SCIENCES, GOVINDAPURAM P.O. [MIMSGP]",
+  "to": "MALABAR INSTITUTE OF MEDICAL SCIENCES, MINI BYE PASS [MIMSMBP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MALANKARA ORTHODOX SYRIAN CHURCH MEDICAL COLLEGE HOSPITAL, MOSC MEDICAL COLLEGE HOSPITAL [MOSCMCHMMCH]",
+  "to": "MALANKARA ORTHODOX SYRIAN CHURCH MEDICAL COLLEGE HOSPITAL, KOLENCHERY [MOSCMCHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MANIPAL HOSPITAL WHITEFIELD, ITPL MAIN RD [MHWIM]",
+  "to": "MANIPAL HOSPITAL WHITEFIELD, #143 [MHW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MANIPAL HOSPITAL, (FORMERLY COLUMBIA ASIA HOSPITAL) [MHCAH]",
+  "to": "MANIPAL HOSPITAL, (FORMERLY COLUMBIA ASIA HOSPITAL) SY NO. 10P AND 12P [MHCAHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MANIPAL HOSPITAL, SURVEY NO 46 BY 2 WARD NO 150 AMBALIPURA SARJAPUR [MHSWAS]",
+  "to": "MANIPAL HOSPITAL, - SARJAPUR [MHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MARK HOSPITAL, CHANTIDIH [MHC]",
+  "to": "MARK HOSPITAL [MH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MARWARI HOSPITALS, ASSAM [MHA]",
+  "to": "MARWARI HOSPITALS, SATI JAYMATI [MHSJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MASONIC MEDICAL CENTRE FOR CHILDREN, TAMIL NADU [MMCCTN]",
+  "to": "MASONIC MEDICAL CENTRE FOR CHILDREN, 232 [MMCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MAXWELL SUPER MULTISPECIALITY HOSPITAL PVT. LTD., UTTAR PRADESH [MSMHPLUP]",
+  "to": "MAXWELL SUPER MULTISPECIALITY HOSPITAL PVT. LTD., DAFFI BAIPASS [MSMHPLDB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDANTA ABDUR RAZZAQUE ANSARI MEMORIAL WEAVERS HOSPITAL, MEDANTA ABDUR RAZZAQUE ANSARI MEMORIAL WEAVERS HOSPITAL NH 33 IRBA RANCHI [MARAMWHMARAMWHIR]",
+  "to": "MEDANTA ABDUR RAZZAQUE ANSARI MEMORIAL WEAVERS HOSPITAL, NH 33 [MARAMWH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDANTA HOSPITAL, UTTAR PRADESH [MHUP]",
+  "to": "MEDANTA HOSPITAL, SECTOR A POCKET 1 [MHSP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDANTA THE MEDICITY, MEDANTA THE MEDICITY SECTOR 38 GURGOAN [MMMMSG]",
+  "to": "MEDANTA THE MEDICITY, SECTOR-38 [MMS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDICARE MULTISPECIALITY HOSPITAL, MEDICAREPUSAD@GMAIL.COM [MMHM]",
+  "to": "MEDICARE MULTISPECIALITY HOSPITAL, PUSAD BEHIND RAMDEV BABA PETROL PUMP NAGPUR [MMHPBRBPPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDICOVER HOSPITALS MVP, ANDHRA PRADESH [MHMAP]",
+  "to": "MEDICOVER HOSPITALS MVP, 1-1-83 [MHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MEDICOVER HOSPITALS, (FORMERLY MAXCURE HOSPITAL) [MHMH]",
+  "to": "MEDICOVER HOSPITALS, (FORMERLY MAXCURE HOSPITAL) BEHIND CYBER TOWER [MHMHBCT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MENTAL HEALTH CENTRE, MENTAL HEALTH CENTRE PEROORKADA THIRUVANTHAPURAM KERALA [MHCMHCPTK]",
+  "to": "MENTAL HEALTH CENTRE, PEROORKADA P.O. [MHCPP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "METAS ADVENTIST HOSPITAL, PB NO. 24 [MAHN]",
+  "to": "METAS ADVENTIST HOSPITAL, P.O. BOX 24 [MAHPB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "METRO HEART INSTITUTE, UTTAR PRADESH [MHIUP]",
+  "to": "METRO HEART INSTITUTE, L-94 [MHIL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "METRO HOSPITAL AND HEART INSTITUTE, GURUGRAM [MHHIG]",
+  "to": "METRO HOSPITAL AND HEART INSTITUTE, H-BLOCK [MHHIH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "METROUNITED HEALTHCARE LLP, KARNATAKA [MHLK]",
+  "to": "METROUNITED HEALTHCARE LLP, SHIVAMURTHY CIRCLE [MHLSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MIDLAND HEALTHCARE AND RESEARCH CENTRE, UTTAR PRADESH [MHRCUP]",
+  "to": "MIDLAND HEALTHCARE AND RESEARCH CENTRE, B-55 AND C-42 [MHRCBC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MITTAL MEDICARE AND HOSPITAL PVT.LTD., MADHYA PRADESH [MMHPMP]",
+  "to": "MITTAL MEDICARE AND HOSPITAL PVT.LTD., 10 [MMHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MOHAN EYE INSTITUTE, 11 B [MEI]",
+  "to": "MOHAN EYE INSTITUTE, 11/B GANGA RAM HOSPITAL [MEIGRH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MOHANDAI OSWAL HOSPITAL, SHERPUR BYEPASS [MOHSB]",
+  "to": "MOHANDAI OSWAL HOSPITAL, GT [MOH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MOTHER HOSPITAL, P.O PULLAZHI [MHPP]",
+  "to": "MOTHER HOSPITAL, OLARI (PO) PULLAZHI [MHOP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MOULANA HOSPITAL, KERALA [MHK]",
+  "to": "MOULANA HOSPITAL, PB NO. 31 [MHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MUMBAI PORT TRUST HOSPITAL, L.M. NADKARNI [MPTHLN]",
+  "to": "MUMBAI PORT TRUST HOSPITAL, ANTOP VILLAGE [MPTHAV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MUTHOOT HEALTH CARE, MUTHOOT HEALTHCARE [MHCMH]",
+  "to": "MUTHOOT HEALTH CARE, COLLEGE [MHCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MYDHILI HOSPITAL, ICS [MHI]",
+  "to": "MYDHILI HOSPITAL, 14/20 [MH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MYTHRI HOSPITAL, TELANGANA [MHT]",
+  "to": "MYTHRI HOSPITAL, MEHDIPATNAM 13-6-434/C/148 [MHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NETAJI SUBHASH CHANDRA BOSE DISTRICT HOSPITAL, UTTAR PRADESH [NSCBDHUP]",
+  "to": "NETAJI SUBHASH CHANDRA BOSE DISTRICT HOSPITAL, GORAKHPUR GHOSH COMPANY CHAURAHA GORAKHPUR [NSCBDHGGCCG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NETRODAYA THE EYE CITY LLP, UTTAR PRADESH [NECLUP]",
+  "to": "NETRODAYA THE EYE CITY LLP, 651/652 DAFI TOLL PLAZA VARANASI [NECLDTPV]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NEW BHOSARI HOSPITAL, MAHARASHTRA [NBHM]",
+  "to": "NEW BHOSARI HOSPITAL, BHOSARI [NBHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NH BRAHAMANANDA NARAYANA MULTISPECIALITY HOSPITAL, JAMSHEDPUR [BNMHJ]",
+  "to": "NH BRAHAMANANDA NARAYANA MULTISPECIALITY HOSPITAL [BNMH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NIMS MEDICITY, TRIVANDRUM [NMT]",
+  "to": "NIMS MEDICITY, NOORUL ISLAM INSTITUTE OF MEDICAL SCIENCES AND RESEARCH FOUNDATION ARALUMMOODU [NMNIIMSRFA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NAGA HOSPITAL AUTHORITY, NAGALAND-0 [NHAN]",
+  "to": "NAGA HOSPITAL AUTHORITY, KOHIMA [NHAK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NANJAPPA HOSPITAL, KARNATAKA [NHK]",
+  "to": "NANJAPPA HOSPITAL, 660 [NH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NARAYANA MULTISPECIALITY HOSPITAL, WEST BENGAL [NMHWB]",
+  "to": "NARAYANA MULTISPECIALITY HOSPITAL, (UNIT OF MMRHL) ANDUL [NMHMA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NARAYANA SUPERSPECIALITY HOSPITAL, ASSAM [NSHA]",
+  "to": "NARAYANA SUPERSPECIALITY HOSPITAL [NSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NARAYANA SUPERSPECIALTY HOSPITAL, JUNCTION OF 2ND HOOGLY BRIDGE & ANDUL [NSHJHBA]",
+  "to": "NARAYANA SUPERSPECIALTY HOSPITAL, (A UNIT OF MMHRL) 120/1 ANDUL [NSHUMA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NARUVI HOSPITALS, TAMIL NADU [NHTN]",
+  "to": "NARUVI HOSPITALS, A UNIT OF SANCO FOUNDATION [NHUSF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NASA BRAIN AND SPINE CENTRE, PUNJAB [NBSCP]",
+  "to": "NASA BRAIN AND SPINE CENTRE, 128 [NBSC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NATIONAL HEART INSTITUTE, 49-50 [NHI]",
+  "to": "NATIONAL HEART INSTITUTE, 49 COMMUNITY CENTRE [NHICC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NATIONAL INSTITUTE OF OPHTHALMOLOGY, 1187.30 SHIVAJINAGAR [NIOS]",
+  "to": "NATIONAL INSTITUTE OF OPHTHALMOLOGY, 1187/30 OFF GHOLE [NIOOG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NETAJI SUBHAS CHANDRA BOSE CANCER HOSPITAL, WEST BENGAL [NSCBCHWB]",
+  "to": "NETAJI SUBHAS CHANDRA BOSE CANCER HOSPITAL, 3081 [NSCBCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NETHRADHAMA SUPER SPECIALTY EYE HOSPITAL, NO 256-14 KANAKAPURA MAIN [NSSEHKM]",
+  "to": "NETHRADHAMA SUPER SPECIALTY EYE HOSPITAL, NO. 256/14 [NSSEHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NEW THERGAON HOSPITAL, MAHARASHTRA [NTHM]",
+  "to": "NEW THERGAON HOSPITAL, SN 9/38 [NTH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NIRAMAY HOSPITAL AND RESEARCH CENTER, MAHARASHTRA [NHRCM]",
+  "to": "NIRAMAY HOSPITAL AND RESEARCH CENTER, PLOT NO. 22 [NHRCPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NIRMAL HOSPITAL [NH]",
+  "to": "NIRMAL HOSPITAL, RING [NHR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NIRMALA MULTI SPECIALITY HOSPITAL, KARNATAKA [NMSHK]",
+  "to": "NIRMALA MULTI SPECIALITY HOSPITAL, # 1004/963 [NMSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "NOBLE HOSPITAL, MAGARPATTA CITY [NHMC]",
+  "to": "NOBLE HOSPITAL, 153 [NH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "O P JINDAL INSTITUTE OF CANCER AND CARDIAC RESEARCH, HARYANA [JICCRH]",
+  "to": "O P JINDAL INSTITUTE OF CANCER AND CARDIAC RESEARCH, MODEL TOWN [JICCRMT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "OJAS SUPER SPECIALITY HOSPITAL, PANCHKULA [OSSHP]",
+  "to": "OJAS SUPER SPECIALITY HOSPITAL, H-1 [OSSHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ORTHOPAEDICS HOSPITAL, 222 [OH]",
+  "to": "ORTHOPAEDICS HOSPITAL, EASTERN RAILWAY [OHER]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "P D HINDUJA HOSPITAL, KHAR WEST [HHKW]",
+  "to": "P D HINDUJA HOSPITAL, MARVELLA BUILDING [HHMB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PANDIT DEEN DAYAL UPADHYAY DIVISIONAL DISTRICT HOSPITAL, UTTAR PRADESH [PDDUDDHUP]",
+  "to": "PANDIT DEEN DAYAL UPADHYAY DIVISIONAL DISTRICT HOSPITAL, MORADABAD (U.P.) [PDDUDDHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PARAMITHA CHILDRENS HOSPITAL, TELANGANA [PCHT]",
+  "to": "PARAMITHA CHILDRENS HOSPITAL, KOMPALLY PLOT NO 37 [PCHKP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRANAYAM LUNG AND HEART INSTITUTE, GUJARAT [PLHIG]",
+  "to": "PRANAYAM LUNG AND HEART INSTITUTE, PRANAYAM LUNG AND HEART INSTITUTE LAKULESH PARK SOCIETY [PLHIPLHILPS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRASHANTH HOSPITALS, TAMIL NADU [PHTN]",
+  "to": "PRASHANTH HOSPITALS, NO.36 AND 36A [PHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PANDIT DEEN DAYAL UPADHYAY GOVERNMENT HOSPITAL, UTTAR PRADESH [PDDUGHUP]",
+  "to": "PANDIT DEEN DAYAL UPADHYAY GOVERNMENT HOSPITAL, PANDEYPUR [PDDUGHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PANDIT MADAN MOHAN MALAVIYA SHATABDI HOSPITAL, MAHARASHTRA [PMMMSHM]",
+  "to": "PANDIT MADAN MOHAN MALAVIYA SHATABDI HOSPITAL, WAMAN TUKARAM PATIL [PMMMSHWTP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PANDURANG RAMARAO DONGAONKAR DISTRICT HOSPITAL, CHHATTISGARH [PRDDHC]",
+  "to": "PANDURANG RAMARAO DONGAONKAR DISTRICT HOSPITAL, DURG G.E [PRDDHDG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PARAS HMRI HOSPITAL, PARAS HMRI HOSPITAL NH 30 BAILEY [PHHPHHB]",
+  "to": "PARAS HMRI HOSPITAL, NH - 30 [PHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PARMANAND SPECIAL SURGERY HOSPITAL, PLOT 1 [PSSHP]",
+  "to": "PARMANAND SPECIAL SURGERY HOSPITAL, (A UNIT OF SANT PARMANAND HOSPITAL) PLOT NO 1 [PSSHUSPHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PARVATHY ORTHO HOSPITAL PRIVATE LIMITED, TAMIL NADU [POHPLTN]",
+  "to": "PARVATHY ORTHO HOSPITAL PRIVATE LIMITED, NO.241 [POHPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PATEL HOSPITAL, JALLANDHAR [PHJ]",
+  "to": "PATEL HOSPITAL, CIVIL LINES [PHCL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PAWANA HOSPITAL, GAT NO-167 [PHGN]",
+  "to": "PAWANA HOSPITAL, SURVEY NO.-167 [PHSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PEOPLE TREE HOSPITAL, NO.02 [PTHN]",
+  "to": "PEOPLE TREE HOSPITAL, NO. 2 THUMKUR [PTHNT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PETALS NEWBORN AND CHILDREN HOSPITAL, CHHATTISGARH [PNCHC]",
+  "to": "PETALS NEWBORN AND CHILDREN HOSPITAL, BHEEMSEN BHAWAN [PNCHBB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "POLAKULATH NARAYANAN RENAI MEDICITY MULTI SUPER SPECIALTY HOSPITAL, RENAIMEDICITY PALARIVATTOM KOCHI KERALA [PNRMMSSHRPKK]",
+  "to": "POLAKULATH NARAYANAN RENAI MEDICITY MULTI SUPER SPECIALTY HOSPITAL, PB NO. 2259 [PNRMMSSHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "POONA HOSPITAL AND RESEARCH CENTRE, 27 [PHRC]",
+  "to": "POONA HOSPITAL AND RESEARCH CENTRE, 27 SADASHIVPETH [PHRCS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "POPULAR MEDICARE, POPULAR MEDICARE LTD N 10 60 A 2 BLW [PMPMLB]",
+  "to": "POPULAR MEDICARE, N-10/60 A-2 DLW [PMNAD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PORWAL HOSPITAL, BAKLIWALRAVI@GMAIL.COM [PHB]",
+  "to": "PORWAL HOSPITAL, LOVE GARDEN [PHLG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRAKASH HOSPITAL AND TRAUMA CENTER, UTTAR PRADESH [PHTCUP]",
+  "to": "PRAKASH HOSPITAL AND TRAUMA CENTER, N H-29 [PHTCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRANAAM HOSPITAL, HYDERABAD [PHH]",
+  "to": "PRANAAM HOSPITAL, 1-58/6/40 AND 41 [PH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRASAD NETRALAYA SUPERSPECIALITY EYE HOSPITAL, KARNATAKA [PNSEHK]",
+  "to": "PRASAD NETRALAYA SUPERSPECIALITY EYE HOSPITAL, A J ALSE [PNSEHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRATIKSHA HOSPITAL, ASSAM [PHA]",
+  "to": "PRATIKSHA HOSPITAL, BORBARI [PHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PREMIER HOSPITALS PVT. LTD., TELANGANA [PHPLT]",
+  "to": "PREMIER HOSPITALS PVT. LTD., DOOR NO. 12-2-710/1 [PHPLDN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PRINCESS DURRU SHEHVAR CHILDREN`S AND GENERAL HOSPITAL, 22 3 660A PURANI HAVELI HYDERABAD [PDSCGHPHH]",
+  "to": "PRINCESS DURRU SHEHVAR CHILDREN`S AND GENERAL HOSPITAL, PURANI HAVELI [PDSCGHPH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PUSHPAGIRI EYE INSTITUTE, PLOT NO 241 UMA PLAZA DOOR NO 10 – 2-342 [PEIPUPD]",
+  "to": "PUSHPAGIRI EYE INSTITUTE, PLOT NO.241 [PEIPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PUSHPAGIRI INSTITUTE OF MEDICAL SCIENCES AND RESEARCH CENTRE, PUSHP [PIMSRCP]",
+  "to": "PUSHPAGIRI INSTITUTE OF MEDICAL SCIENCES AND RESEARCH CENTRE, PUSHPAGIRI MEDICAL COLLEGE HOSPITAL [PIMSRCPMCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PUSHPANJALI HOSPITAL AND RESEARCH CENTRE, UTTAR PRADESH [PHRCUP]",
+  "to": "PUSHPANJALI HOSPITAL AND RESEARCH CENTRE, PUSHPANJALI PALACE [PHRCPP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PUSHPANJALI HOSPITAL, HARYANA [PHH]",
+  "to": "PUSHPANJALI HOSPITAL, PLOT NO 1 [PHP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "PUSHPAWATI SINGHANIA HOSPITAL, PUSHPAWATI SINGHANIA HOSPITAL & RESEARCH INSTITUTE PRESS ENCLAVE [PSHPSHRIPE]",
+  "to": "PUSHPAWATI SINGHANIA HOSPITAL, PRESS ENCLAVE [PSHPE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJ JINDAL HOSPITAL AND RESEARCH CENTRE PVT LTD, RAJASTHAN [RJHRCPLR]",
+  "to": "RAJ JINDAL HOSPITAL AND RESEARCH CENTRE PVT LTD, S.P.M. NAGAR BEHIND REGIONAL OFFICE RSPCB BHARATPUR RAJASTHAN [RJHRCPLSNBRORBR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RANA BENI MADHAV SINGH (RBMS) DISTRICT HOSPITAL, UTTAR PRADESH [RBMSDHUP]",
+  "to": "RANA BENI MADHAV SINGH (RBMS) DISTRICT HOSPITAL, NIRALANAGAR [RBMSDHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RENOVA NEELIMA HOSPITAL, RENOVA NEELIMA HOSPITAL H.NO 7 2 1735 A [RNHRNHH]",
+  "to": "RENOVA NEELIMA HOSPITAL, 7-2-1735 CZECH COLONY SANATHNAGAR HYDERABAD [RNHCCSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RENOVA SOUMYA CANCER CENTRE, TELANGANA [RSCCT]",
+  "to": "RENOVA SOUMYA CANCER CENTRE, 3-7-218/P J-19/P [RSCCJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RETINA SPECIALITY HOSPITAL, MADHYA PRADESH [RSHMP]",
+  "to": "RETINA SPECIALITY HOSPITAL, 324-325-312 [RSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ROURKELA Government HOSPITAL, ORISSA [RGHO]",
+  "to": "ROURKELA Government HOSPITAL, STI CHOWK RAGHUNATHPALLI PS ROURKELA [RGHSCRR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RABINDRANATH TAGORE INTERNATIONAL INSTITUTE OF CARDIAC SCIENCES, PREMISES NO. 1489 124 MUKUNDAPUR E M BYPASS KOLKATA- [RTIICSPNMBK]",
+  "to": "RABINDRANATH TAGORE INTERNATIONAL INSTITUTE OF CARDIAC SCIENCES, PREMISES NO.1489 [RTIICSPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAFI AHMAD KIDWAI MEMORIAL DISTRICT MALE HOSPITAL, BARABANKI [RAKMDMHB]",
+  "to": "RAFI AHMAD KIDWAI MEMORIAL DISTRICT MALE HOSPITAL, INFRANT OF GOVERNMENT INTER COLLEGE [RAKMDMHIGIC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAIGANJ GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, WEST BENGAL [RGMCHWB]",
+  "to": "RAIGANJ GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, Dr.. B C ROY SARANI [RGMCHDRS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAINBOW CHILDRENS HOSPITAL, RAINBOW CHILDRENS HOSPITAL 157 ANNA SALAI GUINDY CHENNAI [RCHRCHASGC]",
+  "to": "RAINBOW CHILDRENS HOSPITAL, 157 [RCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAINBOW HOSPITAL FOR WOMEN AND CHILDREN, TELANGANA [RHWCT]",
+  "to": "RAINBOW HOSPITAL FOR WOMEN AND CHILDREN, PLOT# 73/C AND 73/D [RHWCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJA SUKHDEV SINGH DH POONCH, JAMMU AND KASHMIR [RSSPJK]",
+  "to": "RAJA SUKHDEV SINGH DH POONCH, DH POONCH RADIO STATION [RSSPPRS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJAGIRI HOSPITAL, CHUNAGAMVELY [RHC]",
+  "to": "RAJAGIRI HOSPITAL, CHUNANGAMVELI ALUVA ERNAKULAM DISTRICT [RHCAED]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJAN BABU INSTITUTE OF PULMONARY MEDICINE AND TUBERCULOSIS, RAJAN BABU INSTITUTE FOR PULMONARY MEDICINE AND TUBERCULOSIS [RBIPMTRBIPMT]",
+  "to": "RAJAN BABU INSTITUTE OF PULMONARY MEDICINE AND TUBERCULOSIS, GTB NAGAR [RBIPMTGN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJAN EYE CARE HOSPITAL, NO.5 [RECHN]",
+  "to": "RAJAN EYE CARE HOSPITAL, NO.5 VIDYODAYA EAST [RECHNVE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJIV GANDHI SUPER SPECIALITY HOSPITAL, DELHI [RGSSHD]",
+  "to": "RAJIV GANDHI SUPER SPECIALITY HOSPITAL, TAHIRPUR [RGSSHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RAJMATA JIJAU HOSPITAL, NAVI MUMBAI [RJHNM]",
+  "to": "RAJMATA JIJAU HOSPITAL, AIROLI [RJHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RANAGHAT SUB DIVISION HOSPITAL, WEST BENGAL [RSDHWB]",
+  "to": "RANAGHAT SUB DIVISION HOSPITAL, JOBPUR [RSDHJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RANCHI INSTITUTE OF NUERO - PSYCHIATRY AND ALLIED SCIENCES, RANCHI INSTITUTE OF NEURO-PSYCHIATRY AND ALLIED SCIENCES [RINPASRINAS]",
+  "to": "RANCHI INSTITUTE OF NUERO - PSYCHIATRY AND ALLIED SCIENCES, KANKE [RINPASK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RANI HOSPITAL, INFRONT OF GOVERNOR HOUSE BOOTY [RHIGHB]",
+  "to": "RANI HOSPITAL, BOOTY [RHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "REVATHI MEDICAL CENTER TIRUPUR (I) PVT LTD, TAMIL NADU [RMCTPLTN]",
+  "to": "REVATHI MEDICAL CENTER TIRUPUR (I) PVT LTD, 10 [RMCTPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RIO CHILDRENS HOSPITAL PVT LTD, MADURAI [RCHPLM]",
+  "to": "RIO CHILDRENS HOSPITAL PVT LTD, NO:40/4C [RCHPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RUBAN MEMORIAL HOSPITAL, BIHAR [RMHB]",
+  "to": "RUBAN MEMORIAL HOSPITAL, 19/PATLIPUTRA COLONY [RMHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RUBY EYE HOSPITAL, BERHAMPUR [REHB]",
+  "to": "RUBY EYE HOSPITAL, SUSRUTA NAGAR [REHSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RUBY GENERAL HOSPITAL, 576 ANANDAPUR [RGHA]",
+  "to": "RUBY GENERAL HOSPITAL, KASBA [RGHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "RUKMANI BIRLA HOSPITAL, (A UNIT OF THE CALCUTTA MEDICAL RESEARCH INSTITUTE) [RBHUCMRI]",
+  "to": "RUKMANI BIRLA HOSPITAL, (A UNIT OF THE CALCUTTA MEDICAL RESEARCH INSTITUTE) GOPALPURA BYPASS [RBHUCMRIGB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "S L RAHEJA HOSPITAL (A FORTIS ASSOCIATE), MAHARASHTRA [RHFAM]",
+  "to": "S L RAHEJA HOSPITAL (A FORTIS ASSOCIATE), MUMBAI [RHFAM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAINATH HOSPITAL (MANAGED BY QUALITY HEALTHGUARDS PVT LTD), MAHARASHTRA [SHQHPLM]",
+  "to": "SAINATH HOSPITAL (MANAGED BY QUALITY HEALTHGUARDS PVT LTD), SANT NAGAR [SHQHPLSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANKARA NETRA CHIKITSALAYA, ANDHRA PRADESH [SNCAP]",
+  "to": "SANKARA NETRA CHIKITSALAYA, 59-14-1/2 [SNC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SARDAR VALLABH BHAI PATEL DISTRICT HOSPITAL, MADHYA PRADESH [SVBPDHMP]",
+  "to": "SARDAR VALLABH BHAI PATEL DISTRICT HOSPITAL, SATNA [SVBPDHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SBLS CIVIL HOSPITAL [SCH]",
+  "to": "SBLS CIVIL HOSPITAL, JAIL [SCHJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SDH KUPWARA, JAMMU AND KASHMIR [SKJK]",
+  "to": "SDH KUPWARA, KUPWARA HOSPITAL [SKKH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SGVP HOLISTIC HOSPITAL, GUJARAT [SHHG]",
+  "to": "SGVP HOLISTIC HOSPITAL, SGVP [SHHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRI BALAJI METRO HOSPITAL, CHHATTISGARH [SBMHC]",
+  "to": "SHRI BALAJI METRO HOSPITAL, (A UNIT OF RAIGARH INSTITUTE OF MEDICAL SCIENCE PRIVATE LIMITED) SHRI BALAJI METRO HOSPITAL [SBMHURIMSPLSBMH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRI GANESH VINAYAK EYE HOSPITAL, CHHATTISGARH [SGVEHC]",
+  "to": "SHRI GANESH VINAYAK EYE HOSPITAL [SGVEH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SKR HOSPITAL AND TRAUMA CENTRE PVT. LTD, PUNJAB [SHTCPLP]",
+  "to": "SKR HOSPITAL AND TRAUMA CENTRE PVT. LTD, MALIKPUR CHOWK PATHANKOT [SHTCPLMCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SMITA MEMORIAL HOSPTIAL AND RESEARCH CENTRE, KERALA [SMHRCK]",
+  "to": "SMITA MEMORIAL HOSPTIAL AND RESEARCH CENTRE, SH8 [SMHRCS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SP FORT HOSPITAL, KERALA [FHK]",
+  "to": "SP FORT HOSPITAL, ANAKOTTIL [FHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI KRISHNA CHILDRENS HOSPITAL, HANAMKONDA [SKCHH]",
+  "to": "SRI KRISHNA CHILDRENS HOSPITAL, 2-7-730 [SKCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI SANKARA NETRA CHIKITSALAYA, ANDHRA PRADESH [SSNCAP]",
+  "to": "SRI SANKARA NETRA CHIKITSALAYA, 23A-6-6 [SSNC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRM INSTITUTES FOR MEDICAL SCIENCES, NO 1 JAWAHARLAL NEHRU SALAI [SIMSJNS]",
+  "to": "SRM INSTITUTES FOR MEDICAL SCIENCES, NO. 1 [SIMSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUDARSANI EYE HOSPITAL, ANDHRA PRADESH [SEHAP]",
+  "to": "SUDARSANI EYE HOSPITAL, 12-25-167 [SEH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUM ULTIMATE MEDICARE, ORISSA [SUMO]",
+  "to": "SUM ULTIMATE MEDICARE, PLOT NO-C/6 [SUMPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUSHRUT INSTITUTE OF PLASTIC SURGERY PRIVATE LIMITED, UTTAR PRADESH [SIPSPLUP]",
+  "to": "SUSHRUT INSTITUTE OF PLASTIC SURGERY PRIVATE LIMITED, 29 [SIPSPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SACRED HEART HOSPITAL, SACRED HEART HOSPITAL MAQSUDAN JALANDHAR PUNJAB [SHHSHHMJP]",
+  "to": "SACRED HEART HOSPITAL, G. T. [SHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SADGURU NETHRA CHIKITSALAYA, SHRI SADGURU SEVA SANGH TRUST JANKIKUND CHITRAKOOT DISTRICT SATNA [SNCSSSSTJCDS]",
+  "to": "SADGURU NETHRA CHIKITSALAYA, JANKIKUND-CHITRAKOOT DIST SATNA [SNCJDS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAGAR HOSPITAL, KARNATAKA [SHK]",
+  "to": "SAGAR HOSPITAL, NO. 44/54 [SHN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAHAI HOSPITAL AND RESEARCH CENTRE, A-73 [SHRCA]",
+  "to": "SAHAI HOSPITAL AND RESEARCH CENTRE, S P 15 BHABHA [SHRCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAHEED LAXMAN NAYAK MEDICAL COLLEGE AND HOSPITAL, ORISSA [SLNMCHO]",
+  "to": "SAHEED LAXMAN NAYAK MEDICAL COLLEGE AND HOSPITAL, KORAPUT AT-JANIGUDA [SLNMCHKA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAHYADRI SUPER SPECIALITY HOSPITAL, MAHARASHTRA [SSSHM]",
+  "to": "SAHYADRI SUPER SPECIALITY HOSPITAL, HADAPSAR SR.NO.163 [SSSHHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAI SANJEEVINI HOSPITALS, TELANGANA [SSHT]",
+  "to": "SAI SANJEEVINI HOSPITALS, (A UNIT OF SINGAPANGA HEALTH CARE PVT. LTD.) [SSHUSHCPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAIDEEP HEALTHCARE AND RESEARCH PVT LTD, YASHWANT COLONY [SHRPLYC]",
+  "to": "SAIDEEP HEALTHCARE AND RESEARCH PVT LTD, VIRAJ ESTATE [SHRPLVE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAIJYOTHI EYE INSTITUTE, TELANGANA [SEIT]",
+  "to": "SAIJYOTHI EYE INSTITUTE, PLOT NO.185 [SEIPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAKET HOSPITAL, 10 [SH]",
+  "to": "SAKET HOSPITAL, SECTOR 10 [SHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SALEM POLYCLINIC, TAMIL NADU [SPTN]",
+  "to": "SALEM POLYCLINIC, NO.250 [SPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SAMRAKSHA SUPER SPECIALTY HOSPITAL, WARANGAL [SSSHW]",
+  "to": "SAMRAKSHA SUPER SPECIALTY HOSPITAL, VENKATRAMA THEATRE JUNCTION [SSSHVTJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANDHYA HOSPITAL, VELLORE TAMIL NAD [SHVTN]",
+  "to": "SANDHYA HOSPITAL, NO 565 [SH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANGHAMITRA HOSPITALS PRIVATE LIMITED, ANDHRA PRADESH [SHPLAP]",
+  "to": "SANGHAMITRA HOSPITALS PRIVATE LIMITED, D.NO: 5-82-1 [SHPLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANJAY GANDHI MEMORIAL HOSPITAL, SANJAY GANDHI MEMORIAL HOSPITAL S-BLOCK [SGMHSGMHS]",
+  "to": "SANJAY GANDHI MEMORIAL HOSPITAL, MANGOL PURI [SGMHMP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANKAR FOUNDATION EYE HOSPITAL, 9 - 50 SAI MADHAVA NAGAR NAIDUTHOTA VEPAGUNTA VISAKHAPATNAM [SFEHSMNNVV]",
+  "to": "SANKAR FOUNDATION EYE HOSPITAL, D.NO. 19-50 [SFEHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANKARA EYE HOSPITAL, VIJAYWADA- [SEHV]",
+  "to": "SANKARA EYE HOSPITAL, VIJAYWADA-GUNTUR EXPRESS WAY [SEHVEW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANKARA NETHRALAYA, (A UNIT OF MEDICAL RESEARCH FOUNDATION) [SNUMRF]",
+  "to": "SANKARA NETHRALAYA, (A UNIT OF MEDICAL RESEARCH FOUNDATION) NO. 147 MUKUNDAPUR [SNUMRFNM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANTOKBHA DURLABHJI MEMORIAL HOSPITAL CUM MEDICAL RESEARCH INSTITUTE, DNB.SDMH@GMAIL.COM [SDMHCMRID]",
+  "to": "SANTOKBHA DURLABHJI MEMORIAL HOSPITAL CUM MEDICAL RESEARCH INSTITUTE, BHAWANI SINGH [SDMHCMRIBS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SANTOSH HOSPITAL, NO.6/1 [SHN]",
+  "to": "SANTOSH HOSPITAL, NO. 6/1 PROMNADE [SHNP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SARASWATHY HOSPITAL, KERALA [SHK]",
+  "to": "SARASWATHY HOSPITAL, PARASSALA THIRUVANATHAPURAM KERALA INDIA KERALA [SHPTKIK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SARJI HOSPITAL, RMR RAOD PARK EXTENSION SHIVAMOGGA- [SHRRPES]",
+  "to": "SARJI HOSPITAL, R M R [SH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SECOND SIGHT SOUTHEND EYE CENTRE PVT. LTD., WEST BENGAL [SSSECPLWB]",
+  "to": "SECOND SIGHT SOUTHEND EYE CENTRE PVT. LTD., . DHOPAGACHI [SSSECPLD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SENTHIL MULTI SPECIALITY HOSPITAL, ERODE- [SMSHE]",
+  "to": "SENTHIL MULTI SPECIALITY HOSPITAL, . ERODE D.NO: 547 PERUNDURAI [SMSHEDP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SEVASADAN LIFELINE SUPERSPECIALITY HOSPITAL, MAHARASHTRA [SLSHM]",
+  "to": "SEVASADAN LIFELINE SUPERSPECIALITY HOSPITAL, CHANDANWADI [SLSHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHALBY HOSPITALS, RAJASTHAN [SHR]",
+  "to": "SHALBY HOSPITALS, JAIPUR UNDER PASS [SHJUP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHARANYA MULTISPECIALITY HOSPITAL, WEST BENGAL [SMHWB]",
+  "to": "SHARANYA MULTISPECIALITY HOSPITAL, BAMCHANDAIPUR [SMHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHER-I-KASHMIR INSTITUTE OF MEDICAL SCIENCES, PRINCIPAL SKIMS MEDICAL COLLEGE HOSPITAL BEMINA SRINAGAR [SIMSPSMCHBS]",
+  "to": "SHER-I-KASHMIR INSTITUTE OF MEDICAL SCIENCES, BEMINA [SIMSB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHETH VADILAL SARABHAI GENERAL HOSPITAL AND SHETH CHINAI PRASUTI HOSPITAL, GUJARAT [SVSGHSCPHG]",
+  "to": "SHETH VADILAL SARABHAI GENERAL HOSPITAL AND SHETH CHINAI PRASUTI HOSPITAL, ELLISBRIDGE [SVSGHSCPHE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHREE JAGANNATH HOSPITAL AND RESEARCH CENTRE, JHARKHAND [SJHRCJ]",
+  "to": "SHREE JAGANNATH HOSPITAL AND RESEARCH CENTRE, BOOTY [SJHRCB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHREE MARKENDEY SOLAPUR SAHAKARI RUGNALYA AND RESEARCH CENTRE, FINAL PLOT NO.19 [SMSSRRCFPN]",
+  "to": "SHREE MARKENDEY SOLAPUR SAHAKARI RUGNALYA AND RESEARCH CENTRE, NIYAMIT [SMSSRRCN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHREE MATA VAISHNO DEVI NARAYANA SUPERSPECIALITY HOSPITAL, JAMMU AND KASHMIR [SMVDNSHJK]",
+  "to": "SHREE MATA VAISHNO DEVI NARAYANA SUPERSPECIALITY HOSPITAL, KAKRYAL [SMVDNSHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHREE NARAYANA HOSPITAL [SNH]",
+  "to": "SHREE NARAYANA HOSPITAL, BEHIND SECTOR-5 [SNHBS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRI AUROBINDO MEDICAL RESEARCH CENTRE, DHAMTARI [SAMRCD]",
+  "to": "SHRI AUROBINDO MEDICAL RESEARCH CENTRE, PACHPEDI NAKA [SAMRCPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRI BALAJI ACTION MEDICAL INSTITUTE, FC34 A4 PASCHIM VIHAR NEW DELHI [SBAMIFPVND]",
+  "to": "SHRI BALAJI ACTION MEDICAL INSTITUTE, FC-34 [SBAMIF]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRI GANAPATI NETHRALAYA [SGN]",
+  "to": "SHRI GANAPATI NETHRALAYA, DEVALGAON RAJA-MANTHA [SGNDR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SHRIMAD RAJCHANDRA HOSPITAL AND RESEARCH CENTRE, GUJARAT [SRHRCG]",
+  "to": "SHRIMAD RAJCHANDRA HOSPITAL AND RESEARCH CENTRE, DHARAMPUR BYPASS [SRHRCDB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SIDDH MULTI SPECIALTY HOSPITAL, SIDDH MULTISPECIALTY HOSPITAL HARTHALA INDUSTRIAL ESTATE KANTH [SMSHSMHHIEK]",
+  "to": "SIDDH MULTI SPECIALTY HOSPITAL, HARTHALA INDUSTRIAL ESTATE [SMSHHIE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SIGMA HOSPITAL, KARNATAKA [SHK]",
+  "to": "SIGMA HOSPITAL, P/8D THONACHIKOPPAL [SHPT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SINDUJA HOSPITAL, TAMIL NADU [SHTN]",
+  "to": "SINDUJA HOSPITAL, MADURAI [SHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SIR HURKISONDAS NURROTUMDAS HOSPITAL AND RESEARCH CENTRE, PRARTHANA SAMAJ [SHNHRCPS]",
+  "to": "SIR HURKISONDAS NURROTUMDAS HOSPITAL AND RESEARCH CENTRE, RAJA RAM MOHAN ROY [SHNHRCRRMR]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SOUTH CENTRAL RAILWAYS HOSPITAL, SOUTH CENTRAL RAILWAYS CENTRAL HOSPITAL [SCRHSCRCH]",
+  "to": "SOUTH CENTRAL RAILWAYS HOSPITAL, LALLGUDA [SCRHL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SOUTH EASTERN RAILWAYS CENTRAL HOSPITAL, CENTRAL HOSPITAL SOUTH EASTERN RAILWAY 11 GARDEN REACH [SERCHCHSERGR]",
+  "to": "SOUTH EASTERN RAILWAYS CENTRAL HOSPITAL, 11 [SERCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SOUTH WESTERN RAILWAY, ROOM NO 22 CENTRAL HOSPITAL SOUTH WESTERN RAILWAY GADAG [SWRRCHSWRG]",
+  "to": "SOUTH WESTERN RAILWAY, CENTRAL HOSPITAL [SWRCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SPAN CRITICAL CARE CENTRE, SOLAPUR [SCCCS]",
+  "to": "SPAN CRITICAL CARE CENTRE, 165 [SCCC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SPARSH HOSPITAL FOR ADVANCED SURGERIES, KARNATAKA [SHASK]",
+  "to": "SPARSH HOSPITAL FOR ADVANCED SURGERIES, #146 [SHAS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SPARSH SUPER SPECIALTY HOSPITAL, SPARSH SUPER SPECIALITY HOSPITAL [SSSHSSSH]",
+  "to": "SPARSH SUPER SPECIALTY HOSPITAL, #4/1 [SSSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SREE GOKULAM MEDICAL COLLEGE RESEARCH FOUNDATION, VENJARAMOODU. P.O THIRUVANANTHAPURAM [SGMCRFVPT]",
+  "to": "SREE GOKULAM MEDICAL COLLEGE RESEARCH FOUNDATION, VENJARAMOODU P.O. [SGMCRFVP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SREENETHRA EYE CARE, KERALA [SECK]",
+  "to": "SREENETHRA EYE CARE, NANDAVANAM [SECN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI CHANDRA SEKARA HOSPITAL, TAMIL NADU [SCSHTN]",
+  "to": "SRI CHANDRA SEKARA HOSPITAL, M-1 [SCSHM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI GOKULAM HOSPITAL, 3 60 MEYYANUR [SGHM]",
+  "to": "SRI GOKULAM HOSPITAL, 3/60 [SGH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI JAYACHAMARAJENDRA GENERAL HOSPITAL, HASSAN.DIST. KARNATAKA [SJGHHK]",
+  "to": "SRI JAYACHAMARAJENDRA GENERAL HOSPITAL, B.H. [SJGHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI KRISHNA MEDICAL COLLEGE AND HOSPITAL, UMA NAGAR MUZAFFARPUR BIHAR [SKMCHUNMB]",
+  "to": "SRI KRISHNA MEDICAL COLLEGE AND HOSPITAL, UMA NAGAR [SKMCHUN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI NARAYANI HOSPITAL AND RES. CENTRE, SRIPURAM THIRUMALAIKODI VELLORE [SNHRCSTV]",
+  "to": "SRI NARAYANI HOSPITAL AND RES. CENTRE, THIRUMALAIKODI [SNHRCT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI SATHYA SAI GENERAL HOSPITAL, MAINROAD [SSSGHM]",
+  "to": "SRI SATHYA SAI GENERAL HOSPITAL, PRASHANTHI NILAYAM [SSSGHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI SHANKARA CANCER HOSPITAL AND RESEARCH CENTRE, 1ST CROSS [SSCHRCC]",
+  "to": "SRI SHANKARA CANCER HOSPITAL AND RESEARCH CENTRE, SHANKARA MATH PREMISES [SSCHRCSMP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI VENKATESWARA ARAVIND EYE HOSPITAL, ANDHRA PRADESH [SVAEHAP]",
+  "to": "SRI VENKATESWARA ARAVIND EYE HOSPITAL, NO 588A [SVAEH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ST. GREGORIOS MEDICAL MISSION HOSPITAL, KERALA [SGMMHK]",
+  "to": "ST. GREGORIOS MEDICAL MISSION HOSPITAL, PARUMALA P.O [SGMMHPP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ST. JOSEPHS GENERAL HOSPITAL, D NO 27-1-12 [SJGH]",
+  "to": "ST. JOSEPHS GENERAL HOSPITAL, GUNTUR ANDHRA PRADESH [SJGHGAP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ST. THERESA`S HOSPITAL, 7-1-645/A ERRAGADA SANATHNAGAAR HYDERABAD [STHESH]",
+  "to": "ST. THERESA`S HOSPITAL, SANATH NAGAR [STHSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "STAR HOSPITAL, STAR HOSPITALS [SHSH]",
+  "to": "STAR HOSPITAL, 8-2-596/5 [SH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "STAR WOMEN AND CHILDREN HOSPITAL, TELANGANA [SWCHT]",
+  "to": "STAR WOMEN AND CHILDREN HOSPITAL, H.N.4-101 [SWCHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "STERLING HOSPITAL [SH]",
+  "to": "STERLING HOSPITAL, OFF. GURUKUL [SHOG]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUB DISTRICT HOSPITAL SOPORE, JAMMU AND KASHMIR [SDHSJK]",
+  "to": "SUB DISTRICT HOSPITAL SOPORE, KUPWARA- [SDHSK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUMITRA HOSPITAL, UTTAR PRADESH [SHUP]",
+  "to": "SUMITRA HOSPITAL, A-119 A [SHA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SURI SADAR HOSPITAL, LALDIGHIPARA SURI BIRBHUM [SSHLSB]",
+  "to": "SURI SADAR HOSPITAL, LALDIGHIPARA [SSHL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SURYA CHILDREN`S MEDICARE, (FORMERLY SURYA CHILDREN`S HOSPITAL) [SCMSCH]",
+  "to": "SURYA CHILDREN`S MEDICARE, (FORMERLY SURYA CHILDREN`S HOSPITAL) JUNCTION OF S. V. [SCMSCHJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SURYA MOTHER AND CHILD SUPERSPECIALITY HOSPITAL, SURYA MOTHER AND CHILD SUPER SPECIALITY HOSPITAL SR. NO 8 DEVI YASH [SMCSHSMCSSHSDY]",
+  "to": "SURYA MOTHER AND CHILD SUPERSPECIALITY HOSPITAL, S. NO:8 DEVI YASH [SMCSHNDY]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUSHRUT HOSPITAL AND RESEARCH CENTRE, MAHARASHTRA [SHRCM]",
+  "to": "SUSHRUT HOSPITAL AND RESEARCH CENTRE, 365 SWASTIK PARK [SHRCSP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SUSRUT EYE FOUNDATION, WEST BENGAL [SEFWB]",
+  "to": "SUSRUT EYE FOUNDATION, HB-36/A/1 [SEFH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SWAMI DAYANAND HOSPITAL, DILSHAD GARDEN [SDHDG]",
+  "to": "SWAMI DAYANAND HOSPITAL, SHAHDARA [SDHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SYED AMMAL TRUST HOSPITAL, TAMIL NADU [SATHTN]",
+  "to": "SYED AMMAL TRUST HOSPITAL, Dr.E.M.ABDULLAH [SATHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TAMRALIPTO GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, WEST BENGAL [TGMCHWB]",
+  "to": "TAMRALIPTO GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, TAMLUK [TGMCHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TIBRA EYE HOSPITAL AND RETINA CENTRE, RAJASTHAN [TEHRCR]",
+  "to": "TIBRA EYE HOSPITAL AND RETINA CENTRE, W-28 [TEHRCW]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TX HOSPITALS, TELANGANA [HT]",
+  "to": "TX HOSPITALS, UPPAL [HU]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TALUKA GENERAL HOSPITAL, CHIEF MEDICAL OFFICER TALUKA GENERAL HOSPITAL ATHANI [TGHCMOTGHA]",
+  "to": "TALUKA GENERAL HOSPITAL, C/O CHIEF MEDICAL OFFICER [TGHCCMO]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TATA MOTORS HOSPITAL, KHARANGAJHAR [TMHK]",
+  "to": "TATA MOTORS HOSPITAL, TELCO [TMHT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TEJASVINI HOSPITAL AND SSIOT, TEJASVINI HOSPITAL AND SSIOT KADRI TEMPLE [THSTHSKT]",
+  "to": "TEJASVINI HOSPITAL AND SSIOT, KADRI TEMPLE [THSKT]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "THANGAM HOSPITAL, NAMAKKAL [THN]",
+  "to": "THANGAM HOSPITAL, NO. 54 [THN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "THE CALCUTTA MEDICAL RESEARCH INSTITUTE, THE CALCUTTA MEDICAL RESEARCH INSTITUTE 7 BY 2 DIAMOND HARBOUR [CMRICMRIDH]",
+  "to": "THE CALCUTTA MEDICAL RESEARCH INSTITUTE, 7/2 [CMRI]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "THE MISSION HOSPITAL, WEST BENGAL [MHWB]",
+  "to": "THE MISSION HOSPITAL, PLOT NO. 219 (P) [MHPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TIRUVALLA MEDICAL MISSION, TIRUVALLA MEDICAL MISSION POST BOX 74 THIRUVALLA [TMMTMMPBT]",
+  "to": "TIRUVALLA MEDICAL MISSION, P B NO. 74 [TMMN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "TRUSTWELL HOSPITALS PVT. LTD, NO 5 CHANDRIKA TOWER JC [THPLCT]",
+  "to": "TRUSTWELL HOSPITALS PVT. LTD, NO.5 [THPLN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "U.P. RURAL INSTIUTE OF MEDICAL SCIENCES AND RESEARCH, UTTAR PRADESH [URIMSRUP]",
+  "to": "U.P. RURAL INSTIUTE OF MEDICAL SCIENCES AND RESEARCH, ETAWAH [URIMSRE]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "UNITED CIIGMA INSTITUTE OF MEDICAL SCIENCES PVT LTD, MAHARASHTRA [UCIMSPLM]",
+  "to": "UNITED CIIGMA INSTITUTE OF MEDICAL SCIENCES PVT LTD, PLOT NO. 6 [UCIMSPLPN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "USHAHKAL ABHINAV INSTITUTE OF MEDICAL SCIENCES, MAHARASHTRA [UAIMSM]",
+  "to": "USHAHKAL ABHINAV INSTITUTE OF MEDICAL SCIENCES, DHAMNI [UAIMSD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "UNIQUE HOSPITAL MULTISPECIALITY AND RESEARCH INSTITUTE, SURAT [UHMRIS]",
+  "to": "UNIQUE HOSPITAL MULTISPECIALITY AND RESEARCH INSTITUTE, RUN BY SURAT LIFE CARE PVT LTD [UHMRIRSLCPL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "URSALA HORSMAN MEMORIAL HOSPITAL, BADA CHAURAHA [UHMHBC]",
+  "to": "URSALA HORSMAN MEMORIAL HOSPITAL, BADA CHUARAHA CIVIL LINES [UHMHBCCL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VADAMALAYAN HOSPITALS PRIVATE LIMITED, TAMIL NADU [VHPLTN]",
+  "to": "VADAMALAYAN HOSPITALS PRIVATE LIMITED, 649 A/2 [VHPLA]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VARUN TRAUMA AND BURN CENTRE (P) LTD, UTTAR PRADESH [VTBCLUP]",
+  "to": "VARUN TRAUMA AND BURN CENTRE (P) LTD, QUARASI CHAURAHA [VTBCLQC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VASUNDHARA HOSPITAL, RAJASTHAN [VHR]",
+  "to": "VASUNDHARA HOSPITAL, SECTOR-11 [VHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VCSG Government INSTITUTE OF MEDICAL SCIENCE AND RESEARCH AND HNB BASE TEACHING HOSPITAL, SRIKOT GANGANALI SRINAGAR GARHWAL UTTARAKHAND [VGIMSRHBTHSGSGU]",
+  "to": "VCSG Government INSTITUTE OF MEDICAL SCIENCE AND RESEARCH AND HNB BASE TEACHING HOSPITAL, SRIKOT GANGANALI BADRINATH [VGIMSRHBTHSGB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIKASH MULTI SPECIALITY HOSPITAL, ORISSA [VMSHO]",
+  "to": "VIKASH MULTI SPECIALITY HOSPITAL, AH - 46 [VMSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VINAYAKA HOSPITAL, KERALA [VHK]",
+  "to": "VINAYAKA HOSPITAL, KATTAYAD [VHK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VADAMALAYAN HOSPITAL, REGISTERED OFFICE - 15 [VHRO]",
+  "to": "VADAMALAYAN HOSPITAL, BLOCK A AND B [VHB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VALLUVANAD HOSPITAL COMPLEX LIMITED, KANNIYAMPURAM POST OTTAPALAM PALAKKAD KERALA [VHCLKPOPK]",
+  "to": "VALLUVANAD HOSPITAL COMPLEX LIMITED, KANNIYAMPURAM(PO) OTTAPALAM [VHCLKO]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VARDHMAN TRAUMA AND LAPROSCOPYCENTRE PVT. LTD., UTTAR PRADESH [VTLPLUP]",
+  "to": "VARDHMAN TRAUMA AND LAPROSCOPYCENTRE PVT. LTD., 3RD KM. JANSATH [VTLPLKJ]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VENU EYE INSTITUTE, SHEIKH SARAI INSTITUTIONAL AREA [VEISSIA]",
+  "to": "VENU EYE INSTITUTE, 1/31 [VEI]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VENUGRAM HOSPITAL, BELAGAVI [VHB]",
+  "to": "VENUGRAM HOSPITAL, CTS 785 [VHC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIJAY MARIE HOSPITAL AND EDUCATIONAL SOCIETY, 10-1-673 1 VEERNAGAR KHAIRATABAD [VMHESVK]",
+  "to": "VIJAY MARIE HOSPITAL AND EDUCATIONAL SOCIETY, KHAIRATABAD [VMHESK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIJAY SUPER SPECIALITY HOSPITAL, AZAMGARH [VSSHA]",
+  "to": "VIJAY SUPER SPECIALITY HOSPITAL, LACHHIRAMPUR-AZAMGARH [VSSHL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIRK HOSPITAL PRIVATE LIMITED, KARNAL [VHPLK]",
+  "to": "VIRK HOSPITAL PRIVATE LIMITED, 363-364 RANDHIR LANE [VHPLRL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VISAKHA EYE HOSPITAL, MANAGED BY VISAKHA NETHRA JYOTHI PVT LTD 8-1-64 PEDDA WALTARI VISAKHAPATNAM [VEHMVNJPLPWV]",
+  "to": "VISAKHA EYE HOSPITAL, 8-1-64 [VEH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VISHESH JUPITER HOSPITAL, SCHEME NO 94 [VJHS]",
+  "to": "VISHESH JUPITER HOSPITAL [VJH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VISHNUPRASAD NANDRAI DESAI MUNICIPAL GENERAL HOSPITAL, MAHARASHTRA [VNDMGHM]",
+  "to": "VISHNUPRASAD NANDRAI DESAI MUNICIPAL GENERAL HOSPITAL, 11TH [VNDMGH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIVEKANAND HOSPITAL, MAHARASHTRA [VHM]",
+  "to": "VIVEKANAND HOSPITAL, VIDYA NAGAR LATUR [VHVNL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VIVEKANANDHA MEDICAL CARE HOSPITAL, SF. NO. 20-1 ELAYAMPALAYAM VILLAGE [VMCHSNEV]",
+  "to": "VIVEKANANDHA MEDICAL CARE HOSPITAL, SF. NO. 20/1 [VMCHSN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WAVIKAR EYE INSTITUTE, THANE WEST [WEITW]",
+  "to": "WAVIKAR EYE INSTITUTE, LEVEL 4 AND 5 [WEIL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WOCKHARDT HOSPITAL, 1877 [WH]",
+  "to": "WOCKHARDT HOSPITAL, Dr.. ANAND RAO NAIR [WHDARN]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WOCKHARDT HOSPITALS, MAHARASHTRA [WHM]",
+  "to": "WOCKHARDT HOSPITALS, WOCKHARDT HOSPITALS LTD [WHWHL]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WOMEN HOSPITAL, MAHARASHTRA [WHM]",
+  "to": "WOMEN HOSPITAL, INFRONT OF AAKASHWANI KENDRA [WHIAK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WOMENS CENTER BY MOTHERHOOD, NO 146B METTUPALAYAM [WCMM]",
+  "to": "WOMENS CENTER BY MOTHERHOOD, 146 B [WCM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "WOODLAND HOSPITAL, MEGHALAYA [WHM]",
+  "to": "WOODLAND HOSPITAL, DHANKETI [WHD]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YASHODA HOSPITAL, ALEXANDER [YHA]",
+  "to": "YASHODA HOSPITAL, BEHIND HARI HARA KALA BHAWAN [YHBHHKB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YASHODA SUPER SPECIALTY HOSPITALS, IIIM NEHRU NAGAR GHAZIABAD [YSSHINNG]",
+  "to": "YASHODA SUPER SPECIALTY HOSPITALS, IIIRD M [YSSHI]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YASHVEDH HEALTHCARE SERVICES, ANDHRA PRADESH [YHSAP]",
+  "to": "YASHVEDH HEALTHCARE SERVICES, 69-18-2-1/2 [YHS]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YATHARTH SUPERSPECIALITY HOSPITALS, UTTAR PRADESH [YSHUP]",
+  "to": "YATHARTH SUPERSPECIALITY HOSPITALS, HO-01 [YSHH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YATHARTH WELLNESS SUPER SPECIALTY HOSPITAL AND HEART CENTER, UTTAR PRADESH [YWSSHHCUP]",
+  "to": "YATHARTH WELLNESS SUPER SPECIALTY HOSPITAL AND HEART CENTER, PLOT NO 1 [YWSSHHCP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ZOI HOSPITALS, TELANGANA [ZHT]",
+  "to": "ZOI HOSPITALS, ATTAPUR H.NO.4-8-149/4/2/1 [ZHAH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "ZEN MULTISPECIALITY HOSPITAL, MAHARASHTRA [ZMHM]",
+  "to": "ZEN MULTISPECIALITY HOSPITAL, 425/437 [ZMH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "YENEPOYA MEDICAL COLLEGE, KARNATAKA [YMCK]",
+  "to": "YENEPOYA MEDICAL COLLEGE, MANGALORE [YMCM]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "CHETTINAD HOSPITAL AND RESEARCH INSTITUTE, RAJIV GANDHI SALAI [CHRIRGS]",
+  "to": "CHETTINAD HOSPITAL & RESEARCH INSTITUTE, KANCHIPURAM [CHRIK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "KALINGA INSTITUTE OF MEDICAL SCIENCES, ODISHA [KIMSO]",
+  "to": "KALINGA INSTITUTE OF MEDICAL SCIENCES, BHUBANESWAR [KIMSB]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "MALLA REDDY INSTITUTE OF MEDICAL SCIENCES, SURARAM X ROADS [MRIMSSR]",
+  "to": "MALLA REDDY INSTITUTE OF MEDICAL SCIENCES, HYDERABAD [MRIMSH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI DEVARAJ URS MEDICAL COLLEGE, TAMAKA [SDUMCT]",
+  "to": "SRI DEVARAJ URS MEDICAL COLLEGE, KOLAR [SDUMCK]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SRI RAMACHANDRA MEDICAL COLLEGE AND RESEARCH INSTITUTE, TAMIL NADU [SRMCRITN]",
+  "to": "SRI RAMACHANDRA MEDICAL COLLEGE & RESEARCH INSTITUTE, CHENNAI [SRMCRIC]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "SYMBIOSIS MEDICAL COLLEGE FOR WOMEN, LAVALE [SMCWL]",
+  "to": "SYMBIOSIS MEDICAL COLLEGE FOR WOMEN, PUNE [SMCWP]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "VELS MEDICAL COLLEGE & HOSPITAL, UNIT OF VELS INSTITUTE OF SCIENCE [VMCHUVIS]",
+  "to": "VELS MEDICAL COLLEGE & HOSPITAL, 12-123 [VMCH]",
+  "sim": null,
+  "source": "2026 name reconciliation"
+ },
+ {
+  "pair": null,
+  "from": "INSTITUTE OF MEDICAL SCIENCES, BANARAS HINDU UNIVERSITY [IMSBHU]",
+  "to": "INSTITUTE OF MEDICAL SCIENCES, BHU [IMSB]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "OSMANIA MEDICAL COLLGE, TELANGANA [OMCT]",
+  "to": "OSMANIA MEDICAL COLLEGE, HYDERABAD [OMCH]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "OSMANIA MEDICAL COLLGE, 5-1-876 [OMC]",
+  "to": "OSMANIA MEDICAL COLLEGE, HYDERABAD [OMCH]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "GOA MEDICAL COLLEGE, BAMBOLIM [GMCB]",
+  "to": "GOA MEDICAL COLLEGE, PANAJI [GMCP]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "ASSAM MEDICAL COLLEGE, ASSAM [AMCA]",
+  "to": "ASSAM MEDIAL COLLEGE, DIBRUGARH [AMCD]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "KASTURBA MEDICAL COLLEGE MANGALORE, MANIPAL ACADEMY OF HIGHER EDUCATION [KMCMMAH]",
+  "to": "KASTURBA MEDICAL COLLEGE, MANGALORE [KMCM]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
+ },
+ {
+  "pair": null,
+  "from": "KASTURBA MEDICAL COLLEGE MANIPAL, MANIPAL ACADEMY OF HIGHER EDUCATION [KMCMMAHE]",
+  "to": "KASTURBA MEDICAL COLLEGE, MANIPAL [KMCM]",
+  "sim": null,
+  "source": "2026 reconciliation, hand-checked"
  }
 ]
