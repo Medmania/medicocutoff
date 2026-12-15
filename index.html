@@ -75,7 +75,7 @@
     <!-- ==================== HEADER (Redesigned with Medical Elements & Mobile Optimization) ==================== -->
     <!-- ==================== MEDICAL THEMED HEADER ==================== -->
     <!-- ==================== MEDICAL THEMED HEADER WITH ORIGINAL LOGO ==================== -->
-    <header class="relative bg-gradient-to-r from-slate-950 via-teal-950 to-indigo-950 text-white py-7 sm:py-9 px-4 shadow-2xl mb-8 border-b border-teal-500/20 overflow-hidden">
+    <header class="relative bg-gradient-to-r from-slate-950 via-teal-950 to-indigo-950 text-white py-5 sm:py-9 px-3 sm:px-6 shadow-2xl mb-6 sm:mb-8 border-b border-teal-500/20 overflow-hidden">
         
         <!-- Medical Pattern Overlay: Glowing ECG Heartbeat Line & Crosses -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-20">
@@ -127,6 +127,10 @@
                                 NEET PG &amp; INI-CET
                             </span>
                         </div>
+                        <!-- One line of facts on phones, where the pill row is hidden -->
+                        <p class="sm:hidden mt-0.5 text-[10px] font-semibold text-teal-300/90 leading-tight">
+                            <span id="recordsCountMobile">1,75,000+</span> rows · <span id="sessionSpanMobile">2022 – 2026</span>
+                        </p>
                         <p class="hidden sm:block mt-1 text-slate-300 text-xs sm:text-sm font-medium">
                             Real allotments, closing ranks and seat counts for NEET&nbsp;PG &amp; <span class="whitespace-nowrap">INI&#8209;CET</span>
                         </p>
@@ -154,8 +158,9 @@
                     </button>
 
                     <button id="subBtn" onclick="triggerRazorpayPayment()" aria-label="Get 6 months of full access for 20 rupees"
-                            class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
-                        <span class="sm:hidden">Unlock ₹20</span><span class="hidden sm:inline">Get 6-month access</span>
+                            class="hidden items-center gap-1.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-70 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
+                        <span id="subBtnSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-900/30 border-t-slate-900 rounded-full animate-spin"></span>
+                        <span id="subBtnLabel"><span class="sm:hidden">Go Pro</span><span class="hidden sm:inline">Go Pro · ₹20</span></span>
                     </button>
 
                     <button id="login-btn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
@@ -1106,9 +1111,26 @@
                 return;
             }
             pendingUnlock = false;
-            // Razorpay is loaded on demand now, not in <head>.
+
+            // Say something immediately - the slow part is fetching Razorpay and
+            // creating the order, and silence there reads as a frozen page.
+            const subBtn = document.getElementById('subBtn');
+            const subSpinner = document.getElementById('subBtnSpinner');
+            const subLabel = document.getElementById('subBtnLabel');
+            const setBusy = (busy, text) => {
+                if (subBtn) subBtn.disabled = busy;
+                if (subSpinner) subSpinner.classList.toggle('hidden', !busy);
+                if (subLabel) subLabel.textContent = text;
+            };
+            setBusy(true, 'Opening…');
+            setStatus('Opening the payment window…');
+
             try { await ensureRazorpay(); }
-            catch (err) { alert("Could not open the payment window. Check your connection and try again."); return; }
+            catch (err) {
+                setBusy(false, 'Go Pro · ₹20');
+                setStatus('Could not load the payment window. Check your connection and try again.');
+                return;
+            }
             // The amount and the entitlement are decided server-side now: the
             // browser can no longer write is_paid, and it cannot edit the price.
             const fnUrl = SUPABASE_URL + '/functions/v1/verify-payment';
@@ -1126,8 +1148,8 @@
                 rawText = await res.text();
                 try { order = JSON.parse(rawText); } catch (e) { order = null; }
             } catch (e) {
+                setBusy(false, 'Go Pro · ₹20');
                 setStatus('Could not reach the payment server. Check your connection and try again.');
-                alert('Could not reach the payment server.\n\nURL: ' + fnUrl + '\nError: ' + (e && e.message ? e.message : e));
                 return;
             }
             if (!res.ok || !order || !order.ok) {
@@ -1140,10 +1162,8 @@
                 else if (res.status === 403) why = 'the payment function rejected the request (403)';
                 else if (order && order.reason) why = order.reason;
                 else why = 'HTTP ' + res.status;
+                setBusy(false, 'Go Pro · ₹20');
                 setStatus('Payment could not start: ' + why + '.');
-                alert('Payment could not start.\n\n' + why +
-                      '\n\nHTTP ' + res.status +
-                      '\n' + (rawText ? rawText.slice(0, 300) : '(empty response)'));
                 return;
             }
 
@@ -1195,8 +1215,13 @@
                 }
             };
             const rzp = new Razorpay(options);
+            setBusy(false, 'Go Pro · ₹20');
             rzp.on('payment.failed', function (response) {
-                alert("Payment failed: " + response.error.description);
+                setStatus('Payment failed: ' + (response.error && response.error.description ? response.error.description : 'please try again'));
+            });
+            rzp.on('modal.ondismiss', function () {
+                setBusy(false, 'Go Pro · ₹20');
+                setStatus('');
             });
             rzp.open();
         }
@@ -1218,6 +1243,13 @@
                 alert('Network error\n\n' + (e && e.message ? e.message : e));
             }
         };
+
+        // The checkout script is ~100 KB from a CDN. Fetching it after the tap is
+        // what made the button feel stuck, so pull it in once the page is idle.
+        function preloadRazorpay() {
+            const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000));
+            idle(() => { ensureRazorpay().catch(() => {}); });
+        }
 
         // ========== MODALS ==========
         window.openLoginModal = () => {
@@ -2066,15 +2098,21 @@ function normalizeCourseName(raw) {
             // Year span and record count both come from the index, so the page
             // cannot drift from the data.
             const spanEl = document.getElementById('sessionSpan');
-            if (spanEl && dataIndex.years && dataIndex.years.length) {
+            const spanElMobile = document.getElementById('sessionSpanMobile');
+            if (dataIndex.years && dataIndex.years.length) {
                 const numeric = dataIndex.years.map(y => parseInt(String(y).slice(0, 4), 10)).filter(n => !isNaN(n));
-                spanEl.innerText = `${Math.min(...numeric)} – ${Math.max(...numeric)}`;
+                const span = `${Math.min(...numeric)} – ${Math.max(...numeric)}`;
+                if (spanEl) spanEl.innerText = span;
+                if (spanElMobile) spanElMobile.innerText = span;
             }
 
             const countEl = document.getElementById('recordsCount');
-            if (countEl && dataIndex.total_rows) {
+            const countElMobile = document.getElementById('recordsCountMobile');
+            if (dataIndex.total_rows) {
                 const rounded = Math.floor(dataIndex.total_rows / 1000) * 1000;
-                countEl.innerText = rounded.toLocaleString('en-IN') + '+';
+                const text = rounded.toLocaleString('en-IN') + '+';
+                if (countEl) countEl.innerText = text;
+                if (countElMobile) countElMobile.innerText = text;
             }
 
             populateExamsDropdown();
@@ -3631,6 +3669,7 @@ function normalizeCourseName(raw) {
             updateSubButton();
             checkUserSession();
             renderRecentSearches();
+            preloadRazorpay();
 
             const checkbox = document.getElementById('disclaimerCheckbox');
             const continueBtn = document.getElementById('continueToLoginBtn');
