@@ -188,7 +188,6 @@
         <nav class="hidden md:flex gap-1 mb-5 bg-white rounded-xl p-1.5 shadow-sm border border-slate-200" role="tablist" aria-label="Sections">
             <button role="tab" id="tab-desktop-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
             <button role="tab" id="tab-desktop-rank" onclick="switchTab('rank')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
-            <button role="tab" id="tab-desktop-college" onclick="switchTab('college')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Colleges</button>
             <button role="tab" id="tab-desktop-compare" onclick="switchTab('compare')" class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
         </nav>
         <section id="panel-cutoffs" class="tab-panel active" role="tabpanel" aria-label="Cutoffs">
@@ -213,6 +212,11 @@
             <!-- Rank + Search -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
                 <div class="md:col-span-3">
+                    <button type="button" id="collegeToggle" onclick="toggleCollegePanel()"
+                            class="mb-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+                        <span id="collegeToggleLabel">Search a college</span>
+                    </button>
                     <input type="number" aria-label="Your NEET PG or INI-CET rank — highlights colleges within your rank range" id="rankInput" placeholder="🎯 Your rank, e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
                            class="w-full p-2 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-semibold text-base bg-indigo-50/40">
                 </div>
@@ -631,38 +635,7 @@
                 </div>
             </div>
         </div>
-        </section>
-
-        <section id="panel-rank" class="tab-panel" role="tabpanel" aria-label="Rank lookup">
-            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-slate-200">
-                <h2 class="text-lg font-extrabold text-slate-900 mb-0.5">What did a rank get?</h2>
-                <p id="rankLookupScope" class="text-xs text-slate-500 mb-2">Loading…</p>
-                <div class="grid grid-cols-3 gap-2 mb-2">
-                    <label class="block">
-                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
-                        <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
-                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
-                    </label>
-                    <label class="block">
-                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Year</span>
-                        <select id="rankLookupYear" onchange="rankLookupCascade()" aria-label="Year for the rank lookup"
-                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
-                    </label>
-                    <label class="block">
-                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Round</span>
-                        <select id="rankLookupRound" aria-label="Round for the rank lookup"
-                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
-                    </label>
-                </div>
-                <input id="rankLookupInput" type="number" inputmode="numeric" min="1" placeholder="Enter a rank, e.g. 5412"
-                       aria-label="Rank to look up"
-                       class="w-full p-2 border-2 border-indigo-300 rounded-xl text-base font-semibold text-slate-900">
-                <button onclick="lookupRank()" class="mt-2 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-sm">Look up this rank</button>
-                <div id="rankLookupResult" class="mt-3 text-sm text-slate-700"></div>
-            </div>
-        </section>
-
-        <section id="panel-college" class="tab-panel" role="tabpanel" aria-label="College cutoffs">
+        <div id="panel-college" class="mt-4 hidden">
             <div class="bg-white rounded-2xl shadow-md p-4 sm:p-6 mb-4 border border-slate-200">
                 <h2 class="text-lg font-extrabold text-slate-900 mb-0.5">One college, every round</h2>
                 <p class="text-xs text-slate-500 mb-3">Pick a college to see every cutoff it has appeared in, across all years and rounds.</p>
@@ -716,7 +689,38 @@
                 </div>
             </div>
             <div id="collegeResults"></div>
+        </div>
         </section>
+
+        <section id="panel-rank" class="tab-panel" role="tabpanel" aria-label="Rank lookup">
+            <div class="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-slate-200">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-0.5">What did a rank get?</h2>
+                <p id="rankLookupScope" class="text-xs text-slate-500 mb-2">Loading…</p>
+                <div class="grid grid-cols-3 gap-2 mb-2">
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Exam</span>
+                        <select id="rankLookupExam" onchange="rankLookupCascade()" aria-label="Exam for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Year</span>
+                        <select id="rankLookupYear" onchange="rankLookupCascade()" aria-label="Year for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                    <label class="block">
+                        <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Round</span>
+                        <select id="rankLookupRound" aria-label="Round for the rank lookup"
+                                class="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800"></select>
+                    </label>
+                </div>
+                <input id="rankLookupInput" type="number" inputmode="numeric" min="1" placeholder="Enter a rank, e.g. 5412"
+                       aria-label="Rank to look up"
+                       class="w-full p-2 border-2 border-indigo-300 rounded-xl text-base font-semibold text-slate-900">
+                <button onclick="lookupRank()" class="mt-2 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-sm">Look up this rank</button>
+                <div id="rankLookupResult" class="mt-3 text-sm text-slate-700"></div>
+            </div>
+        </section>
+
 
         <section id="panel-compare" class="tab-panel" role="tabpanel" aria-label="Compare">
 <div id="comparePanel" class="bg-white rounded-2xl shadow-md p-4 sm:p-6 border border-indigo-200 relative overflow-hidden">
@@ -826,6 +830,24 @@
                 </section>
     </main>
 
+
+    <!-- First-run guide: one card per feature, Next or Skip all. -->
+    <div id="tourOverlay" class="hidden fixed inset-0 z-[70] bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+                <span id="tourStep" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Step 1 of 5</span>
+                <button onclick="endTour()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Skip all</button>
+            </div>
+            <div class="text-3xl mb-2" id="tourIcon">🎓</div>
+            <h3 id="tourTitle" class="text-lg font-extrabold text-slate-900 mb-1">NEET UG and NEET PG, side by side</h3>
+            <p id="tourBody" class="text-sm text-slate-600 mb-4 leading-relaxed">Pick an exam at the top and the whole workspace follows — courses, rounds and years all change with it.</p>
+            <div class="flex items-center gap-2">
+                <button onclick="tourPrev()" id="tourPrev" class="px-3 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Back</button>
+                <button onclick="tourNext()" id="tourNext" class="flex-1 px-3 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500">Next</button>
+            </div>
+            <div class="flex gap-1.5 justify-center mt-3" id="tourDots"></div>
+        </div>
+    </div>
     <!-- ==================== MODALS ==================== -->
     <div id="loginGateModal" role="dialog" aria-modal="true" aria-labelledby="loginGateTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[55] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
@@ -992,7 +1014,7 @@
             `).join('');
         }
         window.applyRecentSearch = async function (term) {
-            switchTab('college');
+            switchTab('cutoffs'); toggleCollegePanel();
             const exact = allCleanColleges.find(n => n === term) ||
                           allCleanColleges.find(n => n.toLowerCase() === term.toLowerCase());
             if (exact) { await showCollege(exact); return; }
@@ -2173,7 +2195,7 @@ function normalizeCourseName(raw) {
             await filterAndRender();
             switchTab(bootState.tab, { noScroll: true });
             if (bootState.c) {
-                switchTab('college', { noScroll: true });
+                switchTab('cutoffs', { noScroll: true });
                 await showCollege(resolveCollegeName(bootState.c) || bootState.c);
             }
 
@@ -2332,6 +2354,66 @@ function normalizeCourseName(raw) {
             courseDropdown.innerHTML = html;
             courseDropdown.classList.remove('hidden');
         }
+        window.toggleCollegePanel = function () {
+            const p = document.getElementById('panel-college');
+            const label = document.getElementById('collegeToggleLabel');
+            if (!p) return;
+            const hidden = p.classList.toggle('hidden');
+            if (label) label.textContent = hidden ? 'Search a college' : 'Hide college search';
+            if (!hidden) {
+                const input = document.getElementById('collegeSearch');
+                if (input) { input.focus(); }
+            }
+        };
+
+
+        // ========== FIRST-RUN GUIDE ==========
+        const TOUR = [
+          { icon: '🎓', title: 'NEET UG and NEET PG, side by side',
+            body: 'Pick an exam at the top and the whole workspace follows — courses, rounds and years all change with it.' },
+          { icon: '🎯', title: 'Enter your rank',
+            body: 'Type your rank and every result that is within reach gets highlighted, so you can see where you stand at a glance.' },
+          { icon: '🔍', title: 'Or search a college',
+            body: 'Tap “Search a college” to see every round a college has appeared in, across all years, in one list.' },
+          { icon: '📊', title: 'Rank lookup and Compare',
+            body: 'Rank lookup answers “what did rank 5,000 get?”. Compare puts the same college side by side across years and shows what got easier or tougher.' },
+          { icon: '🔓', title: 'The first 50 rows are free',
+            body: 'Search, filters and the first 50 rows of any list cost nothing. ₹20 once unlocks everything for 6 months — no subscription, no auto-renew.' }
+        ];
+        let tourAt = 0;
+
+        function paintTour() {
+            const t = TOUR[tourAt];
+            document.getElementById('tourIcon').textContent = t.icon;
+            document.getElementById('tourTitle').textContent = t.title;
+            document.getElementById('tourBody').textContent = t.body;
+            document.getElementById('tourStep').textContent = `Step ${tourAt + 1} of ${TOUR.length}`;
+            document.getElementById('tourPrev').style.visibility = tourAt === 0 ? 'hidden' : 'visible';
+            document.getElementById('tourNext').textContent = tourAt === TOUR.length - 1 ? 'Got it' : 'Next';
+            document.getElementById('tourDots').innerHTML = TOUR.map((_, i) =>
+                `<span class="w-1.5 h-1.5 rounded-full ${i === tourAt ? 'bg-indigo-600' : 'bg-slate-300'}"></span>`).join('');
+        }
+        window.tourNext = function () {
+            if (tourAt >= TOUR.length - 1) { endTour(); return; }
+            tourAt++; paintTour();
+        };
+        window.tourPrev = function () { if (tourAt > 0) { tourAt--; paintTour(); } };
+        window.endTour = function () {
+            document.getElementById('tourOverlay').classList.add('hidden');
+            document.getElementById('tourOverlay').classList.remove('flex');
+            try { localStorage.setItem('tourDone', '1'); } catch (e) {}
+        };
+        window.startTour = function () {
+            tourAt = 0; paintTour();
+            const el = document.getElementById('tourOverlay');
+            el.classList.remove('hidden'); el.classList.add('flex');
+        };
+        function maybeStartTour() {
+            let done = '0';
+            try { done = localStorage.getItem('tourDone') || '0'; } catch (e) {}
+            if (done !== '1') startTour();
+        }
+
         // ========== WORKSPACES ==========
         // NEET UG and NEET PG share every component; the exam decides which
         // files load, which courses exist and which rounds appear.
@@ -2362,6 +2444,9 @@ function normalizeCourseName(raw) {
             courseInput.value = '';
             currentPage = 1;
             paintWorkspace();
+            // Show the guide only after real rows exist, otherwise it explains
+            // a loading table.
+            if (!window.__tourOffered) { window.__tourOffered = true; setTimeout(maybeStartTour, 900); }
             if (typeof updateCascadingDropdowns === 'function') updateCascadingDropdowns();
             await filterAndRender();
         };
@@ -3080,6 +3165,9 @@ function normalizeCourseName(raw) {
             }
 
             paintWorkspace();
+            // Show the guide only after real rows exist, otherwise it explains
+            // a loading table.
+            if (!window.__tourOffered) { window.__tourOffered = true; setTimeout(maybeStartTour, 900); }
             // Each rendered row gets an id so its seat count can open the detail.
             window.__seatRows = [];
             let rows = '';
@@ -3778,7 +3866,6 @@ function normalizeCourseName(raw) {
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-[45] bg-white border-t border-slate-200 flex items-stretch shadow-[0_-2px_10px_rgba(0,0,0,0.06)]" role="tablist" aria-label="Sections">
         <button role="tab" id="tab-mobile-cutoffs" onclick="switchTab('cutoffs')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M3 12h18M3 20h18"></path></svg>Cutoffs</button>
         <button role="tab" id="tab-mobile-rank" onclick="switchTab('rank')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5"></path></svg>Rank lookup</button>
-        <button role="tab" id="tab-mobile-college" onclick="switchTab('college')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Colleges</button>
         <button role="tab" id="tab-mobile-compare" onclick="switchTab('compare')" class="tab-btn-m flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>Compare</button>
     </nav>
     <footer class="max-w-7xl mx-auto px-4 py-8 text-center border-t border-slate-200 mt-12">
