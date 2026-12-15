@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
-    <meta name="description" content="Search 2,20,000+ NEET UG, NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2021 to 2026.">
+    <meta name="description" content="Search 2,24,000+ NEET UG, NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2021 to 2026.">
     <meta name="robots" content="index, follow">
     <link rel="sitemap" type="application/xml" href="./sitemap.xml">
     <meta name="theme-color" content="#0f172a">
@@ -139,7 +139,7 @@
                         <div class="hidden sm:flex flex-wrap gap-2 mt-3 text-[11px] font-semibold">
                             <span class="bg-slate-900/80 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                                <span id="recordsCount">2,20,000+</span> Verified Records
+                                <span id="recordsCount">2,24,000+</span> Verified Records
                             </span>
                             <span class="bg-slate-900/80 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full">
                                 NEET PG + INI-CET
@@ -217,7 +217,7 @@
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
                         <span id="collegeToggleLabel">Search a college</span>
                     </button>
-                    <input type="number" aria-label="Your NEET PG or INI-CET rank — highlights colleges within your rank range" id="rankInput" placeholder="🎯 Your rank, e.g. 2000" min="1" max="250000" step="1" inputmode="numeric"
+                    <input type="number" aria-label="Your NEET PG or INI-CET rank — highlights colleges within your rank range" id="rankInput" placeholder="🎯 Type a rank to see what it gets you" min="1" max="250000" step="1" inputmode="numeric"
                            class="w-full p-2 border-2 border-indigo-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-slate-900 font-semibold text-base bg-indigo-50/40">
                 </div>
             </div>
@@ -1755,6 +1755,9 @@ function normalizeCourseName(raw) {
             { pattern: /^JM$|JAIN MINORITY/i, standard: 'Jain Minority Quota' },
             { pattern: /^MM$|MUSLIM MINORITY/i, standard: 'Muslim Minority Quota' },
             { pattern: /^NR$|NON-?\s*RESIDENT/i, standard: 'Non-Resident Indian (NRI) Quota' },
+            // Deemed university seats are their own quota; check them before the
+            // paid-seat rule, which would otherwise swallow them.
+            { pattern: /DEEMED/i, standard: 'Deemed / Paid Seats Quota' },
             { pattern: /^PS$|MANAGE\s*MENT|PAI\s*D\s*SEAT/i, standard: 'Management / Paid Seats Quota' },
             { pattern: /SELF-?\s*FINANCE/i, standard: 'Management / Paid Seats Quota' },
             // "AD" is the label NEET PG 2024 Round 3 used for the same DNB seats that
