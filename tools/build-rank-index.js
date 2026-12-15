@@ -84,12 +84,17 @@ const shortName = (s) => {
     ? `${p[0]}, ${second}` : p[0];
 };
 const UG = [
-  ['Round 1', '/scratch/work/ug_partial.json', 'Round 1'],
-  ['Round 2', '/scratch/work/ug_r2.json', null],
-  ['Round 3', '/scratch/work/ug_r3.json', null],
-  ['Stray Round', '/scratch/work/ug_partial.json', 'Stray Round'],
+  ['2026', 'Round 1', '/scratch/work/ug_partial.json', 'Round 1'],
+  ['2026', 'Round 2', '/scratch/work/ug_r2.json', null],
+  ['2026', 'Round 3', '/scratch/work/ug_r3.json', null],
+  ['2026', 'Stray Round', '/scratch/work/ug_partial.json', 'Stray Round'],
+  ['2025', 'Round 1', '/scratch/work/ug2025_single.json', 'Round 1'],
+  ['2025', 'Round 2', '/scratch/work/ug2025_r2.json', null],
+  ['2025', 'Round 3', '/scratch/work/ug2025_r3.json', null],
+  ['2025', 'Stray Round', '/scratch/work/ug2025_single.json', 'Stray Round'],
+  ['2025', 'Special Stray Round', '/scratch/work/ug2025_single.json', 'Special Stray Round'],
 ];
-for (const [label, file, sub] of UG) {
+for (const [year, label, file, sub] of UG) {
   if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   const rows = (sub ? raw[sub] : raw).filter(r => r.Rank).map(r => [
@@ -100,9 +105,9 @@ for (const [label, file, sub] of UG) {
     put(k0, cats, N.normalizeCategory(r.AllotedCategory || 'Unspecified')),
   ]);
   rows.sort((a, b) => a[0] - b[0]);
-  rounds.push({ exam: 'NEET UG', year: '2026', round: label, rows });
+  rounds.push({ exam: 'NEET UG', year, round: label, rows });
   total += rows.length;
-  console.log(`${label}: ${rows.length} ranks`);
+  console.log(`${year} ${label}: ${rows.length} ranks`);
 }
 
 fs.writeFileSync(path.join(ROOT, 'rank_index.json'),
