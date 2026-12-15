@@ -109,6 +109,19 @@ const cleanQuota = (q) => {
 };
 
 // NEET UG: the parsed allotments, shortened the same way the data files were.
+// A whole table row used to land in the college field on the cumulative files
+// ('3746 4790 - - - - All India GOVT. MEDICAL COLLEGE, NAGPUR'). Keep only the
+// college part.
+const QUOTA_PREFIX = /^(All India|Open Seat Quota|Deemed\/Paid Seats Quota|Delhi University Quota|IP University Quota|Employees State Insurance Scheme\(\s*ES\s*I\s*\)|Employees State Insurance Scheme\(ESI\)|Non-Resident Indian|Aligarh Muslim University \(AMU\) Quota|Banaras Hindu University \(BHU\) Quota|Jamia Internal Quota|Muslim Minority Quota|Jain Minority Quota|Foreign Country Quota|Armed Forces Medical Services \(AFMS\)|B\.Sc Nursing All India|B\.Sc Nursing Delhi NCR)\s+/i;
+function repairCollege(n) {
+  let t = String(n || '');
+  if (/-\s*-\s*-/.test(t)) t = t.split(/-\s*-\s*-+\s*/).pop();
+  t = t.replace(/^\s*in\s+\d+(?:st|nd|rd|th)\s+Round\s+/i, '');
+  t = t.replace(/^\s*\d{1,7}\s+\d{1,7}\s+/, '').replace(/^\s*\d{1,7}\s+/, '');
+  for (let i = 0; i < 3; i++) { const n2 = t.replace(QUOTA_PREFIX, ''); if (n2 === t) break; t = n2; }
+  return t.replace(/^[\s-]+|[\s-]+$/g, '');
+}
+
 const shortName = (s) => {
   const p = String(s).split(',').map(x => x.trim()).filter(Boolean);
   if (!p.length) return String(s).trim();
@@ -153,7 +166,7 @@ for (const [year, label, file, sub] of UG) {
     .filter(r => r.Rank && String(r.Institute || '').trim())   // a row with no college cannot be looked up
     .map(r => [
     r.Rank,
-    put(i0, inst, N.getCanonicalCollegeIdentity(shortName(r.Institute))),
+    put(i0, inst, N.getCanonicalCollegeIdentity(shortName(repairCollege(r.Institute)))),
     put(c0, crs, N.normalizeCourseName(r.Course)),
     put(q0, qts, N.normalizeQuotaName(cleanQuota(r.Quota))),
     put(k0, cats, cleanCategory(N.normalizeCategory(r.AllotedCategory || 'Unspecified'))),
@@ -162,6 +175,28 @@ for (const [year, label, file, sub] of UG) {
   rounds.push({ exam: 'NEET UG', year, round: label, rows });
   total += rows.length;
   console.log(`${year} ${label}: ${rows.length} ranks`);
+}
+
+// Keep only colleges that exist in the cutoff data, or a rank would resolve to a
+// college the app cannot show.
+const knownInstitutes = new Set(index.institutes);
+let pruned = 0;
+for (const r of rounds) {
+  const before = r.rows.length;
+  r.rows = r.rows.filter(row => knownInstitutes.has(inst[row[1]]));
+  pruned += before - r.rows.length;
+}
+if (pruned) console.log(`rows pruned for unknown colleges: ${pruned}`);
+
+// Renumber so the institute table holds only colleges that are actually used.
+{
+  const used = new Map();
+  const kept = [];
+  for (const r of rounds) for (const row of r.rows) {
+    if (!used.has(row[1])) { used.set(row[1], kept.length); kept.push(inst[row[1]]); }
+    row[1] = used.get(row[1]);
+  }
+  inst.length = 0; inst.push(...kept);
 }
 
 fs.writeFileSync(path.join(ROOT, 'rank_index.json'),
