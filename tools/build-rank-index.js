@@ -119,6 +119,10 @@ const UG = [
   ['2023', 'Round 3', '/scratch/work/ug2023_r3.json', null],
   ['2023', 'Stray Round', '/scratch/work/ug2023_single.json', 'Stray Round'],
   ['2023', 'Special Stray Round', '/scratch/work/ug2023_single.json', 'Special Stray Round'],
+  ['2021', 'Round 1', '/scratch/work/ug2021_single.json', 'Round 1'],
+  ['2021', 'Round 2', '/scratch/work/ug2021_r2.json', null],
+  ['2021', 'Mop-up Round', '/scratch/work/ug2021_single.json', 'Mop-up Round'],
+  ['2021', 'Stray Round', '/scratch/work/ug2021_single.json', 'Stray Round'],
 ];
 for (const [year, label, file, sub] of UG) {
   if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
