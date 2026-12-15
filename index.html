@@ -153,8 +153,13 @@
                         Install app
                     </button>
 
+                    <button id="subBtn" onclick="triggerRazorpayPayment()" aria-label="Get 6 months of full access for 20 rupees"
+                            class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
+                        <span class="sm:hidden">Unlock ₹20</span><span class="hidden sm:inline">Get 6-month access</span>
+                    </button>
+
                     <button id="login-btn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
-                        Login / Sign Up
+                        <span class="sm:hidden">Login</span><span class="hidden sm:inline">Login / Sign Up</span>
                     </button>
                     
                     <div id="user-info" class="hidden items-center justify-end gap-2 sm:gap-3">
@@ -785,11 +790,10 @@
                 </div>
 
                 <div id="cmpPaywall" class="hidden mt-6 text-center bg-gradient-to-b from-indigo-50 to-white p-8 rounded-2xl border border-indigo-100">
-                    <div class="text-3xl mb-2">☕</div>
-                    <h4 class="font-extrabold text-xl text-slate-900 mb-2">Unlock Full Year-over-Year Comparison</h4>
+                    <h4 class="font-extrabold text-xl text-slate-900 mb-2">Unlock the full comparison</h4>
                     <p class="text-sm text-slate-600 mb-4 max-w-md mx-auto">Free: search, filters, sort and the first 50 rows of any list. ₹20 once: the full list for 6 months. No subscription, no auto-renew.</p>
-                    <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow-md">
-                        ☕ Unlock Comparison for ₹20
+                    <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm shadow-md">
+                        Unlock full access — ₹20
                     </button>
                 </div>
             </div>
@@ -974,9 +978,19 @@
         window.clearRecentSearches = clearRecentSearches;
 
         // ========== AUTH ==========
+        // The unlock button in the header, so nobody has to scroll to find it.
+        function updateSubButton() {
+            const btn = document.getElementById('subBtn');
+            if (!btn) return;
+            const show = !window.userHasPaid;
+            btn.classList.toggle('hidden', !show);
+        }
+        window.updateSubButton = updateSubButton;
+
         async function checkUserSession() {
             if (!supabaseClient) return;
             const { data: { session } } = await supabaseClient.auth.getSession();
+            updateSubButton();
             if (session) {
                 document.getElementById('login-btn').classList.add('hidden');
                 document.getElementById('user-info').classList.remove('hidden');
@@ -1000,6 +1014,7 @@
                     const expiry = new Date(data.paid_until);
                     if (expiry > new Date()) {
                         window.userHasPaid = true;
+                        updateSubButton();
                         proBadge.classList.remove('hidden');
                         proBadge.classList.add('flex');
                         validTill.innerText = `Valid till: ${expiry.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'})}`;
@@ -1118,6 +1133,7 @@
                         } else {
                             alert("🎉 Payment Successful! Full portal access unlocked for 6 months.");
                             window.userHasPaid = true;
+                            updateSubButton();
                             document.getElementById('pro-badge').classList.remove('hidden');
                             document.getElementById('pro-badge').classList.add('flex');
                             filterAndRender();
@@ -2911,20 +2927,20 @@ function normalizeCourseName(raw) {
                             <div class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-indigo-100 space-y-4">
                                 <div>
                                     <span class="inline-block bg-indigo-100 text-indigo-800 text-[11px] font-bold px-3 py-1 rounded-full border border-indigo-200">
-                                        less than ₹0.12/ Day • Valid for 6 months.
+                                        ₹20 one-time · 6 months of access
                                     </span>
                                 </div>
-                                <div class="text-3xl">☕</div>
-                                <h4 class="font-extrabold text-xl sm:text-2xl text-slate-900">Get Subscription for ₹20 only ☕</h4>
+                                <h4 class="font-extrabold text-xl sm:text-2xl text-slate-900">Unlock the full list</h4>
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    Sorting through ${(dataIndex.total_rows || 173000).toLocaleString('en-IN')}+ allotment PDF rows took dozens of late-night chais. Treat us to one canteen chai (₹20) to unlock all remaining ${hidden.toLocaleString()} cutoffs for 6 months!
+                                    You are seeing the first ${freePreviewCount} of ${totalMatches.toLocaleString()} results.
+                                    A one-time ₹20 opens every row — all ${hidden.toLocaleString()} hidden cutoffs — for 6 months.
                                 </p>
                                 <div class="pt-2">
-                                    <button onclick="triggerRazorpayPayment()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3.5 rounded-xl text-sm shadow-md active:scale-95 flex items-center justify-center gap-2 mx-auto">
-                                        ☕ Get subscription & Save 50+ Hours for ₹20 only.
+                                    <button onclick="triggerRazorpayPayment()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow-md active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                                        Unlock full access — ₹20
                                     </button>
                                 </div>
-                                <span class="text-[10px] text-slate-400 block">One-time payment via UPI / QR / Cards • Instant 6-Month Access</span>
+                                <span class="text-[10px] text-slate-400 block">One-time payment · UPI, cards or netbanking · No subscription, no auto-renew</span>
                             </div>
                         </td>
                     </tr>`;
@@ -2966,11 +2982,10 @@ function normalizeCourseName(raw) {
                     const hiddenCards = totalMatches - freePreviewCount;
                     cards += `
                         <div class="p-5 bg-slate-50 text-center">
-                            <div class="text-2xl mb-1">☕</div>
                             <h4 class="font-extrabold text-lg text-slate-900 mb-1">Unlock all ${totalMatches.toLocaleString()} cutoffs</h4>
-                            <p class="text-xs text-slate-600 mb-3">${hiddenCards.toLocaleString()} more results are hidden. ₹20 for 6 months.</p>
-                            <button onclick="triggerRazorpayPayment()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 py-3 rounded-xl text-sm shadow-md active:scale-95">
-                                ☕ Get subscription for ₹20
+                            <p class="text-xs text-slate-600 mb-3">${hiddenCards.toLocaleString()} more results are hidden. ₹20 once, for 6 months of full access.</p>
+                            <button onclick="triggerRazorpayPayment()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm shadow-md active:scale-95">
+                                Unlock full access — ₹20
                             </button>
                         </div>`;
                 }
@@ -3227,7 +3242,7 @@ function normalizeCourseName(raw) {
                     ${limit < rows.length ? `
                         <div class="p-5 bg-slate-50 text-center border-t border-slate-200">
                             <p class="text-xs text-slate-600 mb-3">${(rows.length - limit).toLocaleString()} more rows for this college are locked.</p>
-                            <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md">☕ Unlock for ₹20</button>
+                            <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md">Unlock full access — ₹20</button>
                         </div>` : ''}
                 </div>`;
         }
@@ -3543,6 +3558,9 @@ function normalizeCourseName(raw) {
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Show the unlock button straight away - it must not depend on the
+            // auth library loading, or a blocked CDN would hide it forever.
+            updateSubButton();
             checkUserSession();
             renderRecentSearches();
 
