@@ -1127,6 +1127,7 @@
                 try { order = JSON.parse(rawText); } catch (e) { order = null; }
             } catch (e) {
                 setStatus('Could not reach the payment server. Check your connection and try again.');
+                alert('Could not reach the payment server.\n\nURL: ' + fnUrl + '\nError: ' + (e && e.message ? e.message : e));
                 return;
             }
             if (!res.ok || !order || !order.ok) {
@@ -1140,6 +1141,9 @@
                 else if (order && order.reason) why = order.reason;
                 else why = 'HTTP ' + res.status;
                 setStatus('Payment could not start: ' + why + '.');
+                alert('Payment could not start.\n\n' + why +
+                      '\n\nHTTP ' + res.status +
+                      '\n' + (rawText ? rawText.slice(0, 300) : '(empty response)'));
                 return;
             }
 
@@ -1196,6 +1200,24 @@
             });
             rzp.open();
         }
+
+        // Temporary: tells us exactly what the payment function answers.
+        window.testPaymentFunction = async function () {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) { alert('Not signed in — log in first.'); return; }
+            const url = SUPABASE_URL + '/functions/v1/verify-payment';
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { Authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'create_order' })
+                });
+                const text = await res.text();
+                alert('HTTP ' + res.status + '\n\n' + text.slice(0, 400));
+            } catch (e) {
+                alert('Network error\n\n' + (e && e.message ? e.message : e));
+            }
+        };
 
         // ========== MODALS ==========
         window.openLoginModal = () => {
