@@ -1,0 +1,14 @@
+# Read by Supabase's GitHub integration on every push to the production branch.
+#
+# Only functions listed here are deployed - a functions folder on its own is
+# ignored, which is why the first connection did nothing.
+#
+# verify_jwt = false is deliberate: the function authenticates the caller itself
+# with supabase.auth.getUser(), and the gateway check rejects the project's newer
+# signing keys with a 401 before the code ever runs.
+
+project_id = "udwlruggphsrauusyauc"
+
+[functions.verify-payment]
+enabled = true
+verify_jwt = false
