@@ -26,7 +26,7 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/abvims-dr-rml-hospital-new-delhi-abvims-rml-110001.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-nagpur-gmcn.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/lady-hardinge-medical-college-new-delhi-lhmc-110001.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-d-y-patil-medical-college-navi-mumbai-dpmcnm.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-d-y-patil-medical-college-navi-mumbai-pmcnm.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/gandhi-medical-college-bhopal-gmcb.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/institute-of-medical-sciences-and-sum-hospital-bhubaneswar-i.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/bangalore-medical-college-research-institute-bmcri-560002.html</loc><changefreq>weekly</changefreq></url>
@@ -61,7 +61,6 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/gandhi-medical-college-secunderabad-gmcs.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/pandit-bhagwat-dayal-sharma-post-graduate-institute-of-medic.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/patna-medical-college-patna-pmcp.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-sampurnanand-medical-college-snmc-jodhpur-smcj.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/m-p-shah-government-medical-college-gujarat-sgmcg.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/srm-medical-college-hospital-and-research-centre-srm-institu.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/gauhati-medical-college-guwahati-gmcg.html</loc><changefreq>weekly</changefreq></url>
@@ -85,6 +84,7 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/darbhanga-medical-college-lehriasarai-dmcl.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/sri-siddhartha-medical-college-tumkur-ssmct.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/guntur-medical-college-guntur-gmcg.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-sampurnanand-medical-college-snmc-jodhpur-dsmcj.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-bhubaneswar-ab.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-nagpur-an.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/mgm-medical-college-navi-mumbai-mmcnm.html</loc><changefreq>weekly</changefreq></url>
@@ -101,15 +101,15 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/mahatma-gandhi-missions-medical-college-aurangabad-mgmmca.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/moti-lal-nehru-medical-college-uttar-pradesh-mlnmcup.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-amritsar-gmca.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/indira-gandhi-governmentmedical-college-nagpur-maharashtra-i.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/indira-gandhi-government-medical-college-nagpur-maharashtra.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-bhavnagar-gmcb.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/bharati-vidyapeeth-deemed-to-be-university-medical-college-a.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/calcutta-national-medical-college-kolkata-cnmck.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/goa-medical-college-panaji-gmcp.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-kozhikode-kerala-gmckk.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/siddhartha-medical-college-vijayawada-smcv.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-cuddalore-district-gmccd.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/indira-gandhi-medical-college-shimla-himachal-pradesh-igmcsh.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/shyam-shah-medical-college-rewa-ssmcr.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/maharaja-krushna-chandra-gajapati-medical-college-brahmapur.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/pt-jawahar-lal-nehru-memorial-medical-college-raipur-pjlnmmc.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-mangalagiri-am.html</loc><changefreq>weekly</changefreq></url>
@@ -127,11 +127,11 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-bathinda-ab.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-shankarrao-chavan-government-medical-college-nanded-dscgm.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-d-y-patil-medical-college-kolhapur-dpmck.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/shyam-shah-medical-college-madhya-pradesh-ssmcmp.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/vinayaka-missions-medical-college-and-hospital-karaikal-vmmc.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/thanjavur-medical-college-thanjavur-tmct.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/ipgme-r-and-sskm-hospital-kolkata-244-ishk.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/silchar-medical-college-silchar-smcs.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-rajendra-prasad-government-medical-college-tanda-drpgmct.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/a-c-s-medical-college-and-hospital-tamil-nadu-amchtn.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/nalanda-medical-college-patna-nmcp.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/lala-lajpat-rai-memorial-medical-college-meerut-llrmmcm.html</loc><changefreq>weekly</changefreq></url>
@@ -143,9 +143,9 @@
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-kalyani-ak.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/agartala-government-medical-college-agartala-agmca.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-and-hospital-chandigarh-gmchc.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-kozhikode-government-medical-coll.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/government-medical-college-anantapuramu-gmca.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-vaishampayan-memorial-medical-college-solapur-dvmmcs.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-rajendra-prasad-government-medical-college-tanda-drpgmct.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://medmania.github.io/medicocutoff/colleges/dr-vaishampayan-memorial-medical-college-solapur-vmmcs.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/bankura-sammilani-medical-college-bankura-bsmcb.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/aiims-guwahati-ag.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://medmania.github.io/medicocutoff/colleges/baba-raghav-das-medical-college-gorakhpur-brdmcg.html</loc><changefreq>weekly</changefreq></url>

@@ -157,6 +157,21 @@ if (fs.existsSync(mergesPath)) {
     const dest = toCanonical.get(name);
     if (dest && dest !== name) { collegeMap[key] = dest; applied++; }
   }
+  // Merge targets are written by hand and can carry the same PDF artefacts as
+  // the raw names, so they are tidied like everything else.
+  const tidy = (n) => String(n)
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ' ')
+    .replace(/[<>]/g, ' ')
+    .replace(/\bDr\.\./gi, 'Dr.')
+    .replace(/\bGovernment\./gi, 'Government')
+    .replace(/([a-z])(MEDICAL|DENTAL)\b/g, '$1 $2')
+    .replace(/\(\s*A UNIT OF[^)]*\)/gi, '')
+    .replace(/\s*,\s*/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  for (const m of approved) { m.from = tidy(m.from); m.to = tidy(m.to); }
+  for (const [k, v] of Object.entries(collegeMap)) collegeMap[k] = tidy(v);
+
   for (const m of approved) canonicalNames.delete(m.from);
   for (const name of Object.values(collegeMap)) canonicalNames.add(name);
   console.log(`  approved merges: ${approved.length} (${applied} spellings remapped)`);

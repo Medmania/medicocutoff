@@ -1335,6 +1335,21 @@
             { pattern: /SETH G\.?S|KEM HOSPITAL/i, cleanName: 'Seth GS Medical College & KEM Hospital, Mumbai [KEM] (400012)' }
         ];
 
+        // One place for the PDF artefacts that survive into display names.
+        function tidyCollegeName(name) {
+            if (!name) return name;
+            return String(name)
+                .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ' ')
+                .replace(/[<>]/g, ' ')
+                .replace(/\bDr\.\./gi, 'Dr.')
+                .replace(/\bGovernment\./gi, 'Government')
+                .replace(/([a-z])(MEDICAL|DENTAL)\b/g, '$1 $2')
+                .replace(/\(\s*A UNIT OF[^)]*\)/gi, '')
+                .replace(/\s*,\s*/g, ', ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
         function getCanonicalCollegeIdentity(rawName) {
             if (!rawName) return "N/A";
 
@@ -1347,7 +1362,7 @@
                 .replace(/^Puducherry\s+UT\s+Domicile\s+/i, '');
 
             const mapped = COLLEGE_MAP[normCollegeKey(stripped)];
-            if (mapped) return mapped;
+            if (mapped) return tidyCollegeName(mapped);
             const str = stripped.toUpperCase().trim();
 
             // Separate institutions the PG-era patterns used to swallow: nursing
@@ -1358,7 +1373,7 @@
 
             if (!isDistinct) for (const col of CANONICAL_COLLEGES) {
                 if (col.pattern.test(str)) {
-                    if (!col.cityPattern || col.cityPattern.test(str)) return col.cleanName;
+                    if (!col.cityPattern || col.cityPattern.test(str)) return tidyCollegeName(col.cleanName);
                 }
             }
 
@@ -1369,6 +1384,16 @@
             const pinCode = pinMatch ? pinMatch[0] : null;
 
             let clean = str
+                // Emails sit where the city should be in some MCC rows
+                // ('BOLPUR SUB DIVISION HOSPITAL, BOLPURSDHOSPITAL@YAHOO.COM').
+                .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ' ')
+                .replace(/[<>]/g, ' ')
+                // 'Dr..' and 'Government.' come from an automated find-and-replace.
+                .replace(/\bDr\.\./gi, 'Dr.')
+                .replace(/\bGovernment\./gi, 'Government')
+                .replace(/([a-z])(MEDICAL|DENTAL)\b/g, '$1 $2')
+                // '(A UNIT OF ... PVT LTD)' is ownership, not identity.
+                .replace(/\(\s*A UNIT OF[^)]*\)/gi, '')
                 .replace(/\b\d{6}\b/g, '')
                 .replace(/([A-Z0-9])-\s+(?=[A-Z0-9])/gi, '$1-')
                 // Address tails only. DIST/DISTRICT used to be in this list, which
@@ -1390,7 +1415,10 @@
             const isGeneric = /^(DISTRICT|AREA|GENERAL|CIVIL|TALUK|TALUKA|CITY|SUB\s*DIVISIONAL|COMMUNITY\s*HEALTH|PRIMARY\s*HEALTH|CHC|PHC|GOVT\.?|GOVERNMENT)?\s*HOSPITAL\b/i.test(coreName);
 
             coreName = coreName
-                .replace(/\bDR\.?\b/gi, 'Dr.')
+                // 'Dr..' leaves a second dot behind if the pattern only allows one
+                .replace(/\bDR\.+/gi, 'Dr.')
+                .replace(/\bGOVERNMENT\.+/gi, 'Government')
+                .replace(/([A-Z])(MEDICAL|DENTAL)\b/g, '$1 $2')
                 .replace(/\bGOVT\.?\b/gi, 'Government')
                 .replace(/\bMED\b/gi, 'Medical')
                 .replace(/\bCOLL?\b/gi, 'College')
