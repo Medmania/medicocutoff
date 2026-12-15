@@ -21,6 +21,23 @@ const ACCESS_MONTHS = 6;
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
+// btoa() throws on anything outside Latin-1, and a secret pasted from a phone
+// keyboard can carry a curly quote or a non-breaking space. Encode the bytes
+// properly and drop anything that is not printable ASCII.
+function basicAuth(id: string, secret: string): string {
+  const bytes = new TextEncoder().encode(`${id}:${secret}`);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return "Basic " + btoa(binary);
+}
+
+function asciiOnly(v: string | undefined): string | undefined {
+  if (!v) return v;
+  const cleaned = v.replace(/[^\x20-\x7E]/g, "").trim();
+  if (cleaned !== v.trim()) console.warn("secret contained non-ASCII characters; stripped");
+  return cleaned;
+}
+
 async function hmacHex(secret: string, message: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -69,8 +86,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, reason: "method not allowed" }, 405);
 
-  const keyId = Deno.env.get("RAZORPAY_KEY_ID");
-  const keySecret = Deno.env.get("RAZORPAY_KEY_SECRET");
+  const keyId = asciiOnly(Deno.env.get("RAZORPAY_KEY_ID"));
+  const keySecret = asciiOnly(Deno.env.get("RAZORPAY_KEY_SECRET"));
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
 
   // Projects on the newer key system expose the keys as JSON dictionaries
@@ -127,7 +144,7 @@ Deno.serve(async (req) => {
     if (!orderId) return json({ ok: true, ignored: "no order id" });
 
     const orderRes = await fetch(`https://api.razorpay.com/v1/orders/${orderId}`, {
-      headers: { Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
+      headers: { Authorization: basicAuth(keyId!, keySecret!) },
     });
     if (!orderRes.ok) return json({ ok: false, reason: "order lookup failed" }, 502);
     const order = await orderRes.json();
@@ -154,7 +171,7 @@ Deno.serve(async (req) => {
   if (body.action === "create_order") {
     const res = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
+      headers: { "Content-Type": "application/json", Authorization: basicAuth(keyId!, keySecret!) },
       body: JSON.stringify({
         amount: AMOUNT_PAISE, currency: "INR",
         receipt: `u_${user.id.slice(0, 8)}_${Date.now()}`,
@@ -181,7 +198,7 @@ Deno.serve(async (req) => {
     }
 
     const orderRes = await fetch(`https://api.razorpay.com/v1/orders/${razorpay_order_id}`, {
-      headers: { Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
+      headers: { Authorization: basicAuth(keyId!, keySecret!) },
     });
     if (!orderRes.ok) return json({ ok: false, reason: "order lookup failed" }, 502);
     const order = await orderRes.json();
