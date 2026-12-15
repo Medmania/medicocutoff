@@ -38,6 +38,32 @@ function asciiOnly(v: string | undefined): string | undefined {
   return cleaned;
 }
 
+// create_order had no limit: one signed-in user could create unlimited Razorpay
+// orders, and any site could drive the function with a stolen session token.
+const ORDER_WINDOW_SECONDS = 60;
+const MAX_ORDERS_PER_WINDOW = 3;
+
+// Returns true when this user has asked for too many orders in the window.
+// Fails open: a broken counter must never stop a genuine buyer from paying.
+async function tooManyOrders(admin: any, userId: string): Promise<boolean> {
+  const since = new Date(Date.now() - ORDER_WINDOW_SECONDS * 1000).toISOString();
+  const { count, error } = await admin
+    .from("order_attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("created_at", since);
+
+  if (error) {
+    console.error("rate limit check failed", error.message);
+    return false;
+  }
+  if ((count ?? 0) >= MAX_ORDERS_PER_WINDOW) return true;
+
+  const { error: insertError } = await admin.from("order_attempts").insert({ user_id: userId });
+  if (insertError) console.error("could not record order attempt", insertError.message);
+  return false;
+}
+
 async function hmacHex(secret: string, message: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -169,6 +195,11 @@ Deno.serve(async (req) => {
   }
 
   if (body.action === "create_order") {
+    if (await tooManyOrders(admin, user.id)) {
+      console.warn("create_order rate limited", { user: user.id });
+      return json({ ok: false, reason: "too many attempts, wait a minute and try again" }, 429);
+    }
+
     const res = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: basicAuth(keyId!, keySecret!) },
