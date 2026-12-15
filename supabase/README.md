@@ -30,8 +30,18 @@ by Supabase — do not set them yourself.
 If step 1 says "Payments are not available right now", the function is not
 deployed or the secrets are missing — the site fails closed on purpose.
 
-## Not built yet
+## Webhook (payments that finish with the tab closed)
 
-A Razorpay webhook (`payment.captured`) so a payment that completes with the
-tab closed still unlocks access. Needs a webhook secret from the Razorpay
-dashboard.
+Razorpay Dashboard -> Account & Settings -> Webhooks -> Add New Webhook:
+
+| Field | Value |
+|---|---|
+| Webhook URL | `https://udwlruggphsrauusyauc.supabase.co/functions/v1/verify-payment` |
+| Secret | generate one, keep it |
+| Active events | `payment.captured` |
+
+Then add it to Supabase -> Edge Functions -> Secrets as `RAZORPAY_WEBHOOK_SECRET`.
+The function verifies `X-Razorpay-Signature` over the raw body before granting.
+
+**JWT verification must be off** for the function, or both the webhook and the
+signed-in calls are rejected at the gateway with 401.
