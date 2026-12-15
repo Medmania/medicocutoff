@@ -1949,6 +1949,8 @@ function normalizeCourseName(raw) {
         // paid_until is in the future. Everything up to 2024 is still a plain
         // static file, so search engines and free users are unaffected.
         const GATED_FROM_YEAR = 2025;
+        // A year is labelled '2025' or '2025 (January)' in data_index.json,
+        // so the test reads the leading four digits, not the whole string.
         const gatedState = { needsAuth: false, needsPayment: false };
 
         async function fetchGatedCutoff(meta) {
@@ -1980,7 +1982,7 @@ function normalizeCourseName(raw) {
             const job = (async () => {
                 try {
                     let rows;
-                    if (Number(meta.year) >= GATED_FROM_YEAR) {
+                    if (parseInt(meta.year, 10) >= GATED_FROM_YEAR) {
                         rows = await fetchGatedCutoff(meta);
                     } else {
                         const res = await fetch('./' + meta.file);
