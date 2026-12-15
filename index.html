@@ -1109,38 +1109,69 @@
             // Razorpay is loaded on demand now, not in <head>.
             try { await ensureRazorpay(); }
             catch (err) { alert("Could not open the payment window. Check your connection and try again."); return; }
+            // The amount and the entitlement are decided server-side now: the
+            // browser can no longer write is_paid, and it cannot edit the price.
+            const fnUrl = SUPABASE_URL + '/functions/v1/verify-payment';
+            const authHeader = { Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' };
+
+            let order;
+            try {
+                const res = await fetch(fnUrl, { method: 'POST', headers: authHeader, body: JSON.stringify({ action: 'create_order' }) });
+                order = await res.json();
+            } catch (e) {
+                setStatus('Could not reach the payment server. Check your connection and try again.');
+                return;
+            }
+            if (!order || !order.ok) {
+                setStatus('Payments are not available right now. Please try again later.');
+                console.error('create_order failed', order);
+                return;
+            }
+
             const options = {
                 key: RAZORPAY_KEY_ID,
-                amount: 2000,
-                currency: "INR",
+                order_id: order.order_id,
+                amount: order.amount,
+                currency: order.currency || "INR",
                 name: "MedicoCutoff",
                 description: "6-months Full Access",
                 prefill: { email: session.user.email },
                 theme: { color: "#4f46e5" },
                 handler: async function (response) {
-                    if (response.razorpay_payment_id) {
-                        const paidUntil = new Date();
-                        paidUntil.setMonth(paidUntil.getMonth() + 6);
-                        const { error } = await supabaseClient.from('profiles').upsert({
-                            id: session.user.id,
-                            is_paid: true,
-                            razorpay_payment_id: response.razorpay_payment_id,
-                            paid_until: paidUntil.toISOString(),
-                            updated_at: new Date().toISOString()
-                        }, { onConflict: 'id' });
-                        if (error) {
-                            alert("Payment succeeded but update failed. ID: " + response.razorpay_payment_id);
-                        } else {
-                            alert("🎉 Payment Successful! Full portal access unlocked for 6 months.");
-                            window.userHasPaid = true;
-                            updateSubButton();
-                            document.getElementById('pro-badge').classList.remove('hidden');
-                            document.getElementById('pro-badge').classList.add('flex');
-                            filterAndRender();
-                            if (!document.getElementById('comparePanel').classList.contains('hidden') && lastCmpData) {
-                                runComparison();
-                            }
-                        }
+                    if (!response.razorpay_payment_id) return;
+                    setStatus('Confirming your payment…');
+                    let result = null;
+                    try {
+                        const res = await fetch(fnUrl, {
+                            method: 'POST', headers: authHeader,
+                            body: JSON.stringify({
+                                action: 'verify',
+                                razorpay_order_id: response.razorpay_order_id || order.order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        });
+                        result = await res.json();
+                    } catch (e) { result = null; }
+
+                    if (!result || !result.ok) {
+                        alert('We received your payment but could not confirm it automatically.\n\nPayment ID: ' +
+                              response.razorpay_payment_id + '\n\nSend this to us via the contact button and we will unlock your access.');
+                        return;
+                    }
+
+                    window.userHasPaid = true;
+                    updateSubButton();
+                    setStatus('Payment confirmed — full access unlocked for 6 months.');
+                    document.getElementById('pro-badge').classList.remove('hidden');
+                    document.getElementById('pro-badge').classList.add('flex');
+                    const validTill = document.getElementById('valid-till');
+                    if (validTill && result.paid_until) {
+                        validTill.innerText = 'Valid till: ' + new Date(result.paid_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                    }
+                    filterAndRender();
+                    if (!document.getElementById('comparePanel').classList.contains('hidden') && lastCmpData) {
+                        runComparison();
                     }
                 }
             };
