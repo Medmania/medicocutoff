@@ -1337,11 +1337,26 @@
 
         function getCanonicalCollegeIdentity(rawName) {
             if (!rawName) return "N/A";
-            const mapped = COLLEGE_MAP[normCollegeKey(rawName)];
-            if (mapped) return mapped;
-            const str = rawName.toUpperCase().trim();
 
-            for (const col of CANONICAL_COLLEGES) {
+            // MCC prefixes some institute cells with the quota name
+            // ("DU Quota Lady Hardinge Medical College"). The quota is not part
+            // of the college, and leaving it on created phantom duplicates.
+            const stripped = String(rawName).trim()
+                .replace(/^(DU|IP|Jamia)\s+Quota\s+/i, '')
+                .replace(/^Internal\s*-?\s*Puducherry\s+UT\s+Domicile\s+/i, '')
+                .replace(/^Puducherry\s+UT\s+Domicile\s+/i, '');
+
+            const mapped = COLLEGE_MAP[normCollegeKey(stripped)];
+            if (mapped) return mapped;
+            const str = stripped.toUpperCase().trim();
+
+            // Separate institutions the PG-era patterns used to swallow: nursing
+            // colleges sit beside the medical college they serve, the dental
+            // institute is not the medical college, JIPMER Karaikal is not JIPMER
+            // Puducherry, and CAPFIMS is not AIIMS.
+            const isDistinct = /\b(NURSING|DENTAL|CAPFIMS|CENTRAL ARMED POLICE|KARAIKAL)\b/.test(str);
+
+            if (!isDistinct) for (const col of CANONICAL_COLLEGES) {
                 if (col.pattern.test(str)) {
                     if (!col.cityPattern || col.cityPattern.test(str)) return col.cleanName;
                 }
