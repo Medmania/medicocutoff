@@ -3167,6 +3167,7 @@ function normalizeCourseName(raw) {
             }
 
             paintWorkspace();
+            ensureCollegeTabReady();
             // Show the guide only after real rows exist, otherwise it explains
             // a loading table.
             if (!window.__tourOffered) { window.__tourOffered = true; setTimeout(maybeStartTour, 900); }
@@ -3342,6 +3343,7 @@ function normalizeCourseName(raw) {
             return partial.length === 1 ? partial[0] : null;
         }
 
+        // Called on load now that college search lives on the Cutoffs tab.
         function ensureCollegeTabReady() {
             const input = document.getElementById('collegeSearch');
             if (!input || collegeTabWired) return;
