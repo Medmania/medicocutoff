@@ -1112,7 +1112,13 @@
             // The amount and the entitlement are decided server-side now: the
             // browser can no longer write is_paid, and it cannot edit the price.
             const fnUrl = SUPABASE_URL + '/functions/v1/verify-payment';
-            const authHeader = { Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' };
+            // Supabase's gateway wants the apikey header as well as the user's
+            // token, whether or not JWT verification is on for the function.
+            const authHeader = {
+                Authorization: 'Bearer ' + session.access_token,
+                apikey: SUPABASE_ANON_KEY,
+                'Content-Type': 'application/json'
+            };
 
             let order;
             try {
