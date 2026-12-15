@@ -71,14 +71,33 @@ Deno.serve(async (req) => {
 
   const keyId = Deno.env.get("RAZORPAY_KEY_ID");
   const keySecret = Deno.env.get("RAZORPAY_KEY_SECRET");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  if (!keyId || !keySecret || !serviceKey || !supabaseUrl) {
-    console.error("missing environment secrets", { keyId: !!keyId, keySecret: !!keySecret, serviceKey: !!serviceKey, supabaseUrl: !!supabaseUrl });
-    return json({ ok: false, reason: "server not configured" }, 500);
+
+  // Projects on the newer key system expose the keys as JSON dictionaries
+  // (SUPABASE_SECRET_KEYS / SUPABASE_PUBLISHABLE_KEYS) and leave the legacy
+  // single-key variables unset - which made every call return 500.
+  function jsonKey(name: string): string | undefined {
+    try {
+      const raw = Deno.env.get(name);
+      if (!raw) return undefined;
+      const parsed = JSON.parse(raw);
+      return parsed.default ?? Object.values(parsed)[0] as string;
+    } catch { return undefined; }
+  }
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || jsonKey("SUPABASE_SECRET_KEYS");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || jsonKey("SUPABASE_PUBLISHABLE_KEYS");
+
+  const missing = Object.entries({
+    RAZORPAY_KEY_ID: keyId, RAZORPAY_KEY_SECRET: keySecret,
+    SUPABASE_URL: supabaseUrl, service_key: serviceKey, anon_key: anonKey,
+  }).filter(([, v]) => !v).map(([k]) => k);
+
+  if (missing.length) {
+    console.error("missing environment secrets: " + missing.join(", "));
+    return json({ ok: false, reason: "server not configured: " + missing.join(", ") }, 500);
   }
 
-  const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+  const admin = createClient(supabaseUrl!, serviceKey!, { auth: { persistSession: false } });
   const rawBody = await req.text();
   let body: Record<string, any> = {};
   try { body = JSON.parse(rawBody); } catch { body = {}; }
@@ -124,7 +143,7 @@ Deno.serve(async (req) => {
 
   // ------------------------------------------------------------ signed-in calls
   const authHeader = req.headers.get("Authorization") ?? "";
-  const userClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+  const userClient = createClient(supabaseUrl!, anonKey!,
     { global: { headers: { Authorization: authHeader } } });
   const { data: { user }, error: userError } = await userClient.auth.getUser();
   if (userError || !user) {
