@@ -29,6 +29,24 @@ const PG = [
  ['INI-CET','2024 (January)','Round 1','inicet0_03f58f381c'],['INI-CET','2024 (January)','Round 2','inicet0_64a47f59e2'],
 ];
 
+// 2021/2022 write categories as GN/OB/BC and sometimes leave a fragment in the
+// cell; anything unrecognised becomes Unspecified so the filter stays sane.
+const CAT_MAP = { GN:'Open', GE:'Open', UR:'Open', 'OPEN':'Open', OB:'OBC', BC:'OBC', SC:'SC', ST:'ST', EW:'EWS', EWS:'EWS' };
+const KNOWN_CATS = new Set(['Open','OBC','SC','ST','EWS','Open PwD','OBC PwD','SC PwD','ST PwD','EWS PwD',
+  'Unspecified','Institutional Preference (IP)','Institute Quota (INST)','Other']);
+const cleanCategory = (c) => {
+  const t = String(c || '').trim();
+  const up = t.toUpperCase();
+  if (CAT_MAP[up]) return CAT_MAP[up];
+  if (KNOWN_CATS.has(t)) return t;
+  if (up.startsWith('OPEN') || up.includes('GENERAL')) return 'Open';
+  if (up.includes('OBC')) return 'OBC';
+  if (up === 'SC' || up.startsWith('SC ')) return 'SC';
+  if (up === 'ST' || up.startsWith('ST ')) return 'ST';
+  if (up.includes('EWS')) return 'EWS';
+  return 'Unspecified';
+};
+
 const inst = [], crs = [], qts = [], cats = [];
 const i0 = new Map(), c0 = new Map(), q0 = new Map(), k0 = new Map();
 const put = (d, arr, v) => { if (!d.has(v)) { d.set(v, arr.length); arr.push(v); } return d.get(v); };
@@ -42,7 +60,7 @@ for (const [exam, year, round, key] of PG) {
     r[0], put(i0, inst, N.getCanonicalCollegeIdentity(r[1])),
     put(c0, crs, N.normalizeCourseName(r[2])),
     put(q0, qts, N.normalizeQuotaName(r[3])),
-    put(k0, cats, N.normalizeCategory(r[4])),
+    put(k0, cats, cleanCategory(N.normalizeCategory(r[4]))),
   ]);
   rows.sort((a, b) => a[0] - b[0]);
   rounds.push({ exam, year, round, rows });
@@ -123,16 +141,22 @@ const UG = [
   ['2021', 'Round 2', '/scratch/work/ug2021_r2.json', null],
   ['2021', 'Mop-up Round', '/scratch/work/ug2021_single.json', 'Mop-up Round'],
   ['2021', 'Stray Round', '/scratch/work/ug2021_single.json', 'Stray Round'],
+  ['2022', 'Round 1', '/scratch/work/ug2022_single.json', 'Round 1'],
+  ['2022', 'Round 2', '/scratch/work/ug2022_r2.json', null],
+  ['2022', 'Mop-up Round', '/scratch/work/ug2022_single.json', 'Mop-up Round'],
+  ['2022', 'Stray Round', '/scratch/work/ug2022_single.json', 'Stray Round'],
 ];
 for (const [year, label, file, sub] of UG) {
   if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const rows = (sub ? raw[sub] : raw).filter(r => r.Rank).map(r => [
+  const rows = (sub ? raw[sub] : raw)
+    .filter(r => r.Rank && String(r.Institute || '').trim())   // a row with no college cannot be looked up
+    .map(r => [
     r.Rank,
     put(i0, inst, N.getCanonicalCollegeIdentity(shortName(r.Institute))),
     put(c0, crs, N.normalizeCourseName(r.Course)),
     put(q0, qts, N.normalizeQuotaName(cleanQuota(r.Quota))),
-    put(k0, cats, N.normalizeCategory(r.AllotedCategory || 'Unspecified')),
+    put(k0, cats, cleanCategory(N.normalizeCategory(r.AllotedCategory || 'Unspecified'))),
   ]);
   rows.sort((a, b) => a[0] - b[0]);
   rounds.push({ exam: 'NEET UG', year, round: label, rows });
