@@ -82,7 +82,7 @@ const QUOTA_MAP = {
   'Muslim': 'Muslim Minority Quota', 'Muslim Quota': 'Muslim Minority Quota',
   'Non-Resident Indian(AMU)': 'Non-Resident Indian (AMU)',
   'Non-Resident Indian(AMU)Quota': 'Non-Resident Indian (AMU)',
-  'B.Sc Nursing Delhi NCR CW  Quota': 'B.Sc Nursing Delhi NCR CW Quota',
+  'B.Sc Nursing Delhi NCR CW  Quota': 'B.Sc Nursing All India',
 };
 const cleanQuota = (q) => {
   const t = String(q || '').trim();
@@ -96,8 +96,6 @@ const cleanQuota = (q) => {
   if (u.includes('DELHI UNIVERSIT') || u.startsWith('DU ')) return 'Delhi University (DU) Quota';
   if (u.includes('IP UNIVERSIT')) return 'IP University (IPU) Quota';
   if (u.includes('NON-RESIDENT') || u.includes('NRI')) return 'Non-Resident Indian (NRI) Quota';
-  if (u.includes('AMU') && u.includes('SELF')) return 'AMU Self-Finance Quota';
-  if (u.includes('DELHI NCR') && u.includes('NURSING') && u.includes('CW')) return 'B.Sc Nursing Delhi NCR CW Quota';
   if (u.includes('ALIGARH') || u.includes('AMU')) return 'Aligarh Muslim University (AMU) Quota';
   if (u.includes('BANARAS') || u.startsWith('BHU')) return 'Banaras Hindu University (BHU) Quota';
   if (u.includes('JAMIA')) return 'Jamia Internal Quota';
