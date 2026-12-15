@@ -24,9 +24,17 @@ const years = index.years.map(y => parseInt(String(y).slice(0, 4), 10)).filter(n
 const firstYear = Math.min(...years);
 const lastYear = Math.max(...years);
 
-const DESCRIPTION = `Search ${count} NEET PG and INI-CET allotment rows by rank, college, course, quota and category. ` +
+// Read in the order a student meets them, not alphabetically.
+const ORDER = ['NEET UG', 'NEET PG', 'INI-CET'];
+const exams = ORDER.filter(e => (index.exams || []).includes(e))
+  .concat((index.exams || []).filter(e => !ORDER.includes(e)).sort());
+const examText = exams.length > 2
+  ? `${exams.slice(0, -1).join(', ')} and ${exams[exams.length - 1]}`
+  : exams.join(' and ') || 'NEET PG and INI-CET';
+
+const DESCRIPTION = `Search ${count} ${examText} allotment rows by rank, college, course, quota and category. ` +
   `See opening and closing ranks for every round from ${firstYear} to ${lastYear}.`;
-const OG = `Find the closing rank for any college, course and quota across NEET PG ${firstYear}-${lastYear} and INI-CET. ` +
+const OG = `Find the closing rank for any college, course and quota across ${examText} ${firstYear}-${lastYear}. ` +
   `Free to search, updated every round.`;
 
 const file = path.join(ROOT, 'index.html');
@@ -37,6 +45,8 @@ html = html.replace(/<meta name="description" content="[^"]*">/,
   `<meta name="description" content="${DESCRIPTION}">`);
 html = html.replace(/<meta property="og:description" content="[^"]*">/,
   `<meta property="og:description" content="${OG}">`);
+html = html.replace(/<meta name="twitter:description" content="[^"]*">/,
+  `<meta name="twitter:description" content="${OG}">`);
 // the static fallback the page shows before the index loads
 html = html.replace(/<span id="recordsCount">[^<]*<\/span>/,
   `<span id="recordsCount">${count}</span>`);
@@ -47,6 +57,7 @@ if (check) {
   const stale = [];
   if (!html.includes(`content="${DESCRIPTION}"`)) stale.push('description');
   if (!html.includes(`content="${OG}"`)) stale.push('og:description');
+  if (!html.includes(`<meta name="twitter:description" content="${OG}">`)) stale.push('twitter:description');
   if (!html.includes(`<span id="recordsCount">${count}</span>`)) stale.push('recordsCount');
   if (!html.includes(`<span id="sessionSpan">${firstYear} – ${lastYear}</span>`)) stale.push('sessionSpan');
   if (stale.length) {
@@ -58,4 +69,19 @@ if (check) {
 } else {
   fs.writeFileSync(file, html, 'utf8');
   console.log(html === before ? 'meta tags already current' : `meta tags updated: ${count} rows, ${firstYear}–${lastYear}`);
+}
+
+// The web app manifest carries the same claim and drifted by 40,000 rows.
+const manifestPath = path.join(ROOT, 'manifest.webmanifest');
+if (fs.existsSync(manifestPath)) {
+  const raw = fs.readFileSync(manifestPath, 'utf8');
+  const next = raw.replace(/"description":\s*"[^"]*"/,
+    `"description": ${JSON.stringify(DESCRIPTION)}`);
+  if (check) {
+    if (next !== raw) { console.error('manifest description is out of date'); process.exit(1); }
+    console.log('manifest description matches the index');
+  } else if (next !== raw) {
+    fs.writeFileSync(manifestPath, next, 'utf8');
+    console.log('manifest description updated');
+  }
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
-    <meta name="description" content="Search 1,85,000+ NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
+    <meta name="description" content="Search 1,85,000+ NEET UG, NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2022 to 2026.">
     <meta name="robots" content="index, follow">
     <link rel="sitemap" type="application/xml" href="./sitemap.xml">
     <meta name="theme-color" content="#0f172a">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MedicoCutoff">
     <meta property="og:title" content="NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College and Course">
-    <meta property="og:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2026 and INI-CET. Free to search, updated every round.">
+    <meta property="og:description" content="Find the closing rank for any college, course and quota across NEET UG, NEET PG and INI-CET 2022-2026. Free to search, updated every round.">
     <meta property="og:url" content="https://medmania.github.io/medicocutoff/">
     <meta property="og:image" content="https://medmania.github.io/medicocutoff/icons/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta property="og:image:alt" content="MedicoCutoff - NEET PG and INI-CET cutoff finder">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="NEET PG &amp; INI-CET Cutoff Finder">
-    <meta name="twitter:description" content="Find the closing rank for any college, course and quota across NEET PG 2022-2025 and INI-CET.">
+    <meta name="twitter:description" content="Find the closing rank for any college, course and quota across NEET UG, NEET PG and INI-CET 2022-2026. Free to search, updated every round.">
     <meta name="twitter:image" content="https://medmania.github.io/medicocutoff/icons/og-image.png">
 
     <link rel="preload" href="./data_index.json" as="fetch" crossorigin>
@@ -100,7 +100,7 @@
                 <div class="flex items-center gap-4">
                     
                     <!-- Original Shield & Analytics Logo -->
-                    <div class="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl bg-indigo-950/80 flex items-center justify-center shadow-lg shadow-teal-500/10 border border-teal-400/30 shrink-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-950/80 flex items-center justify-center shadow-lg shadow-teal-500/10 border border-teal-400/30 shrink-0">
                         <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect width="80" height="80" rx="22" fill="url(#origHdrLogoGrad)"/>
                             <rect x="20" y="48" width="8" height="18" rx="2" fill="#FFFFFF" fill-opacity="0.5"/>
@@ -812,7 +812,10 @@
 
                 <div id="cmpPaywall" class="hidden mt-6 text-center bg-gradient-to-b from-indigo-50 to-white p-8 rounded-2xl border border-indigo-100">
                     <h4 class="font-extrabold text-xl text-slate-900 mb-2">Unlock the full comparison</h4>
-                    <p class="text-sm text-slate-600 mb-4 max-w-md mx-auto">Free: search, filters, sort and the first 50 rows of any list. ₹20 once: the full list for 6 months. No subscription, no auto-renew.</p>
+                    <p class="text-sm text-slate-600 mb-4 max-w-md mx-auto">
+                        The comparison is a PRO feature: the first 3 combinations are free, the rest need access.
+                        ₹20 once unlocks everything for 6 months — no subscription, no auto-renew.
+                    </p>
                     <button onclick="triggerRazorpayPayment()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm shadow-md">
                         Unlock full access — ₹20
                     </button>
@@ -1240,31 +1243,6 @@
                 setStatus('');
             });
             rzp.open();
-        }
-
-        // Temporary: tells us exactly what the payment function answers.
-        window.testPaymentFunction = async function () {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (!session) { alert('Not signed in — log in first.'); return; }
-            const url = SUPABASE_URL + '/functions/v1/verify-payment';
-            try {
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { Authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'create_order' })
-                });
-                const text = await res.text();
-                alert('HTTP ' + res.status + '\n\n' + text.slice(0, 400));
-            } catch (e) {
-                alert('Network error\n\n' + (e && e.message ? e.message : e));
-            }
-        };
-
-        // The checkout script is ~100 KB from a CDN. Fetching it after the tap is
-        // what made the button feel stuck, so pull it in once the page is idle.
-        function preloadRazorpay() {
-            const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000));
-            idle(() => { ensureRazorpay().catch(() => {}); });
         }
 
         // ========== MODALS ==========
