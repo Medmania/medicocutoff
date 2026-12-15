@@ -28,7 +28,7 @@ src = src.replace('let COLLEGE_MAP = {};', `let COLLEGE_MAP = ${JSON.stringify(i
 const N = new Function(src + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory };')();
 
 const dry = process.argv.includes('--dry');
-const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
+const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET|NEETUG)_.*\.json$/.test(f)).sort();
 
 let before = 0, after = 0, merged = 0;
 for (const file of files) {

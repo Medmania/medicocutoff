@@ -24,7 +24,7 @@ const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data_index.json'), 'ut
 src = src.replace('let COLLEGE_MAP = {};', 'let COLLEGE_MAP = ' + JSON.stringify(index.college_map) + ';')
          .replace('let COURSE_MAP = {};', 'let COURSE_MAP = ' + JSON.stringify(index.course_map) + ';');
 const N = new Function(src + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory, normCollegeKey };')();
-const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET)_.*\.json$/.test(f)).sort();
+const files = fs.readdirSync(ROOT).filter(f => /^(NEETPG|INICET|NEETUG)_.*\.json$/.test(f)).sort();
 
 // the app sets these from data_index before rendering anything
 N.COLLEGE_MAP = index.college_map || {};
@@ -78,9 +78,11 @@ if (fs.existsSync(rankPath)) {
   const riCourse = new Set(ri.courses);
   let badInst = 0, badCourse = 0, badQuota = 0, badCat = 0;
   for (const inst of ri.institutes) if (!known.institutes.has(inst)) badInst++;
-  for (const c of ri.courses) if (!known.courses.has(N.normalizeCourseName(c))) badCourse++;
-  for (const q of ri.quotas) if (!known.quotas.has(N.normalizeQuotaName(q))) badQuota++;
-  for (const k of ri.categories) if (!known.categories.has(N.normalizeCategory(k))) badCat++;
+  // rank_index names are already produced by the same normalisers, so compare
+  // them directly - running them through again is not idempotent.
+  for (const c of ri.courses) if (!known.courses.has(c)) badCourse++;
+  for (const q of ri.quotas) if (!known.quotas.has(q)) badQuota++;
+  for (const k of ri.categories) if (!known.categories.has(k)) badCat++;
   if (badInst) add('rank index college mismatch', `${badInst} institute names not in the index`);
   if (badCourse) add('rank index course mismatch', `${badCourse} course names not in the index`);
   if (badQuota) add('rank index quota mismatch', `${badQuota} quota names not in the index`);
