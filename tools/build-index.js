@@ -101,6 +101,8 @@ for (const file of files) {
     const crs = CURATED_COURSES[displayCourse] || displayCourse;
     if (crs) {
       courses.add(crs);
+      // the normalised name too: the app renders that, so it must be selectable
+      if (displayCourse) courses.add(displayCourse);
       const ck = normCollegeKey(displayCourse);
       if (!courseSpellings.has(ck)) courseSpellings.set(ck, new Map());
       const cBucket = courseSpellings.get(ck);
@@ -227,7 +229,9 @@ const out = {
   categories: [...categories].sort(),
   institutes: [...canonicalNames].sort(),
   college_map: collegeMap,
-  courses: [...canonicalCourses].sort(),
+  // Every name the data can render must be selectable, or a row can show a
+  // course that the filter does not offer.
+  courses: [...new Set([...canonicalCourses, ...courses])].sort(),
   course_map: courseMap,
 };
 

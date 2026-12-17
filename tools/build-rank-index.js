@@ -188,6 +188,25 @@ for (const r of rounds) {
 }
 if (pruned) console.log(`rows pruned for unknown colleges: ${pruned}`);
 
+// A rank must resolve to a course the app offers, or the lookup names something
+// the filter cannot show.
+{
+  const knownCourses = new Set(index.courses);
+  let dropped = 0;
+  for (const r of rounds) {
+    const before = r.rows.length;
+    r.rows = r.rows.filter(row => knownCourses.has(crs[row[2]]));
+    dropped += before - r.rows.length;
+  }
+  if (dropped) console.log(`rows pruned for unknown courses: ${dropped}`);
+  const usedC = new Map(); const keptC = [];
+  for (const r of rounds) for (const row of r.rows) {
+    if (!usedC.has(row[2])) { usedC.set(row[2], keptC.length); keptC.push(crs[row[2]]); }
+    row[2] = usedC.get(row[2]);
+  }
+  crs.length = 0; crs.push(...keptC);
+}
+
 // Renumber so the institute table holds only colleges that are actually used.
 {
   const used = new Map();

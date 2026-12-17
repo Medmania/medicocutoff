@@ -510,12 +510,6 @@
   "sim": 0.986
  },
  {
-  "pair": 108,
-  "from": "ESIC DENTAL COLLEGE AND HOSPITAL, SECTOR-17 [EDCHS]",
-  "to": "ESIC DENTAL COLLEGE AND HOSPITAL, SECTOR-15 [EDCHS]",
-  "sim": 0.976
- },
- {
   "pair": 109,
   "from": "DURGAPUR SUB DIVISIONAL HOSPITAL, Dr.ZAKIR HUSSIEN AVENUE [DSDHDHA]",
   "to": "DURGAPUR SUB DIVISIONAL HOSPITAL, Dr.ZAKIR HUSSIAN AVENUE [DSDHDHA]",
@@ -592,12 +586,6 @@
   "from": "CHRISTIAN FELLOWSHIP HOSPITAL, PALANI MAIN [CFHPM]",
   "to": "CHRISTIAN FELLOWSHIP HOSPITAL, DINDIGUL PALANI MAIN [CFHDPM]",
   "sim": 0.903
- },
- {
-  "pair": 123,
-  "from": "Dr.. AGARWALS EYE HOSPITAL, NO. 10 [DAEHN]",
-  "to": "Dr.. AGARWALS EYE HOSPITAL, 10 [DAEH]",
-  "sim": 0.947
  },
  {
   "pair": 125,
@@ -1432,13 +1420,6 @@
  },
  {
   "pair": null,
-  "from": "RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES, RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES ADILABAD - TELANGANA STATE [RGIMSRGIMSATS]",
-  "to": "RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES, SRIKAKULAM [RGIMSS]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
   "from": "RAJIV GANDHI MEDICAL COLLEGE AND CHHATRAPATI SHIVAJI MAHARAJ HOSPITAL, RAJIV GANDHI MEDICAL COLLEGE [RGMCCSMHRGMC]",
   "to": "RAJIV GANDHI MEDICAL COLLEGE AND CHHATRAPATI SHIVAJI MAHARAJ HOSPITAL, THANE [RGMCCSMHT]",
   "sim": null,
@@ -1581,13 +1562,6 @@
   "pair": null,
   "from": "APOLLO PROTON CANCER CENTRE, TAMIL NADU [APCCTN]",
   "to": "APOLLO PROTON CANCER CENTRE, 4/661 [APCC]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
-  "from": "AREA HOSPITAL, THIRUPATHI, PIN 517590 [AHT]",
-  "to": "AREA HOSPITAL, RAMACHANDRAPURAM MAIN, PIN 533255 [AHRM]",
   "sim": null,
   "source": "2026 name reconciliation"
  },
@@ -2405,13 +2379,6 @@
  },
  {
   "pair": null,
-  "from": "DISTRICT COMBINED HOSPITAL, NOIDA GAUTAM BUDH NAGAR [DCHNGBN]",
-  "to": "DISTRICT COMBINED HOSPITAL, SEC 23 SANJAY NAGAR GHAZIABAD [DCHSSNG]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
   "from": "DISTRICT HOSPITAL FARIDKOT, CIVIL HOSPITAL FARIDKOT, PUNJAB [DHFCHF]",
   "to": "DISTRICT HOSPITAL FARIDKOT, CIVIL HOSPITAL FARIDKOT, PIN 151203 [DHFCHF]",
   "sim": null,
@@ -2449,13 +2416,6 @@
   "pair": null,
   "from": "Dr. KAMDAR EYE HOSPITAL, RAJASTHAN [DKEHR]",
   "to": "Dr. KAMDAR EYE HOSPITAL, 123 SECOND POLO [DKEHSP]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
-  "from": "Dr.. AGARWAL`S EYE HOSPITAL AND RESEARCH CENTRE, 222 [DAEHRC]",
-  "to": "Dr.. AGARWAL`S EYE HOSPITAL AND RESEARCH CENTRE, 19 CATHEDRAL [DAEHRCC]",
   "sim": null,
   "source": "2026 name reconciliation"
  },
@@ -3219,13 +3179,6 @@
   "pair": null,
   "from": "KANYAKUMARI MEDICAL MISSION, TAMIL NADU [KMMTN]",
   "to": "KANYAKUMARI MEDICAL MISSION, C.S.I. MISSION HOSPITAL [KMMCMH]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
-  "from": "KASHYAP MEMORIAL EYE HOSPITAL PVT. LTD., JHARKHAND [KMEHPLJ]",
-  "to": "KASHYAP MEMORIAL EYE HOSPITAL PVT. LTD., PURULIA [KMEHPLP]",
   "sim": null,
   "source": "2026 name reconciliation"
  },

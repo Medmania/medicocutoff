@@ -7,7 +7,7 @@
  * Bump VERSION when index.html or styles.css change, so installed copies pick
  * up the new shell instead of serving a stale page forever.
  */
-const VERSION = 'v65';
+const VERSION = 'v66';
 const SHELL_CACHE = 'medicocutoff-shell-' + VERSION;
 const DATA_CACHE = 'medicocutoff-data-' + VERSION;
 
@@ -43,7 +43,7 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-const isCutoffFile = (url) => /\/(NEETPG|INICET)_.*\.json$/.test(url.pathname);
+const isCutoffFile = (url) => /\/(NEETUG|NEETPG|INICET)_.*\.json$/.test(url.pathname);
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;

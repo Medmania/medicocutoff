@@ -129,7 +129,7 @@
                         </div>
                         <!-- One line of facts on phones, where the pill row is hidden -->
                         <p class="sm:hidden mt-0.5 text-[10px] font-semibold text-teal-300/90 leading-tight">
-                            <span id="recordsCountMobile">1,75,000+</span> rows · <span id="sessionSpanMobile">2022 – 2026</span>
+                            <span id="recordsCountMobile">2,24,000+</span> rows · <span id="sessionSpanMobile">2021 – 2026</span>
                         </p>
                         <p class="hidden sm:block mt-1 text-slate-300 text-xs sm:text-sm font-medium">
                             Real allotments, closing ranks and seat counts for NEET&nbsp;PG &amp; <span class="whitespace-nowrap">INI&#8209;CET</span>
@@ -1669,9 +1669,32 @@ const COURSE_DICTIONARY = [
 
 ];
 
+function qualificationFamily(raw) {
+    const t = String(raw || '').toUpperCase();
+    if (/\(NBEMS[\s-]*DIPLOMA/.test(t)) return 'nbe-dip';
+    if (/\(NBEMS\)/.test(t)) return 'dnb';
+    if (/\bDIPLOMA\b|\bDIP\.|\bD\.\s*[ACDG]\b|\bD\.\s*M\.\s*R\.|\bD\.\s*D\.\s*V\./.test(t)) return 'diploma';
+    return null;
+}
+
+function restyleDegree(standard, family) {
+    if (!family) return standard;
+    const t = String(standard);
+    let subject = null, m;
+    m = t.match(/^(?:MD|MS|M\.Ch|DM|MDS)\s*\((.*)\)$/i); if (m) subject = m[1];
+    if (!subject) { m = t.match(/^\((?:NBEMS[\s-]*Diploma|NBEMS)\)\s*(.+)$/i); if (m) subject = m[1]; }
+    if (!subject) { m = t.match(/^Diploma\s+in\s+(.+)$/i); if (m) subject = m[1]; }
+    if (!subject) return standard;
+    if (family === 'dnb') return `(NBEMS) ${subject}`;
+    if (family === 'nbe-dip') return `(NBEMS Diploma) ${subject}`;
+    if (family === 'diploma') return `Diploma in ${subject}`;
+    return standard;
+}
+
 function normalizeCourseName(raw) {
     if (!raw) return "N/A";
-    let str = raw.trim();
+    // One INI-CET course carries a High Court footnote in the course cell.
+    let str = String(raw).replace(/\s*Note\s*:?-.*$/i, '').trim();
 
     // 🚀 STEP 1: OCR SPACE-COLLAPSER (Fixes broken words from PDF extraction)
     let cleaned = str
@@ -1699,9 +1722,15 @@ function normalizeCourseName(raw) {
         .replace(/TROPICA\s*L\s*MEDICIN\s*E?/gi, 'TROPICAL MEDICINE');
 
     // 🚀 STEP 2: DICTIONARY MATCHING
+    // The dictionary matches on the subject and ignores the qualification, so
+    // '(NBEMS) GENERAL MEDICINE' came out as 'MD (General Medicine)' and a
+    // two-year diploma came out as an MD. Read the qualification off the raw
+    // string first, then keep the subject and restate the degree.
+    const family = qualificationFamily(str);
     for (const item of COURSE_DICTIONARY) {
         if (item.pattern.test(cleaned) || item.pattern.test(str)) {
-            return COURSE_MAP[normCollegeKey(item.standard)] || item.standard;
+            const base = COURSE_MAP[normCollegeKey(item.standard)] || item.standard;
+            return restyleDegree(base, family);
         }
     }
 

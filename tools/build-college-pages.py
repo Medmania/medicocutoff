@@ -32,6 +32,9 @@ def file_meta(fname):
     if base.startswith('INICET_'):
         m = re.match(r'INICET_(\d{4})_([A-Z]+)_(.+)$', base)
         exam, year, rest = 'INI-CET', f'{m.group(1)} ({m.group(2).capitalize()})', m.group(3)
+    elif base.startswith('NEETUG_'):
+        m = re.match(r'NEETUG_(\d{4})_(.+)$', base)
+        exam, year, rest = 'NEET UG', m.group(1), m.group(2)
     else:
         m = re.match(r'NEETPG_(\d{4})_(.+)$', base)
         exam, year, rest = 'NEET PG', m.group(1), m.group(2)
@@ -55,6 +58,7 @@ def pretty_name(raw):
         seen_lower.add(key)
         out.append(p)
     name = ', '.join(out)
+    original = name
     if name.isupper():
         name = name.title()
         # Title-casing breaks these, and they are the words students search for.
@@ -145,7 +149,7 @@ def main():
     def canon(raw):
         return CMAP.get(norm(raw), raw)
 
-    files = sorted(f for f in os.listdir(ROOT) if f.startswith(('NEETPG_', 'INICET_')) and f.endswith('.json'))
+    files = sorted(f for f in os.listdir(ROOT) if f.startswith(('NEETUG_', 'NEETPG_', 'INICET_')) and f.endswith('.json'))
     groups = collections.defaultdict(list)      # canonical name -> rows
     display = {}
     for f in files:
@@ -165,7 +169,8 @@ def main():
     seen = set()
     made = []
     for k, rows in ranked:
-        name = pretty_name(display[k])
+        original = display[k]
+        name = pretty_name(original)
         slug = slugify(name, seen)
         rows = sorted(rows, key=lambda r: (-int(str(r['Year'])[:4]), str(r['Round']), str(r['Course']), str(r['Allotted_Category'])))
         shown = rows[:args.max_rows]
@@ -199,7 +204,7 @@ def main():
 
         jsonld = ('<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "Dataset",
-            "name": f"{name} NEET PG cutoffs",
+            "name": f"{name} NEET UG, NEET PG and INI-CET cutoffs",
             "description": desc,
             "url": f"{SITE}/colleges/{slug}.html",
             "creator": {"@type": "Organization", "name": "MedicoCutoff"},
@@ -209,20 +214,21 @@ def main():
         out = re.sub(r'>\s+<', '><', out)
         with open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8') as fh:
             fh.write(out)
-        made.append((slug, name, len(rows), seats))
+        made.append((slug, name, len(rows), seats, original))
 
     # The app reads this to link a college straight to its page.
     with open(os.path.join(ROOT, 'college_pages.json'), 'w', encoding='utf-8') as fh:
-        json.dump({n: s + '.html' for s, n, _, _ in made}, fh, ensure_ascii=False, separators=(',', ':'))
+        json.dump({o: s + '.html' for s, n, _, _, o in made}, fh, ensure_ascii=False, separators=(',', ':'))
 
     # index of the generated pages: cards, searchable, grouped by letter
     cards = '\n'.join(
         f'<a class="card" href="{s}.html" data-name="{esc(n.lower())}">'
         f'<span class="cname">{esc(n)}</span>'
         f'<span class="cmeta">{c:,} cutoff rows · {t:,} seats</span></a>'
-        for s, n, c, t in sorted(made, key=lambda x: x[1].lower()))
+        for s, n, c, t, _ in sorted(made, key=lambda x: x[1].lower()))
+    total_colleges = len(json.load(open(os.path.join(ROOT, "data_index.json"), encoding="utf-8"))["institutes"])
     idx_body = f"""<h1>All {len(made)} college pages</h1>
-<p class="sub">Every cutoff each college has appeared in, across all years and rounds. Looking for a college that is not here? Use the <a href="{SITE}/">search on the main page</a> — it covers all 3,195.</p>
+<p class="sub">Every cutoff each college has appeared in, across all years and rounds. Looking for a college that is not here? Use the <a href="{SITE}/">search on the main page</a> — it covers all {total_colleges:,}.</p>
 <input id="q" type="search" placeholder="Filter colleges by name…" aria-label="Filter colleges">
 <p id="count" class="sub" style="margin:10px 0 0"></p>
 <div class="cards" id="cards">
@@ -251,7 +257,7 @@ def main():
                             f'{SITE}/colleges/', idx_body))
 
     # sitemap
-    urls = [f'{SITE}/', f'{SITE}/colleges/'] + [f'{SITE}/colleges/{s}.html' for s, _, _, _ in made]
+    urls = [f'{SITE}/', f'{SITE}/colleges/'] + [f'{SITE}/colleges/{s}.html' for s, _, _, _, _ in made]
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
