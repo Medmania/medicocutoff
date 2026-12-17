@@ -235,7 +235,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         amount: AMOUNT_PAISE, currency: "INR",
         receipt: `u_${user.id.slice(0, 8)}_${Date.now()}`,
-        notes: { user_id: user.id, product: "cutoff_6_months" },
+        notes: { user_id: user.id, product: "cutoff_12_months" },
       }),
     });
     if (!res.ok) {

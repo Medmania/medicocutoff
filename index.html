@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
-    <meta name="description" content="Search 2,27,000+ NEET UG, NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2021 to 2026.">
+    <title>NEET UG, NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College, Course and Quota</title>
+    <meta name="description" content="Search 2,29,000+ NEET UG, NEET PG and INI-CET allotment rows by rank, college, course, quota and category. See opening and closing ranks for every round from 2021 to 2026.">
     <meta name="robots" content="index, follow">
     <link rel="sitemap" type="application/xml" href="./sitemap.xml">
     <meta name="theme-color" content="#0f172a">
@@ -12,7 +12,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MedicoCutoff">
-    <meta property="og:title" content="NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College and Course">
+    <meta property="og:title" content="NEET UG, NEET PG &amp; INI-CET Cutoff Finder - Closing Ranks by College and Course">
     <meta property="og:description" content="Find the closing rank for any college, course and quota across NEET UG, NEET PG and INI-CET 2021-2026. Free to search, updated every round.">
     <meta property="og:url" content="https://medmania.github.io/medicocutoff/">
     <meta property="og:image" content="https://medmania.github.io/medicocutoff/icons/og-image.png">
@@ -129,7 +129,7 @@
                         </div>
                         <!-- One line of facts on phones, where the pill row is hidden -->
                         <p class="sm:hidden mt-0.5 text-[10px] font-semibold text-teal-300/90 leading-tight">
-                            <span id="recordsCountMobile">2,24,000+</span> rows · <span id="sessionSpanMobile">2021 – 2026</span>
+                            <span id="recordsCountMobile">2,29,000+</span> rows · <span id="sessionSpanMobile">2021 – 2026</span>
                         </p>
                         <p class="hidden sm:block mt-1 text-slate-300 text-xs sm:text-sm font-medium">
                             Real allotments, closing ranks and seat counts for NEET&nbsp;PG &amp; <span class="whitespace-nowrap">INI&#8209;CET</span>
@@ -139,7 +139,7 @@
                         <div class="hidden sm:flex flex-wrap gap-2 mt-3 text-[11px] font-semibold">
                             <span class="bg-slate-900/80 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                                <span id="recordsCount">2,27,000+</span> Verified Records
+                                <span id="recordsCount">2,29,000+</span> Verified Records
                             </span>
                             <span class="bg-slate-900/80 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full">
                                 NEET PG + INI-CET
@@ -1017,7 +1017,7 @@
             `).join('');
         }
         window.applyRecentSearch = async function (term) {
-            switchTab('cutoffs'); toggleCollegePanel();
+            switchTab('cutoffs');
             const exact = allCleanColleges.find(n => n === term) ||
                           allCleanColleges.find(n => n.toLowerCase() === term.toLowerCase());
             if (exact) { await showCollege(exact); return; }
@@ -1333,7 +1333,8 @@
             { pattern: /RML|RAM MANOHAR LOHIA|ABVIMS/i, cityPattern: /DELHI|NEW DELHI/i, cleanName: 'ABVIMS & Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)' },
             { pattern: /MAULANA AZAD|MAMC/i, cleanName: 'Maulana Azad Medical College, New Delhi [MAMC] (110002)' },
             { pattern: /LADY HARDINGE|LHMC/i, cleanName: 'Lady Hardinge Medical College, New Delhi [LHMC] (110001)' },
-            { pattern: /VARDHMAN MAHAVIR|SAFDARJUNG HOSPITAL|VMMCH|VMMC/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
+            // The ICMR institute merely has a Safdarjung Hospital campus address.
+            { pattern: /VARDHMAN MAHAVIR|SAFDARJUNG HOSPITAL|VMMCH|VMMC/i, excludePattern: /ICMR|NATIONAL INSTITUTE OF PATHOLOGY/i, cleanName: 'VMMC & Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)' },
             { pattern: /UNIVERSITY COLLEGE OF MEDICAL|UCMS/i, cleanName: 'UCMS & GTB Hospital, New Delhi [UCMS] (110095)' },
             { pattern: /PGIMER/i, cityPattern: /CHANDIGARH/i, cleanName: 'PGIMER, Chandigarh [PGIMER] (160012)' },
             { pattern: /JIPMER/i, cleanName: 'JIPMER, Puducherry [JIPMER] (605006)' },
@@ -1341,7 +1342,10 @@
             { pattern: /AIIMS/i, cityPattern: /NEW DELHI|DELHI/i, cleanName: 'AIIMS, New Delhi [AIIMS] (110029)' },
             { pattern: /MADRAS MEDICAL COLLEGE|MMC/i, cityPattern: /CHENNAI|MADRAS/i, cleanName: 'Madras Medical College, Chennai [MMC] (600003)' },
             { pattern: /BANGALORE MEDICAL COLLEGE|BMCRI/i, cleanName: 'Bangalore Medical College & Research Institute [BMCRI] (560002)' },
-            { pattern: /GRANT MEDICAL|JJ HOSPITAL/i, cleanName: 'Grant Medical College & JJ Hospital, Mumbai [GMC JJ] (400008)' },
+            // Ruby Hall Clinic, Pune sits at "GRANT MEDICAL FOUNDATION", which is a
+            // different institution; only a Mumbai address belongs to Grant.
+            { pattern: /B\.?\s*M\.?\s*PATIL.*(VIJAYAPURA|SOLAPUR ROAD|BIJAPUR)/i, cleanName: 'SHRI. B. M. PATIL MEDICAL COLLEGE HOSPITAL AND RESEARCH CENTRE, VIJAYAPURA [SPMCHRCV]' },
+            { pattern: /GRANT MEDICAL|JJ HOSPITAL/i, cityPattern: /MUMBAI|BYCULLA|MAHARASHTRA/i, cleanName: 'Grant Medical College & JJ Hospital, Mumbai [GMC JJ] (400008)' },
             { pattern: /SETH G\.?S|KEM HOSPITAL/i, cleanName: 'Seth GS Medical College & KEM Hospital, Mumbai [KEM] (400012)' }
         ];
 
@@ -1383,6 +1387,8 @@
 
             if (!isDistinct) for (const col of CANONICAL_COLLEGES) {
                 if (col.pattern.test(str)) {
+                    // a name that matches the exclusion is a different institution
+                    if (col.excludePattern && col.excludePattern.test(str)) continue;
                     if (!col.cityPattern || col.cityPattern.test(str)) return tidyCollegeName(col.cleanName);
                 }
             }

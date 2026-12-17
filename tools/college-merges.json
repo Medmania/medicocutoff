@@ -1742,13 +1742,6 @@
  },
  {
   "pair": null,
-  "from": "APOLLO SPECIALTY HOSPITAL, NO. 320 [ASHN]",
-  "to": "APOLLO SPECIALTY HOSPITAL, NO. 64 [ASHN]",
-  "sim": null,
-  "source": "2026 name reconciliation"
- },
- {
-  "pair": null,
   "from": "APOLLOMEDICS SUPERSPECIALITY HOSPITAL, KBC 31 [ASHK]",
   "to": "APOLLOMEDICS SUPERSPECIALITY HOSPITAL, SECTOR B [ASHS]",
   "sim": null,
