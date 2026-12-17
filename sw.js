@@ -7,7 +7,7 @@
  * Bump VERSION when index.html or styles.css change, so installed copies pick
  * up the new shell instead of serving a stale page forever.
  */
-const VERSION = 'v75';
+const VERSION = 'd67d3647f3';
 const SHELL_CACHE = 'medicocutoff-shell-' + VERSION;
 const DATA_CACHE = 'medicocutoff-data-' + VERSION;
 
@@ -86,6 +86,27 @@ self.addEventListener('fetch', (event) => {
         return res;
       }).catch(() => null);
       return cached || (await network) || new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+    })());
+    return;
+  }
+
+  // Stylesheets and scripts: network first, cache as fallback. Cache-first here
+  // is what served an old stylesheet for several deploys once the version stopped
+  // changing, and a new page with old CSS looks broken in a way nobody can
+  // diagnose from the screen.
+  const isAsset = /\.(css|js|webmanifest)$/.test(url.pathname);
+  if (isAsset) {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const cache = await caches.open(SHELL_CACHE);
+          cache.put(req, res.clone());
+        }
+        return res;
+      } catch (err) {
+        return (await caches.match(req)) || new Response('', { status: 504 });
+      }
     })());
     return;
   }

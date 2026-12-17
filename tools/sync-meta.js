@@ -10,6 +10,29 @@
  *   node tools/sync-meta.js [--check]
  */
 const fs = require('fs');
+const crypto = require('crypto');
+
+// The service worker version was bumped by hand, and a git revert once put it
+// back to an old value while the CSS kept changing - so installed copies served
+// a stale stylesheet for several deploys. Derive it from the shell itself, so it
+// changes exactly when the shell changes and can never silently stall.
+{
+  const path = require('path');
+  const ROOT = path.join(__dirname, '..');
+  const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+    + fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+  const hash = crypto.createHash('sha1').update(shell).digest('hex').slice(0, 10);
+  const swPath = path.join(ROOT, 'sw.js');
+  const sw = fs.readFileSync(swPath, 'utf8');
+  const next = sw.replace(/const VERSION = '[^']*';/, `const VERSION = '${hash}';`);
+  if (next !== sw) {
+    fs.writeFileSync(swPath, next);
+    console.log('sw shell version ->', hash);
+  } else {
+    console.log('sw shell version already', hash);
+  }
+}
+
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
