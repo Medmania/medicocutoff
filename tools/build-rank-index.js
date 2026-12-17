@@ -11,7 +11,7 @@ const N = new Function(src + '\nreturn { getCanonicalCollegeIdentity, normalizeC
 
 const CACHE = '/scratch/work/rankcache';
 const PG = [
- ['NEET PG','2026','Round 1','neetpg1_df3044c1fe'],['NEET PG','2025','Round 1','neetpg1_d3888f441e'],
+ ['NEET PG','2026','Round 1','neetpg1_df3044c1fe'],['NEET PG','2026','Round 2','neetpg2026R2_pg2026r2'],['NEET PG','2025','Round 1','neetpg1_d3888f441e'],
  ['NEET PG','2025','Round 2','neetpg2_72e381fb05'],['NEET PG','2025','Round 3','neetpg3_f8d18bb0ef'],
  ['NEET PG','2025','Stray Round','neetpg2025STRAY_9e6c9222ea'],['NEET PG','2024','Round 1','neetpg1_8d564a4870'],
  ['NEET PG','2024','Round 2','neetpg2_8905b9e4d3'],['NEET PG','2024','Round 3','neetpg2024R3_7d484448c7'],
@@ -163,7 +163,9 @@ for (const [year, label, file, sub] of UG) {
   if (!fs.existsSync(file)) { console.warn('missing', file); continue; }
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   const rows = (sub ? raw[sub] : raw)
-    .filter(r => r.Rank && String(r.Institute || '').trim())   // a row with no college cannot be looked up
+    // A row with no college or no quota cannot be looked up, and an empty quota
+    // normalises to 'Open / General Quota', a label the cutoff data never has.
+    .filter(r => r.Rank && String(r.Institute || '').trim() && String(r.Quota || '').trim())
     .map(r => [
     r.Rank,
     put(i0, inst, N.getCanonicalCollegeIdentity(shortName(repairCollege(r.Institute)))),
