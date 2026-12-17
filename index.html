@@ -1992,6 +1992,15 @@ function normalizeCourseName(raw) {
         };
 
         // ---------- loading ----------
+        // Same djb2 the college-data builder uses. A 5,609-entry name-to-file map
+        // would cost more than the files themselves.
+        function collegeDataKey(name) {
+            let h = 5381;
+            const bytes = new TextEncoder().encode(String(name));
+            for (const b of bytes) h = ((h * 33) ^ b) >>> 0;
+            return h.toString(16).padStart(8, '0');
+        }
+
         function decorateRow(item, meta) {
             // Exam / Year / Round are no longer stored on every row - they are the
             // same for a whole file, so they come from data_index.json instead.
@@ -3590,6 +3599,8 @@ function normalizeCourseName(raw) {
         // ========== COLLEGE TAB ==========
         let collegeTabWired = false;
         let collegeAllLoaded = false;
+        let collegeOwnRows = null;
+        let collegeOwnLoadedFor = '';
 
         let collegeName = '';
 
@@ -3740,16 +3751,28 @@ function normalizeCourseName(raw) {
                 populateCollegeFilters();
             }
 
-            if (!collegeAllLoaded) {
-                // Only the files this college appears in. Opening one used to pull
-                // all 60 files, about 50 MB, for a single selection.
+            // Prefer this college's own file: a few KB instead of whole session
+            // files, which decoded to about 50 MB for one selection.
+            if (!collegeOwnRows) {
+                try {
+                    const res = await fetch('./college_data/' + collegeDataKey(name) + '.json');
+                    if (res.ok) {
+                        const pack = await res.json();
+                        collegeOwnRows = (pack.rows || []).map(r => decorateRow({
+                            Allotted_Institute: r.i, Allotted_Quota: r.q, Course: r.c,
+                            Allotted_Category: r.k, Opening_Rank: r.o, Closing_Rank: r.x,
+                            Total_Seats: r.s, Stream: r.st || undefined
+                        }, { exam: r.e, year: r.y, round: r.r }));
+                        collegeOwnLoadedFor = name;
+                    }
+                } catch (err) { /* fall back to the session files */ }
+            }
+            if (!collegeAllLoaded && !collegeOwnRows) {
                 const fileNames = (dataIndex.college_files && dataIndex.college_files[name]) || null;
                 const metas = fileNames
                     ? dataIndex.files.filter(f => fileNames.includes(f.file))
                     : dataIndex.files;
-                status.textContent = metas.length === dataIndex.files.length
-                    ? 'Loading this college\u2019s rounds\u2026'
-                    : `Loading this college (${metas.length} of ${dataIndex.files.length} files)\u2026`;
+                status.textContent = `Loading this college (${metas.length} of ${dataIndex.files.length} files)\u2026`;
                 await ensureFiles(metas);
                 collegeAllLoaded = true;
                 // ensureFiles writes its progress into the results line; the college
@@ -3758,7 +3781,9 @@ function normalizeCourseName(raw) {
             }
 
             // Everything this college has, before any of the filters below.
-            const collegeRows = allData.filter(r => r.Display_Institute === name);
+            const collegeRows = (collegeOwnRows && collegeOwnLoadedFor === name)
+                ? collegeOwnRows
+                : allData.filter(r => r.Display_Institute === name);
             if (!collegeRows.length) {
                 status.textContent = 'No rows found for that college.';
                 return;
