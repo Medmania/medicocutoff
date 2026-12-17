@@ -72,6 +72,7 @@ function parseFileName(file) {
 
 const exams = new Set(), years = new Set(), rounds = new Set(), streams = new Set();
 const quotas = new Set(), categories = new Set(), institutes = new Set(), courses = new Set();
+const collegeFileSet = new Map();
 const fileMeta = [];
 let totalRows = 0;
 
@@ -92,6 +93,8 @@ for (const file of files) {
     const inst = getCanonicalCollegeIdentity(r.Allotted_Institute);
     if (inst && inst !== 'N/A') {
       institutes.add(inst);
+      if (!collegeFileSet.has(inst)) collegeFileSet.set(inst, new Set());
+      collegeFileSet.get(inst).add(file);
       const key = normCollegeKey(r.Allotted_Institute);
       if (!collegeSpellings.has(key)) collegeSpellings.set(key, new Map());
       const bucket = collegeSpellings.get(key);
@@ -218,6 +221,53 @@ for (const [key, bucket] of courseSpellings) {
   canonicalCourses.add(best);
 }
 
+// Two different colleges can share an acronym: JAWAHARLAL NEHRU MEDICAL
+// COLLEGE, AJMER / ALIGARH / AMU all came out as [JNMCA], so search showed
+// three entries a student could not tell apart. Make the code unique by
+// appending the town, and rewrite the map so the runtime agrees with the index.
+{
+  const codeOf = n => { const m = n.match(/\[([A-Z0-9]+)\]\s*$/); return m ? m[1] : null; };
+  const bareOf = n => n.replace(/\s*\[[A-Z0-9]+\]\s*$/, '').trim();
+  const byCode = new Map();
+  for (const name of canonicalNames) {
+    const c = codeOf(name);
+    if (!c) continue;
+    if (!byCode.has(c)) byCode.set(c, new Set());
+    byCode.get(c).add(bareOf(name));
+  }
+  const rename = new Map();
+  for (const [code, bares] of byCode) {
+    if (bares.size < 2) continue;
+    const used = new Set();
+    for (const bare of bares) {
+      const name = [...canonicalNames].find(n => bareOf(n) === bare && codeOf(n) === code);
+      if (!name) continue;
+      const town = (bare.split(',')[1] || '').replace(/[^A-Za-z ]/g, '').trim();
+      let suffix = town ? town.split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase() : '';
+      if (!suffix || used.has(suffix)) suffix = (suffix || 'X') + (used.size + 1);
+      used.add(suffix);
+      const renamed = `${bare} [${code}-${suffix}]`;
+      rename.set(name, renamed);
+      canonicalNames.delete(name);
+      canonicalNames.add(renamed);
+    }
+  }
+  let n = 0;
+  for (const [k, v] of Object.entries(collegeMap)) {
+    if (rename.has(v)) { collegeMap[k] = rename.get(v); n++; }
+  }
+  if (rename.size) {
+    for (const [from, to] of rename) {
+      const files = collegeFileSet.get(from);
+      if (!files) continue;
+      collegeFileSet.delete(from);
+      if (!collegeFileSet.has(to)) collegeFileSet.set(to, new Set());
+      for (const f of files) collegeFileSet.get(to).add(f);
+    }
+    console.log(`  codes disambiguated: ${rename.size} names (${n} map entries)`);
+  }
+}
+
 const sortYears = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const out = {
   generated: new Date().toISOString().slice(0, 10),
@@ -230,6 +280,34 @@ const out = {
   streams: [...streams].sort(),
   categories: [...categories].sort(),
   institutes: [...canonicalNames].sort(),
+  // Opening one college used to fetch all 60 files (about 50 MB). This says which
+  // files that college actually appears in, so the app can load only those.
+  // Recomputed once the names are final: the first pass keyed on names that later
+  // merges and code renames replaced, which left 2,455 stale keys and 205
+  // colleges with no map at all.
+  college_files: (() => {
+    // The canonicaliser above was built with an empty COLLEGE_MAP, so it returns
+    // pre-merge names. Rebuild it with the finished map, or the keys here do not
+    // match the institute list.
+    const finalSrc = normaliserSrc
+      .replace('let COLLEGE_MAP = {};', 'let COLLEGE_MAP = ' + JSON.stringify(collegeMap) + ';')
+      .replace('let COURSE_MAP = {};', 'let COURSE_MAP = ' + JSON.stringify(courseMap) + ';');
+    const finalCanon = new Function(finalSrc +
+      '\nreturn { getCanonicalCollegeIdentity };')().getCanonicalCollegeIdentity;
+    const m = new Map();
+    for (const file of files) {
+      let rows;
+      try { rows = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); } catch { continue; }
+      if (!Array.isArray(rows)) continue;
+      for (const r of rows) {
+        const inst = finalCanon(r.Allotted_Institute);
+        if (!inst || inst === 'N/A') continue;
+        if (!m.has(inst)) m.set(inst, new Set());
+        m.get(inst).add(file);
+      }
+    }
+    return Object.fromEntries([...m].map(([k, v]) => [k, [...v]]));
+  })(),
   college_map: collegeMap,
   // Every name the data can render must be selectable, or a row can show a
   // course that the filter does not offer.

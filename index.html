@@ -35,7 +35,7 @@
     <meta name="apple-mobile-web-app-title" content="MedicoCutoff">
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" async onload="window.__supaReady&&window.__supaReady()"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -205,7 +205,7 @@
                     <span class="text-base leading-none">🎓</span> NEET PG
                 </button>
                 <button role="tab" id="ws-ini" onclick="setWorkspace('INI-CET')" aria-selected="false"
-                        class="ws-btn hidden sm:flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-extrabold border-2 transition">
+                        class="ws-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-[12px] sm:text-sm font-extrabold border-2 transition">
                     INI-CET
                 </button>
             </div>
@@ -349,7 +349,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 sm:px-6"><span class="font-bold">NEET PG</span><span class="block text-xs text-slate-500">2026</span></td>
                             <td class="py-3 px-4 sm:px-6 text-xs font-semibold">Round 1</td>
-                            <td class="py-3 px-4 sm:px-6 font-medium">BJ MEDICAL COLLEGE, AHMEDABAD [MCA]</td>
+                            <td class="py-3 px-4 sm:px-6 font-medium">BJ MEDICAL COLLEGE, AHMEDABAD [MCA-A]</td>
                             <td class="py-3 px-4 sm:px-6">MD (Dermatology, Venereology &amp; Leprosy)</td>
                             <td class="py-3 px-4 sm:px-6 space-y-1"><div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">All India Quota (AIQ)</span></div><div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">Open</span></div></td>
                             <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">25</td>
@@ -379,7 +379,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 sm:px-6"><span class="font-bold">NEET PG</span><span class="block text-xs text-slate-500">2026</span></td>
                             <td class="py-3 px-4 sm:px-6 text-xs font-semibold">Round 1</td>
-                            <td class="py-3 px-4 sm:px-6 font-medium">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA]</td>
+                            <td class="py-3 px-4 sm:px-6 font-medium">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA-A]</td>
                             <td class="py-3 px-4 sm:px-6">MD (Radiodiagnosis)</td>
                             <td class="py-3 px-4 sm:px-6 space-y-1"><div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">All India Quota (AIQ)</span></div><div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">Open</span></div></td>
                             <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">51</td>
@@ -399,7 +399,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 sm:px-6"><span class="font-bold">NEET PG</span><span class="block text-xs text-slate-500">2026</span></td>
                             <td class="py-3 px-4 sm:px-6 text-xs font-semibold">Round 1</td>
-                            <td class="py-3 px-4 sm:px-6 font-medium">GOVERNMENT MEDICAL COLLEGE, KOZHIKODE [GMCK]</td>
+                            <td class="py-3 px-4 sm:px-6 font-medium">GOVERNMENT MEDICAL COLLEGE, KOZHIKODE [GMCK-K10]</td>
                             <td class="py-3 px-4 sm:px-6">MD (Radiodiagnosis)</td>
                             <td class="py-3 px-4 sm:px-6 space-y-1"><div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">All India Quota (AIQ)</span></div><div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">Open</span></div></td>
                             <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">57</td>
@@ -509,7 +509,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="py-3 px-4 sm:px-6"><span class="font-bold">NEET PG</span><span class="block text-xs text-slate-500">2026</span></td>
                             <td class="py-3 px-4 sm:px-6 text-xs font-semibold">Round 1</td>
-                            <td class="py-3 px-4 sm:px-6 font-medium">GOVERNMENT MEDICAL COLLEGE, KOZHIKODE [GMCK]</td>
+                            <td class="py-3 px-4 sm:px-6 font-medium">GOVERNMENT MEDICAL COLLEGE, KOZHIKODE [GMCK-K10]</td>
                             <td class="py-3 px-4 sm:px-6">MD (General Medicine)</td>
                             <td class="py-3 px-4 sm:px-6 space-y-1"><div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">All India Quota (AIQ)</span></div><div><span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">Open</span></div></td>
                             <td class="py-3 px-4 sm:px-6 font-bold text-emerald-600">23</td>
@@ -568,7 +568,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">BJ MEDICAL COLLEGE, AHMEDABAD [MCA]</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug">BJ MEDICAL COLLEGE, AHMEDABAD [MCA-A]</div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Dermatology, Venereology &amp; Leprosy)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -616,7 +616,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA]</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA-A]</div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Radiodiagnosis)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -946,7 +946,7 @@
         </div>
     </div>
 
-    <button id="contactBtn" onclick="openContactModal()" class="fixed bottom-24 md:bottom-6 right-5 md:right-6 z-[46] bg-indigo-600 hover:bg-indigo-500 text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition" title="Contact Us">
+    <button id="contactBtn" onclick="openContactModal()" class="fixed bottom-[70px] md:bottom-6 right-3 md:right-6 z-[46] scale-90 md:scale-100 origin-bottom-right bg-indigo-600 hover:bg-indigo-500 text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition" title="Contact Us">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
     </button>
 
@@ -985,11 +985,26 @@
         const RAZORPAY_KEY_ID = 'rzp_live_TOCTpxIisiiz14';
 
         let supabaseClient = null;
-        try {
-            if (window.supabase) {
+        // The SDK is 224 KB and most visitors never sign in, so it loads async and
+        // this runs when it lands (or immediately if it is already there).
+        function initSupabase() {
+            if (supabaseClient || !window.supabase) return supabaseClient;
+            try {
                 supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true } });
-            }
-        } catch (e) { console.error(e); }
+                // A returning paid user must get their access back without clicking
+                // anything, so restore the session as soon as the SDK is here.
+                supabaseClient.auth.onAuthStateChange((event, session) => {
+                    if (event === 'SIGNED_IN' && session) {
+                        if (typeof checkUserSession === 'function') checkUserSession();
+                        if (typeof closeLoginModal === 'function') closeLoginModal();
+                    }
+                });
+                if (typeof checkUserSession === 'function') checkUserSession();
+            } catch (e) { console.error(e); }
+            return supabaseClient;
+        }
+        window.__supaReady = initSupabase;
+        initSupabase();
 
         window.userHasPaid = false;
 
@@ -3188,8 +3203,21 @@ function normalizeCourseName(raw) {
             // pass runs once more with the cleared value.
             let state = computeFiltered();
             if (refreshFacetedOptions(state)) state = computeFiltered();
-            const filtered = state.filtered;
+            let filtered = state.filtered;
             const userRank = parseInt(rankInput.value);
+            window.__userRank = userRank;
+
+            // The rank card says 'fell inside 3 seats' while the list underneath
+            // said '30 of 4,638'. When a rank is present the list now shows only
+            // the rows that rank fits, unless the student asks for everything.
+            const rankFits = r => r.Opening_Rank && r.Closing_Rank &&
+                userRank >= r.Opening_Rank && userRank <= r.Closing_Rank;
+            const rankNarrowed = !isNaN(userRank) && !window.showAllDespiteRank;
+            window.__rankNarrowed = false;
+            if (rankNarrowed) {
+                const only = filtered.filter(rankFits);
+                if (only.length) { filtered = only; window.__rankNarrowed = true; }
+            }
 
             // File order is arbitrary, so sort before the 200-row slice is taken.
             const hasRank = !isNaN(userRank);
@@ -3367,9 +3395,21 @@ function normalizeCourseName(raw) {
                 }
                 cardList.innerHTML = cards;
             }
-            resultsCount.innerText = isPaywalled
-                ? `Showing preview (${freePreviewCount} of ${totalMatches.toLocaleString()}) — Login & Unlock for full list`
-                : `${totalMatches.toLocaleString()} results`;
+            const rankNote = (window.__rankNarrowed)
+                ? ` within reach of rank ${userRank.toLocaleString()}`
+                : '';
+            const toggle = (!isNaN(window.__userRank) && totalMatches)
+                ? ` <a href="#" id="rankScopeToggle" class="underline font-bold">${window.__rankNarrowed ? 'show all rows' : 'only rows my rank fits'}</a>`
+                : '';
+            resultsCount.innerHTML = (isPaywalled
+                ? `Showing preview (${freePreviewCount} of ${totalMatches.toLocaleString()})${rankNote} — Login &amp; Unlock for full list`
+                : `${totalMatches.toLocaleString()} results${rankNote}`) + toggle;
+            const scopeToggle = document.getElementById('rankScopeToggle');
+            if (scopeToggle) scopeToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.showAllDespiteRank = !window.showAllDespiteRank;
+                filterAndRender();
+            });
 
             // Pager: shown whenever there is more than one page, including to free
             // users, so they can see how much they are missing.
@@ -3543,10 +3583,34 @@ function normalizeCourseName(raw) {
             document.getElementById('collegeSuggestions').innerHTML = '';
             out.innerHTML = '';
 
+            // Carry the exam, year and round the student already chose, instead of
+            // resetting to All Exams / All Years / All Rounds and making them pick
+            // the same thing twice in a second filter set.
+            {
+                const ce = document.getElementById('collegeExam');
+                const cy = document.getElementById('collegeYear');
+                const cr = document.getElementById('collegeRound');
+                if (ce && examFilter.value) ce.value = examFilter.value;
+                if (cy && yearFilter.value) cy.value = yearFilter.value;
+                if (cr && roundFilter.value) cr.value = roundFilter.value;
+                populateCollegeFilters();
+            }
+
             if (!collegeAllLoaded) {
-                status.textContent = 'Loading every round for the first time — this pulls all the data, about 50 MB. It is cached after this.';
-                await ensureFiles(dataIndex.files);
+                // Only the files this college appears in. Opening one used to pull
+                // all 60 files, about 50 MB, for a single selection.
+                const fileNames = (dataIndex.college_files && dataIndex.college_files[name]) || null;
+                const metas = fileNames
+                    ? dataIndex.files.filter(f => fileNames.includes(f.file))
+                    : dataIndex.files;
+                status.textContent = metas.length === dataIndex.files.length
+                    ? 'Loading this college\u2019s rounds\u2026'
+                    : `Loading this college (${metas.length} of ${dataIndex.files.length} files)\u2026`;
+                await ensureFiles(metas);
                 collegeAllLoaded = true;
+                // ensureFiles writes its progress into the results line; the college
+                // view renders elsewhere, so that line would freeze on '37/37'.
+                if (resultsCount) resultsCount.innerText = '';
             }
 
             // Everything this college has, before any of the filters below.
