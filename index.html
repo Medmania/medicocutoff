@@ -1397,6 +1397,11 @@
         function tidyCollegeName(name) {
             if (!name) return name;
             return String(name)
+                // A quota tag glued to the front of the college name is not part of
+                // it: '(AMU) QUOTA JAWAHARLAL NEHRU MEDICAL COLLEGE' is that college
+                // with the quota in front, and it made one college lead the search
+                // under a name no student would look for.
+                .replace(/^\s*(?:\([A-Za-z.& ]{1,24}\)\s*)?(?:GOVERNMENT\s+)?(?:OPEN\s+SEAT\s+)?QUOTA\s+/i, '')
                 .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, ' ')
                 .replace(/[<>]/g, ' ')
                 .replace(/\bDr\.\./gi, 'Dr.')
@@ -2466,14 +2471,53 @@ function normalizeCourseName(raw) {
         });
 
         // Course dropdown
+        // One specialty, several award types. 'MD (Radiodiagnosis)',
+        // '(NBEMS Diploma) Radio-Diagnosis', 'Diploma in Radiodiagnosis' and
+        // '(NBEMS) Radio-Diagnosis' are the same subject at different levels, and
+        // they sat in the list as four unrelated options. Group them under the
+        // subject, keeping each award type as its own selectable entry.
+        function courseSpecialty(name) {
+            let t = String(name)
+                .replace(/^\([^)]*\)\s*/, '')                  // '(NBEMS Diploma) '
+                .replace(/\b(NBEMS|DNB|Diploma|DIPLOMA|PG Diploma)\b/gi, ' ')
+                .replace(/\bM\.?\s*D\.?|\bM\.?\s*S\.?|\bD\.?\s*M\.?|\bM\.?\s*Ch\b|\bMDS\b/gi, ' ')
+                .replace(/^\(?\s*\)?/, '')
+                .replace(/[^A-Za-z ]/g, ' ')
+                .replace(/\b(and|of|the|in|with)\b/gi, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            // Radio-Diagnosis / Radiodiagnosis / RADIO DIAGNOSIS -> radiodiagnosis
+            return t.toLowerCase().replace(/\s+/g, '');
+        }
+
         function renderCourseDropdown(filterText = "") {
             const query = filterText.toLowerCase().trim();
             const matches = filteredCoursesList.filter(c => c.toLowerCase().includes(query));
-            let html = `<div class="p-2.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 cursor-pointer border-b" onclick="selectCourse('')">All Courses (Clear)</div>`;
-            matches.forEach(c => {
-                const safe = c.replace(/'/g, "\\'");
-                html += `<div class="p-2.5 text-xs hover:bg-indigo-50 cursor-pointer" onclick="selectCourse('${safe}')">${c}</div>`;
-            });
+            let html = `<div class="p-2.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 cursor-pointer border-b" onclick="selectCourse('')">All Courses</div>`;
+            if (query) {
+                // While typing, a flat list is easier to scan.
+                matches.forEach(c => {
+                    const safe = c.replace(/'/g, "\\'");
+                    html += `<div class="p-2.5 text-xs hover:bg-indigo-50 cursor-pointer" onclick="selectCourse('${safe}')">${c}</div>`;
+                });
+            } else {
+                const groups = new Map();
+                for (const c of matches) {
+                    const k = courseSpecialty(c);
+                    if (!groups.has(k)) groups.set(k, []);
+                    groups.get(k).push(c);
+                }
+                for (const [k, list] of [...groups].sort((a, b) => a[0].localeCompare(b[0]))) {
+                    if (list.length > 1) {
+                        html += `<div class="px-2.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wide text-slate-400 bg-slate-50">${esc(k.charAt(0).toUpperCase() + k.slice(1))}</div>`;
+                    }
+                    list.sort((a, b) => a.length - b.length || a.localeCompare(b));
+                    for (const c of list) {
+                        const safe = c.replace(/'/g, "\\'");
+                        html += `<div class="p-2 text-xs hover:bg-indigo-50 cursor-pointer pl-5" onclick="selectCourse('${safe}')">${esc(c)}</div>`;
+                    }
+                }
+            }
             courseDropdown.innerHTML = html;
             courseDropdown.classList.remove('hidden');
         }

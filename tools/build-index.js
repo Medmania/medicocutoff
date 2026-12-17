@@ -268,6 +268,33 @@ for (const [key, bucket] of courseSpellings) {
   }
 }
 
+// The names the runtime will actually produce: canonicalise every raw spelling
+// with the finished COLLEGE_MAP. Building the institute list from the first pass
+// instead left it listing names that merges and code renames had replaced, so the
+// index and the runtime disagreed about which college a row belonged to.
+const finalPass = (() => {
+  const finalSrc = normaliserSrc
+    .replace('let COLLEGE_MAP = {};', 'let COLLEGE_MAP = ' + JSON.stringify(collegeMap) + ';')
+    .replace('let COURSE_MAP = {};', 'let COURSE_MAP = ' + JSON.stringify(courseMap) + ';');
+  const finalCanon = new Function(finalSrc +
+    '\nreturn { getCanonicalCollegeIdentity };')().getCanonicalCollegeIdentity;
+  const names = new Set();
+  const files_ = new Map();
+  for (const file of files) {
+    let rows;
+    try { rows = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); } catch { continue; }
+    if (!Array.isArray(rows)) continue;
+    for (const r of rows) {
+      const inst = finalCanon(r.Allotted_Institute);
+      if (!inst || inst === 'N/A') continue;
+      names.add(inst);
+      if (!files_.has(inst)) files_.set(inst, new Set());
+      files_.get(inst).add(file);
+    }
+  }
+  return { institutes: names, college_files: files_ };
+})();
+
 const sortYears = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const out = {
   generated: new Date().toISOString().slice(0, 10),
@@ -279,35 +306,13 @@ const out = {
   quotas: [...quotas].sort(),
   streams: [...streams].sort(),
   categories: [...categories].sort(),
-  institutes: [...canonicalNames].sort(),
+  institutes: [...finalPass.institutes].sort(),
   // Opening one college used to fetch all 60 files (about 50 MB). This says which
   // files that college actually appears in, so the app can load only those.
   // Recomputed once the names are final: the first pass keyed on names that later
   // merges and code renames replaced, which left 2,455 stale keys and 205
   // colleges with no map at all.
-  college_files: (() => {
-    // The canonicaliser above was built with an empty COLLEGE_MAP, so it returns
-    // pre-merge names. Rebuild it with the finished map, or the keys here do not
-    // match the institute list.
-    const finalSrc = normaliserSrc
-      .replace('let COLLEGE_MAP = {};', 'let COLLEGE_MAP = ' + JSON.stringify(collegeMap) + ';')
-      .replace('let COURSE_MAP = {};', 'let COURSE_MAP = ' + JSON.stringify(courseMap) + ';');
-    const finalCanon = new Function(finalSrc +
-      '\nreturn { getCanonicalCollegeIdentity };')().getCanonicalCollegeIdentity;
-    const m = new Map();
-    for (const file of files) {
-      let rows;
-      try { rows = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); } catch { continue; }
-      if (!Array.isArray(rows)) continue;
-      for (const r of rows) {
-        const inst = finalCanon(r.Allotted_Institute);
-        if (!inst || inst === 'N/A') continue;
-        if (!m.has(inst)) m.set(inst, new Set());
-        m.get(inst).add(file);
-      }
-    }
-    return Object.fromEntries([...m].map(([k, v]) => [k, [...v]]));
-  })(),
+  college_files: Object.fromEntries([...finalPass.college_files].map(([k, v]) => [k, [...v]])),
   college_map: collegeMap,
   // Every name the data can render must be selectable, or a row can show a
   // course that the filter does not offer.
