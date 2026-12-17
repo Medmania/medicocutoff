@@ -3670,7 +3670,10 @@ function normalizeCourseName(raw) {
             // Carry the exam, year and round the student already chose, instead of
             // resetting to All Exams / All Years / All Rounds and making them pick
             // the same thing twice in a second filter set.
-            {
+            if (window.__seededFor !== name) {
+                // Seed once per college. Doing it on every render overwrote the
+                // panel's own Year, so setting 2024 snapped back to 2026.
+                window.__seededFor = name;
                 const ce = document.getElementById('collegeExam');
                 const cy = document.getElementById('collegeYear');
                 const cr = document.getElementById('collegeRound');

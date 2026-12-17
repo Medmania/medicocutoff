@@ -122,6 +122,7 @@ tr:nth-child(even) td{{background:#f8fafc}}
 .scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(to left,rgba(0,0,0,.06),transparent 24px) right/24px 100% no-repeat}}
 @media(max-width:640px){{
   .scroll{{overflow-x:visible;background:none}}
+  .scrollhint{{display:none}}
   table{{border:0;background:none}}
   thead{{display:none}}
   tbody tr{{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;padding:10px 12px}}
@@ -203,7 +204,8 @@ def main():
   <div class="stat"><b>{best:,}</b><span>Best closing rank</span></div>
 </div>
 <h2>Every round at {esc(name)}</h2>
-<p class="sub" style="margin:0 0 6px">Scroll the table sideways for the opening and closing ranks.</p>
+{'<p class="sub" style="margin:0 0 8px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. The <a href="' + SITE + '/?tab=college&c=' + esc(name).replace('&', '%26') + '">full list in the app</a> has every row.</p>' if len(rows) > len(shown) else ''}
+<p class="sub scrollhint" style="margin:0 0 6px">Scroll the table sideways for the opening and closing ranks.</p>
 <div class="scroll">
 <table>
 <thead><tr><th>Exam</th><th>Year</th><th>Round</th><th>Course</th><th>Quota</th><th>Category</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Seats</th></tr></thead>
@@ -211,7 +213,7 @@ def main():
 {''.join(f'<tr><td data-l="Exam">{esc(r["Exam"])}</td><td data-l="Year">{esc(r["Year"])}</td><td data-l="Round">{esc(r["Round"])}</td><td data-l="Course" class="wide">{esc(r["Course"])}</td><td data-l="Quota">{esc(r["Allotted_Quota"])}</td><td data-l="Category">{esc(r["Allotted_Category"])}</td><td class="num" data-l="Opening">{r["Opening_Rank"]:,}</td><td class="num" data-l="Closing">{r["Closing_Rank"]:,}</td><td class="num" data-l="Seats">{r["Total_Seats"]}</td></tr>' for r in shown)}
 </tbody></table>
 </div>
-{'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. The <a href="' + SITE + '/?tab=college&c=' + esc(name).replace('&', '%26') + '">full list in the app</a> has every row for this college.</p>' if len(rows) > len(shown) else ''}
+
 <a class="cta" href="{SITE}/?tab=college&c={esc(name)}">Open this college in the app →</a>"""
 
         jsonld = ('<script type="application/ld+json">' + json.dumps({
@@ -275,6 +277,28 @@ def main():
         for u in urls:
             fh.write(f'  <url><loc>{u}</loc><changefreq>weekly</changefreq></url>\n')
         fh.write('</urlset>\n')
+
+    # Codes were disambiguated to make them unique, which renamed some pages.
+    # Every old URL keeps working via a stub that points at the new one.
+    import json as _json
+    redir_path = os.path.join(os.path.dirname(__file__), 'college-redirects.json')
+    if os.path.exists(redir_path):
+        with open(redir_path, encoding='utf-8') as fh:
+            redirs = _json.load(fh)
+        for old, new in redirs.items():
+            dest = os.path.join(ROOT, old)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            rel = new.split('/')[-1]
+            with open(dest, 'w', encoding='utf-8') as fh:
+                fh.write(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved - MedicoCutoff</title>
+<link rel="canonical" href="{SITE}/{new}"><meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={rel}">
+<style>body{{font-family:system-ui,sans-serif;max-width:520px;margin:80px auto;padding:0 20px}}a{{color:#0d9488}}</style>
+</head><body><p>This college page moved to a new address.</p>
+<p><a href="{rel}">Continue to the cutoff page &rarr;</a></p>
+<script>location.replace({_json.dumps(rel)});</script></body></html>''')
+        print(f'  redirects for {len(redirs)} renamed pages')
 
     total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print(f'{len(made)} college pages + index, {total/1e6:.2f} MB, sitemap with {len(urls)} urls')

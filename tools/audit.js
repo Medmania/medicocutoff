@@ -102,7 +102,10 @@ if (fs.existsSync(rankPath)) {
 // college pages must use the same names
 const pageDir = path.join(ROOT, 'colleges');
 if (fs.existsSync(pageDir)) {
-  const pages = fs.readdirSync(pageDir).filter(f => f.endsWith('.html') && f !== 'index.html');
+  // Redirect stubs for renamed pages carry no college name, so skip them.
+  const pages = fs.readdirSync(pageDir)
+    .filter(f => f.endsWith('.html') && f !== 'index.html')
+    .filter(f => !fs.readFileSync(path.join(pageDir, f), 'utf8').includes('content="noindex,follow"'));
   let mismatch = 0;
   for (const p of pages) {
     const t = fs.readFileSync(path.join(pageDir, p), 'utf8');
