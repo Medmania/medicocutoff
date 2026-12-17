@@ -130,6 +130,7 @@
                         <!-- One line of facts on phones, where the pill row is hidden -->
                         <p class="sm:hidden mt-0.5 text-[10px] font-semibold text-teal-300/90 leading-tight">
                             <span id="recordsCountMobile">2,29,000+</span> rows · <span id="sessionSpanMobile">2021 – 2026</span>
+                            <span id="dataStampMobile" style="display:none"></span>
                         </p>
                         <p class="hidden sm:block mt-1 text-slate-300 text-xs sm:text-sm font-medium">
                             Real allotments, closing ranks and seat counts for NEET&nbsp;PG &amp; <span class="whitespace-nowrap">INI&#8209;CET</span>
@@ -140,6 +141,9 @@
                             <span class="bg-slate-900/80 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
                                 <span id="recordsCount">2,52,000+</span> Verified Records
+                            </span>
+                            <span class="bg-slate-900/80 text-slate-300 border border-slate-600/40 px-3 py-1 rounded-full" id="dataStampDesktop" hidden></span>
+                            <span style="display:none">
                             </span>
                             <span class="bg-slate-900/80 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full">
                                 NEET PG + INI-CET
@@ -2230,6 +2234,18 @@ function normalizeCourseName(raw) {
                 if (spanElMobile) spanElMobile.innerText = span;
             }
 
+            // say when the data was compiled: the date is already in the index
+            if (dataIndex.generated) {
+                const g = new Date(dataIndex.generated);
+                if (!isNaN(g)) {
+                    const stamp = 'Updated ' + g.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                    const dEl = document.getElementById('dataStampDesktop');
+                    if (dEl) { dEl.innerText = stamp; dEl.hidden = false; }
+                    const mEl = document.getElementById('dataStampMobile');
+                    if (mEl) { mEl.innerText = ' · ' + stamp; mEl.style.display = 'inline'; }
+                }
+            }
+
             const countEl = document.getElementById('recordsCount');
             const countElMobile = document.getElementById('recordsCountMobile');
             if (dataIndex.total_rows) {
@@ -3510,6 +3526,9 @@ function normalizeCourseName(raw) {
         };
 
         async function showCollege(rawName) {
+            // the list is about to be hidden, so its count would freeze on
+            // 'Loading data N/N files'; say nothing rather than something stale
+            if (resultsCount) resultsCount.innerText = '';
             const status = document.getElementById('collegeStatus');
             const out = document.getElementById('collegeResults');
             const name = resolveCollegeName(rawName) || rawName;
@@ -3935,7 +3954,9 @@ function normalizeCourseName(raw) {
         window.addEventListener('beforeinstallprompt', (event) => {
             event.preventDefault();
             deferredInstall = event;
-            if (installBtn) { installBtn.classList.remove('hidden'); installBtn.classList.add('flex'); }
+            // hidden below 640px: on a 390px header it pushed Login and half of
+            // Go Pro off the screen, leaving no way to sign in but the paywall
+            if (installBtn) { installBtn.classList.add('sm:flex'); }
         });
 
         if (installBtn) {

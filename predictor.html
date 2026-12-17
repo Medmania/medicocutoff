@@ -4,35 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rank Predictor - NEET PG, NEET UG &amp; INI-CET - MedicoCutoff</title>
-<meta name="description" content="Type your rank, category and quota to see every college and course that closed at your rank or worse in last year's counselling. Free, no login.">
+<meta name="description" content="Type your rank, category and quota to see whether you are safe, likely or a reach for last year's closing ranks. Free, no login, works on a phone.">
 <link rel="canonical" href="https://medmania.github.io/medicocutoff/predictor.html">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
-  :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#0d9488;--brand2:#14b8a6;--warn:#b45309}
+  :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#0d9488;--brand2:#14b8a6}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
   a{color:var(--brand)}
-  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
-  header.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:20px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:18px}
   header.top .wrap{padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);white-space:nowrap}
   .brand span{color:var(--brand)}
   .back{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
-  h1{font-size:26px;line-height:1.2;margin:0 0 6px}
-  .lede{color:var(--mut);font-size:15px;margin:0 0 22px;line-height:1.5}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  h1{font-size:25px;line-height:1.2;margin:0 0 6px}
+  .lede{color:var(--mut);font-size:15px;margin:0 0 20px;line-height:1.5}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
   label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-  input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+  input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
   input:focus,select:focus{outline:2px solid var(--brand2);outline-offset:1px;border-color:var(--brand2)}
   .row{margin-bottom:14px}
-  .hint{font-size:12px;color:var(--mut);margin-top:6px}
-  .go{width:100%;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+  .hint{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}
+  .go{width:100%;padding:15px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
   .go:hover{background:#0b7c71}
-  .count{font-size:15px;font-weight:800;margin:0 0 4px}
-  .count b{color:var(--brand);font-size:20px}
-  .sub{font-size:13px;color:var(--mut);margin:0 0 16px}
+  .bands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:600px){.bands{grid-template-columns:1fr}}
+  .band{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff}
+  .band h3{margin:0 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .band .n{font-size:26px;font-weight:900;line-height:1.1;margin:0}
+  .band .w{font-size:12px;color:var(--mut);margin:2px 0 0}
+  .safe{border-color:#86efac;background:#f0fdf4}.safe h3,.safe .n{color:#15803d}
+  .likely{border-color:#93c5fd;background:#eff6ff}.likely h3,.likely .n{color:#1d4ed8}
+  .reach{border-color:#fdba74;background:#fff7ed}.reach h3,.reach .n{color:#c2410c}
+  .band ul{list-style:none;margin:10px 0 0;padding:0}
+  .band li{font-size:13px;line-height:1.35;padding:7px 0;border-top:1px solid rgba(0,0,0,.06)}
+  .band li b{display:block;font-weight:700}
+  .band li span{color:var(--mut);font-size:12px}
   ol.list{list-style:none;margin:0;padding:0}
   ol.list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
   .who{min-width:0}
@@ -41,11 +51,13 @@
   .num{text-align:right;white-space:nowrap}
   .close{font-weight:800;font-size:16px;margin:0}
   .margin{font-size:12px;color:var(--mut);margin:2px 0 0}
-  .tight .margin{color:#15803d;font-weight:700}
-  .empty{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:20px;text-align:center;color:var(--mut);font-size:14px;line-height:1.5}
+  .empty{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:18px;color:var(--mut);font-size:14px;line-height:1.55}
   .more{text-align:center;font-size:13px;color:var(--mut);margin-top:8px}
-  .note{font-size:12px;color:var(--warn);background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:16px;line-height:1.5}
-  footer{font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+  .share{width:100%;padding:13px;border-radius:12px;border:1px solid #86efac;background:#f0fdf4;color:#15803d;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;margin-bottom:14px}
+  .share:hover{background:#dcfce7}
+  .note{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.5}
+  .toggle{background:none;border:0;color:var(--brand);font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;padding:8px 0}
+  footer{font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
 <body>
@@ -56,7 +68,7 @@
 
 <div class="wrap">
   <h1>What could I have got with my rank?</h1>
-  <p class="lede">Type your rank, category and quota. You get every college and course where last year's closing rank was your rank or worse &mdash; with the round and how close it was. Free, no login.</p>
+  <p class="lede">Type your rank, category and quota. You get three bands &mdash; safe, likely, reach &mdash; from last year's closing ranks. Free, no login.</p>
 
   <div class="card">
     <div class="row">
@@ -64,34 +76,22 @@
       <input id="rank" type="number" inputmode="numeric" min="1" placeholder="e.g. 8000" autocomplete="off">
     </div>
     <div class="grid">
-      <div class="row">
-        <label for="cat">Category</label>
-        <select id="cat"></select>
-      </div>
-      <div class="row">
-        <label for="quota">Quota</label>
-        <select id="quota"></select>
-      </div>
+      <div class="row"><label for="cat">Category</label><select id="cat"></select></div>
+      <div class="row"><label for="quota">Quota</label><select id="quota"></select></div>
     </div>
     <div class="grid">
-      <div class="row">
-        <label for="exam">Exam</label>
-        <select id="exam"></select>
-      </div>
-      <div class="row">
-        <label for="round">Year and round</label>
-        <select id="round"></select>
-      </div>
+      <div class="row"><label for="exam">Exam</label><select id="exam"></select></div>
+      <div class="row"><label for="round">Year and round</label><select id="round"></select></div>
     </div>
-    <button class="go" id="go">Show my colleges</button>
-    <p class="hint">Closing rank is the worst rank that was allotted that seat. If your rank is at or better than it, you would have been in.</p>
+    <button class="go" id="go">Show my bands</button>
+    <p class="hint">Closing rank is the worst rank allotted that seat. If your rank is at or better than it, you would have been in.</p>
   </div>
 
   <div id="out"></div>
 
   <footer>
-    <p><strong>This is a lookup, not a prediction.</strong> It shows what actually happened in the round you pick, from MCC's own allotment PDFs. Next year's cutoffs will differ &mdash; seats, quotas and the number of candidates all change.</p>
-    <p>Ranks are the All India rank printed in the allotment list. Every figure here comes from the same data as the <a href="./">cutoff finder</a>.</p>
+    <p><strong>A lookup, not a prediction.</strong> These are the closing ranks that actually happened in the round you pick, from MCC's allotment PDFs. Next year differs.</p>
+    <p id="stamp"></p>
   </footer>
 </div>
 
@@ -99,12 +99,12 @@
 const ALIAS = {
   cat: {
     'ur':'Open','general':'Open','gen':'Open','open':'Open','unreserved':'Open',
-    'ur / general':'Open','ur/general':'Open','ur-general':'Open','general / ur':'Open',
+    'ur / general':'Open','ur/general':'Open','general / ur':'Open',
     'obc':'OBC','sc':'SC','st':'ST','ews':'EWS',
     'obc pwd':'OBC PwD','sc pwd':'SC PwD','st pwd':'ST PwD','ews pwd':'EWS PwD','pwd':'Open PwD'
   },
   quota: {
-    'all india':'All India Quota (AIQ)','aiq':'All India Quota (AIQ)','all india quota':'All India Quota (AIQ)',
+    'aiq':'All India Quota (AIQ)','all india':'All India Quota (AIQ)','all india quota':'All India Quota (AIQ)',
     'dnb':'DNB Quota','deemed':'Deemed / Paid Seats Quota','management':'Management / Paid Seats Quota',
     'paid':'Management / Paid Seats Quota','nri':'Non-Resident Indian (NRI) Quota',
     'du':'Delhi University (DU) Quota','delhi university':'Delhi University (DU) Quota',
@@ -113,94 +113,82 @@ const ALIAS = {
     'esi':'Employees State Insurance Scheme (ESI)','afms':'Armed Forces Medical Services (AFMS)'
   }
 };
-
-// Rounds run in this order; the last one present is the real final cutoff.
+const SLUG = { 'NEET PG':'pg', 'NEET UG':'ug', 'INI-CET':'ini' };
 const ROUND_ORDER = ['Mock Round','Open Round','Round 1','Round 2','Round 3','Mop-up Round','Stray Round','Special Stray Round'];
+// margin = closing rank - your rank. Bigger margin = more comfortable.
+const SAFE = 15000, LIKELY = 2000;
 
 const el = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = n => n.toLocaleString('en-IN');
 
-let IDX = null;
-
 function mapAlias(value, table) {
   const v = String(value || '').trim().toLowerCase();
   if (table[v]) return table[v];
-  // 'UR / General', 'OBC / OBC' - take the first part that names a real value
-  for (const part of v.split(/[\/,-]/)) {
-    const p = part.trim();
-    if (table[p]) return table[p];
-  }
+  for (const part of v.split(/[\/,-]/)) { const p = part.trim(); if (table[p]) return table[p]; }
   return null;
 }
 
-function boot(index) {
-  IDX = index;
+const CACHE = {};
+let DATA = null;
+const EXAMS = ['NEET PG', 'NEET UG', 'INI-CET'];
 
-  // exam choices, in the order the data has them
-  const exams = [...new Set(index.rounds.map(r => r.exam))];
-  el('exam').innerHTML = exams.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+async function loadExam(exam) {
+  if (CACHE[exam]) return CACHE[exam];
+  const res = await fetch('./predictor_' + SLUG[exam] + '.json');
+  if (!res.ok) throw new Error('no data');
+  CACHE[exam] = await res.json();
+  return CACHE[exam];
+}
 
-  // categories: the real ones, plus the everyday words a student types
-  const catAliases = ['UR / General','OBC','SC','ST','EWS'];
-  const realCats = index.categories.filter(c => !/PwD|Unspecified|Institute|Institutional/.test(c));
-  el('cat').innerHTML =
-    catAliases.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('') +
-    realCats.filter(c => !catAliases.some(a => a.startsWith(c))).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') +
-    index.categories.filter(c => /PwD/.test(c)).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-
-  el('quota').innerHTML = index.quotas
-    .filter(q => q !== 'Other')
-    .map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join('');
-
-  el('exam').addEventListener('change', () => { refreshRounds(); run(); });
-  el('round').addEventListener('change', run);
-  el('cat').addEventListener('change', run);
-  el('quota').addEventListener('change', run);
-  el('go').addEventListener('click', run);
-  el('rank').addEventListener('input', () => { clearTimeout(window.__t); window.__t = setTimeout(run, 300); });
-  el('rank').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
-
-  refreshRounds();
-
-  // a shared link should reproduce the same answer
-  const p = new URLSearchParams(location.search);
-  if (p.get('rank')) el('rank').value = p.get('rank');
-  if (p.get('cat')) { const m = mapAlias(p.get('cat'), ALIAS.cat) || p.get('cat'); if ([...el('cat').options].some(o => o.value === m)) el('cat').value = m; }
-  if (p.get('quota')) { const m = mapAlias(p.get('quota'), ALIAS.quota) || p.get('quota'); if ([...el('quota').options].some(o => o.value === m)) el('quota').value = m; }
-  if (p.get('exam') && exams.includes(p.get('exam'))) el('exam').value = p.get('exam');
-  refreshRounds();
-  // the option value is 'year|round', so a shared link needs both halves
-  const wantRound = (p.get('year') && p.get('round')) ? p.get('year') + '|' + p.get('round') : p.get('round');
-  if (wantRound && [...el('round').options].some(o => o.value === wantRound)) el('round').value = wantRound;
-  run();
+function fillStatic(data) {
+  if (!el('cat').options.length) {
+    const aliases = ['UR / General','OBC','SC','ST','EWS'];
+    const real = data.categories.filter(c => !/PwD|Unspecified|Institute|Institutional/.test(c));
+    el('cat').innerHTML = aliases.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('')
+      + real.filter(c => !aliases.some(a => a.startsWith(c))).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')
+      + data.categories.filter(c => /PwD/.test(c)).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    el('quota').innerHTML = data.quotas.filter(q => q !== 'Other')
+      .map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join('');
+    el('exam').innerHTML = EXAMS.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+  }
+  if (data.generated) {
+    const d = new Date(data.generated);
+    if (!isNaN(d)) el('stamp').textContent =
+      'Updated ' + d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) +
+      ', compiled from MCC and AIIMS allotment PDFs.';
+  }
 }
 
 function refreshRounds() {
-  const exam = el('exam').value;
-  const rounds = IDX.rounds.filter(r => r.exam === exam);
+  const rounds = DATA.rounds;
   const years = [...new Set(rounds.map(r => r.year))].sort().reverse();
-  const latest = years[0];
-  const inYear = rounds.filter(r => r.year === latest);
+  const inYear = rounds.filter(r => r.year === years[0]);
   inYear.sort((a, b) => ROUND_ORDER.indexOf(a.round) - ROUND_ORDER.indexOf(b.round));
-  // The stray and mop-up rounds only carry the seats nobody took, so they make a
-  // poor default: rank 50,000 in UG 2026 gives 37 seats there against thousands
-  // in Round 3. Default to the last main round.
-  const mainRounds = inYear.filter(r => /^Round \d$/.test(r.round));
-  const final = (mainRounds.length ? mainRounds : inYear)[(mainRounds.length ? mainRounds : inYear).length - 1];
+  const main = inYear.filter(r => /^Round \d$/.test(r.round));
+  const pool = main.length ? main : inYear;
+  const final = pool[pool.length - 1];
 
   const all = rounds.slice().sort((a, b) =>
     a.year === b.year ? ROUND_ORDER.indexOf(a.round) - ROUND_ORDER.indexOf(b.round)
                       : Number(b.year) - Number(a.year));
   el('round').innerHTML = all.map(r => {
-    const label = `${r.year} - ${r.round}`;
+    const v = r.year + '|' + r.round;
     const sel = (r.year === final.year && r.round === final.round) ? ' selected' : '';
-    return `<option value="${esc(r.year + '|' + r.round)}"${sel}>${esc(label)}</option>`;
+    return `<option value="${esc(v)}"${sel}>${esc(r.year + ' - ' + r.round)}</option>`;
   }).join('');
 }
 
+async function selectExam(exam, keepRound) {
+  DATA = await loadExam(exam);
+  fillStatic(DATA);
+  el('exam').value = exam;
+  refreshRounds();
+  if (keepRound && [...el('round').options].some(o => o.value === keepRound)) el('round').value = keepRound;
+}
+
 function run() {
-  if (!IDX) return;
+  if (!DATA) return;
   const rank = parseInt(el('rank').value, 10);
   const out = el('out');
   if (!rank || rank < 1) { out.innerHTML = ''; return; }
@@ -211,80 +199,125 @@ function run() {
   const [year, roundName] = el('round').value.split('|');
   const exam = el('exam').value;
 
-  const R = IDX.rounds.find(r => r.exam === exam && r.year === year && r.round === roundName);
+  const R = DATA.rounds.find(r => r.exam === exam && r.year === year && r.round === roundName);
   if (!R) { out.innerHTML = '<div class="empty">That round is not in the data.</div>'; return; }
 
-  const ci = IDX.categories.indexOf(cat);
-  const qi = IDX.quotas.indexOf(quota);
+  const ci = DATA.categories.indexOf(cat);
+  const qi = DATA.quotas.indexOf(quota);
 
   const hits = [];
-  for (const row of R.rows) {
-    if (row[4] !== ci || row[3] !== qi) continue;
-    if (row[0] < rank) continue;             // closed better than your rank
-    hits.push(row);
+  for (const g of R.g) {
+    if (g.q !== qi || g.c !== ci) continue;
+    let acc = 0;
+    for (let k = 0; k < g.r.length; k++) {
+      acc += g.r[k];
+      if (acc >= rank) hits.push({ rank: acc, inst: g.i[k], crs: g.s[k] });
+    }
   }
-  hits.sort((a, b) => a[0] - b[0]);          // tightest fit first
+
+  const where = `${exam} ${year} ${roundName}`;
+  const params = new URLSearchParams({ rank, cat, quota, exam, year, round: roundName });
+  history.replaceState(null, '', '?' + params.toString());
 
   if (!hits.length) {
-    // Rather than a dead end, say which quota does have seats at this rank.
+    // Name the quotas that do have seats at this rank instead of a dead end.
     const byQuota = new Map();
-    for (const row of R.rows) {
-      if (row[4] !== ci || row[0] < rank) continue;
-      byQuota.set(row[3], (byQuota.get(row[3]) || 0) + 1);
+    for (const g of R.g) {
+      if (g.c !== ci) continue;
+      let acc = 0, n = 0;
+      for (const d of g.r) { acc += d; if (acc >= rank) n++; }
+      if (n) byQuota.set(g.q, (byQuota.get(g.q) || 0) + n);
     }
     const alts = [...byQuota.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const altHtml = alts.length
-      ? `<p style="margin:12px 0 6px">At rank ${fmt(rank)} this round does have seats in:</p>
-         <ul style="list-style:none;padding:0;margin:0">
-         ${alts.map(([qi2, n]) => `<li style="margin:6px 0"><button data-quota="${esc(IDX.quotas[qi2])}"
-            style="background:#ccfbf1;border:1px solid #99f6e4;color:#0f766e;font-weight:800;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:14px">
-            ${esc(IDX.quotas[qi2])} &middot; ${fmt(n)} seat${n === 1 ? '' : 's'}</button></li>`).join('')}
-         </ul>`
-      : `<p style="margin-top:10px">No quota in this round has a seat at rank ${fmt(rank)} or worse. Try an earlier round or a different exam.</p>`;
-    out.innerHTML = `<div class="empty"><strong>Nothing closed at rank ${fmt(rank)} or worse</strong> for ${esc(cat)} in ${esc(quota)}, ${esc(exam)} ${esc(year)} ${esc(roundName)}.${altHtml}</div>`;
+    out.innerHTML = `<div class="empty"><strong>Nothing closed at rank ${fmt(rank)} or worse</strong> for ${esc(cat)} in ${esc(quota)}, ${esc(where)}.`
+      + (alts.length
+        ? `<p style="margin:12px 0 6px">This round does have seats at your rank in:</p>`
+          + alts.map(([q2, n]) => `<p style="margin:6px 0"><button data-quota="${esc(DATA.quotas[q2])}"
+             style="background:#ccfbf1;border:1px solid #99f6e4;color:#0f766e;font-weight:800;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:14px">
+             ${esc(DATA.quotas[q2])} &middot; ${fmt(n)} seat${n === 1 ? '' : 's'}</button></p>`).join('')
+        : `<p style="margin-top:10px">No quota in this round has a seat at that rank. Try an earlier round or another exam.</p>`)
+      + `</div>`;
     out.querySelectorAll('button[data-quota]').forEach(b => b.addEventListener('click', () => {
       el('quota').value = b.dataset.quota; run();
     }));
     return;
   }
 
-  const colleges = new Set(hits.map(h => h[1])).size;
-  const LIMIT = 300;
-  const shown = hits.slice(0, LIMIT);
+  hits.sort((a, b) => a.rank - b.rank);
+  const colleges = new Set(hits.map(h => h.inst)).size;
 
-  const rows = shown.map(h => {
-    const margin = h[0] - rank;
-    const tight = margin <= 500 ? ' tight' : '';
-    const when = `${year} ${roundName}`;
-    return `<li class="${tight}">
-      <div class="who">
-        <p class="coll">${esc(IDX.institutes[h[1]])}</p>
-        <p class="crs">${esc(IDX.courses[h[2]])}</p>
-      </div>
-      <div class="num">
-        <p class="close">${fmt(h[0])}</p>
-        <p class="margin">${margin === 0 ? 'exactly your rank' : '+' + fmt(margin) + ' below you'} &middot; ${esc(when)}</p>
-      </div>
-    </li>`;
-  }).join('');
+  const bands = [
+    { key:'reach',  title:'Reach',  blurb:'closed just past your rank', rows: hits.filter(h => h.rank - rank < LIKELY) },
+    { key:'likely', title:'Likely', blurb:'a comfortable margin',       rows: hits.filter(h => { const m = h.rank - rank; return m >= LIKELY && m < SAFE; }) },
+    { key:'safe',   title:'Safe',   blurb:'closed far below you',       rows: hits.filter(h => h.rank - rank >= SAFE) }
+  ];
+
+  const line = h => `<li><b>${esc(DATA.institutes[h.inst])}</b><span>${esc(DATA.courses[h.crs])} &middot; closed ${fmt(h.rank)}</span></li>`;
+  const bandHtml = bands.map(b => `
+    <div class="band ${b.key}">
+      <h3>${b.title}</h3>
+      <p class="n">${fmt(b.rows.length)}</p>
+      <p class="w">${b.rows.length ? b.blurb : 'nothing in this band'}</p>
+      ${b.rows.length ? `<ul>${b.rows.slice(0, 3).map(line).join('')}</ul>` : ''}
+    </div>`).join('');
+
+  const shareLine = `My NEET rank ${fmt(rank)} (${cat}, ${quota}) — ` +
+    (bands[2].rows.length ? `safe at ${fmt(bands[2].rows.length)} seats` :
+     bands[1].rows.length ? `likely at ${fmt(bands[1].rows.length)} seats` :
+     `reach for ${fmt(bands[0].rows.length)} seats`) +
+    `. Check yours: https://medmania.github.io/medicocutoff/predictor.html?rank=${rank}&cat=${encodeURIComponent(cat)}&quota=${encodeURIComponent(quota)}`;
 
   out.innerHTML = `
+    <div class="bands">${bandHtml}</div>
+    <button class="share" id="shareBtn">Share on WhatsApp</button>
     <div class="card">
-      <p class="count"><b>${fmt(hits.length)}</b> seat${hits.length === 1 ? '' : 's'} closed at rank ${fmt(rank)} or worse</p>
-      <p class="sub">${esc(cat)} &middot; ${esc(quota)} &middot; ${esc(exam)} ${esc(year)} ${esc(roundName)} &middot; across ${fmt(colleges)} college${colleges === 1 ? '' : 's'}</p>
-      <ol class="list">${rows}</ol>
-      ${hits.length > LIMIT ? `<p class="more">Showing the ${LIMIT} closest. Narrow it with a quota or category, or <a href="./?exam=${encodeURIComponent(exam)}&year=${encodeURIComponent(year)}&round=${encodeURIComponent(roundName)}">open the full cutoff list</a>.</p>` : ''}
+      <p style="margin:0 0 4px;font-size:15px;font-weight:800">${fmt(hits.length)} seats closed at rank ${fmt(rank)} or worse</p>
+      <p style="margin:0;font-size:13px;color:var(--mut)">${esc(cat)} &middot; ${esc(quota)} &middot; ${esc(where)} &middot; ${fmt(colleges)} college${colleges === 1 ? '' : 's'}</p>
+      <button class="toggle" id="toggleAll">Show all ${fmt(hits.length)} &darr;</button>
+      <div id="allWrap" style="display:none"><ol class="list">${hits.slice(0, 500).map(h => `
+        <li><div class="who"><p class="coll">${esc(DATA.institutes[h.inst])}</p><p class="crs">${esc(DATA.courses[h.crs])}</p></div>
+        <div class="num"><p class="close">${fmt(h.rank)}</p><p class="margin">+${fmt(h.rank - rank)} &middot; ${esc(year)} ${esc(roundName)}</p></div></li>`).join('')}</ol>
+        ${hits.length > 500 ? `<p class="more">First 500 shown. Narrow it with a quota or category.</p>` : ''}</div>
     </div>
-    <div class="note">Rank ${fmt(rank)} is <strong>All India rank</strong>. "Below you" means the seat closed at a worse rank, so you would have been inside it.</div>`;
+    <div class="note">Your rank ${fmt(rank)} is <strong>All India rank</strong>. "Below you" means the seat closed at a worse rank, so you would have been inside it.</div>`;
 
-  // keep the URL shareable
-  const q = new URLSearchParams({ rank, cat, quota, exam, round: roundName, year });
-  history.replaceState(null, '', '?' + q.toString());
+  el('toggleAll').addEventListener('click', () => {
+    const w = el('allWrap'); const open = w.style.display === 'block';
+    w.style.display = open ? 'none' : 'block';
+    el('toggleAll').textContent = open ? `Show all ${fmt(hits.length)} \u2193` : 'Hide the full list \u2191';
+  });
+  el('shareBtn').addEventListener('click', async () => {
+    const text = shareLine;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(text); el('shareBtn').textContent = 'Copied - paste it in WhatsApp'; }
+    catch (e) { prompt('Copy this:', text); }
+  });
 }
 
-fetch('./rank_index.json').then(r => r.json()).then(boot).catch(() => {
-  el('out').innerHTML = '<div class="empty">Could not load the cutoff data. Please refresh.</div>';
-});
+async function boot() {
+  const p = new URLSearchParams(location.search);
+  const exam = (p.get('exam') && EXAMS.includes(p.get('exam'))) ? p.get('exam') : 'NEET PG';
+  try { await selectExam(exam, (p.get('year') && p.get('round')) ? p.get('year') + '|' + p.get('round') : null); }
+  catch (e) { el('out').innerHTML = '<div class="empty">Could not load the cutoff data. Please refresh.</div>'; return; }
+
+  if (p.get('rank')) el('rank').value = p.get('rank');
+  if (p.get('cat')) { const m = mapAlias(p.get('cat'), ALIAS.cat) || p.get('cat'); if ([...el('cat').options].some(o => o.value === m)) el('cat').value = m; }
+  if (p.get('quota')) { const m = mapAlias(p.get('quota'), ALIAS.quota) || p.get('quota'); if ([...el('quota').options].some(o => o.value === m)) el('quota').value = m; }
+
+  el('exam').addEventListener('change', async () => {
+    el('out').innerHTML = '<div class="empty">Loading ' + esc(el('exam').value) + ' data&hellip;</div>';
+    try { await selectExam(el('exam').value); run(); } catch (e) { el('out').innerHTML = '<div class="empty">Could not load that exam.</div>'; }
+  });
+  el('round').addEventListener('change', run);
+  el('cat').addEventListener('change', run);
+  el('quota').addEventListener('change', run);
+  el('go').addEventListener('click', run);
+  el('rank').addEventListener('input', () => { clearTimeout(window.__t); window.__t = setTimeout(run, 300); });
+  el('rank').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+
+  run();
+}
+boot();
 </script>
 </body>
 </html>

@@ -120,6 +120,17 @@ tr:nth-child(even) td{{background:#f8fafc}}
 .cta{{display:block;text-align:center;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;margin:22px 0}}
 .note{{font-size:.75rem;color:#64748b;margin-top:26px;border-top:1px solid #e2e8f0;padding-top:14px}}
 .scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(to left,rgba(0,0,0,.06),transparent 24px) right/24px 100% no-repeat}}
+@media(max-width:640px){{
+  .scroll{{overflow-x:visible;background:none}}
+  table{{border:0;background:none}}
+  thead{{display:none}}
+  tbody tr{{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;padding:10px 12px}}
+  tbody td{{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;font-size:.82rem;text-align:right}}
+  tbody td::before{{content:attr(data-l);font-weight:700;color:#64748b;text-transform:uppercase;font-size:.68rem;letter-spacing:.04em;text-align:left;flex:0 0 auto}}
+  tbody td.wide{{display:block;text-align:left;font-weight:700;padding-bottom:6px;border-bottom:1px solid #f1f5f9;margin-bottom:4px}}
+  tbody td.wide::before{{display:none}}
+  tbody td.num{{font-variant-numeric:tabular-nums}}
+}}
 @media(max-width:600px){{.stats{{grid-template-columns:1fr 1fr}}table{{font-size:.75rem}}th,td{{padding:6px 5px}}}}
 </style>
 {jsonld}
@@ -197,10 +208,10 @@ def main():
 <table>
 <thead><tr><th>Exam</th><th>Year</th><th>Round</th><th>Course</th><th>Quota</th><th>Category</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Seats</th></tr></thead>
 <tbody>
-{''.join(f'<tr><td>{esc(r["Exam"])}</td><td>{esc(r["Year"])}</td><td>{esc(r["Round"])}</td><td>{esc(r["Course"])}</td><td>{esc(r["Allotted_Quota"])}</td><td>{esc(r["Allotted_Category"])}</td><td class="num">{r["Opening_Rank"]:,}</td><td class="num">{r["Closing_Rank"]:,}</td><td class="num">{r["Total_Seats"]}</td></tr>' for r in shown)}
+{''.join(f'<tr><td data-l="Exam">{esc(r["Exam"])}</td><td data-l="Year">{esc(r["Year"])}</td><td data-l="Round">{esc(r["Round"])}</td><td data-l="Course" class="wide">{esc(r["Course"])}</td><td data-l="Quota">{esc(r["Allotted_Quota"])}</td><td data-l="Category">{esc(r["Allotted_Category"])}</td><td class="num" data-l="Opening">{r["Opening_Rank"]:,}</td><td class="num" data-l="Closing">{r["Closing_Rank"]:,}</td><td class="num" data-l="Seats">{r["Total_Seats"]}</td></tr>' for r in shown)}
 </tbody></table>
 </div>
-{'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. Use the search below for the rest.</p>' if len(rows) > len(shown) else ''}
+{'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. The <a href="' + SITE + '/?tab=college&c=' + esc(name).replace('&', '%26') + '">full list in the app</a> has every row for this college.</p>' if len(rows) > len(shown) else ''}
 <a class="cta" href="{SITE}/?tab=college&c={esc(name)}">Open this college in the app →</a>"""
 
         jsonld = ('<script type="application/ld+json">' + json.dumps({
