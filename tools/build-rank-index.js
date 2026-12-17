@@ -209,6 +209,25 @@ if (pruned) console.log(`rows pruned for unknown colleges: ${pruned}`);
   crs.length = 0; crs.push(...keptC);
 }
 
+// A rank must name a quota the cutoff data offers, or the lookup shows a value
+// the filter cannot produce.
+{
+  const knownQ = new Set(index.quotas);
+  let dropped = 0;
+  for (const r of rounds) {
+    const before = r.rows.length;
+    r.rows = r.rows.filter(row => knownQ.has(qts[row[3]]));
+    dropped += before - r.rows.length;
+  }
+  if (dropped) console.log(`rows pruned for unknown quotas: ${dropped}`);
+  const usedQ = new Map(); const keptQ = [];
+  for (const r of rounds) for (const row of r.rows) {
+    if (!usedQ.has(row[3])) { usedQ.set(row[3], keptQ.length); keptQ.push(qts[row[3]]); }
+    row[3] = usedQ.get(row[3]);
+  }
+  qts.length = 0; qts.push(...keptQ);
+}
+
 // Renumber so the institute table holds only colleges that are actually used.
 {
   const used = new Map();
