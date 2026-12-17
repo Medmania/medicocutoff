@@ -52,8 +52,37 @@ function sameHex(a: string, b: string): boolean {
 }
 
 // Shared by the checkout flow and the webhook.
+//
+// Idempotent on the Razorpay payment id. Razorpay retries a webhook it did not
+// receive a 2xx for, and the checkout handler and the webhook can both fire for
+// the same payment. Whichever arrives first records the payment; a later call
+// finds that row and returns without extending access a second time.
 async function grant(admin: any, userId: string, paymentId: string, orderId: string, amount: number, currency: string) {
-  const paidUntil = new Date();
+  // Record the payment first: it is the idempotency key, and it must exist
+  // before access is handed out.
+  const { error: recordError } = await admin.from("payments").insert({
+    razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
+    amount, currency, status: "captured",
+  });
+
+  if (recordError) {
+    if (recordError.code === "23505") {
+      // Unique violation: this payment was already granted. A webhook retry, or
+      // the checkout flow arriving after the webhook. Do not extend again.
+      const { data } = await admin.from("profiles").select("paid_until").eq("id", userId).maybeSingle();
+      console.log("duplicate grant ignored", { userId, paymentId });
+      return { ok: true, already_granted: true, paid_until: data?.paid_until ?? null };
+    }
+    return { ok: false, reason: "could not record payment", detail: recordError.message };
+  }
+
+  // Extend from the later of now and any access the user still has, so a real
+  // second purchase adds a year instead of overwriting the remainder.
+  const { data: current } = await admin.from("profiles").select("paid_until").eq("id", userId).maybeSingle();
+  const base = current?.paid_until && new Date(current.paid_until) > new Date()
+    ? new Date(current.paid_until)
+    : new Date();
+  const paidUntil = new Date(base);
   paidUntil.setMonth(paidUntil.getMonth() + ACCESS_MONTHS);
 
   // Older profiles tables miss some columns - retry rather than fail after payment.
@@ -72,12 +101,12 @@ async function grant(admin: any, userId: string, paymentId: string, orderId: str
       id: userId, is_paid: true, updated_at: new Date().toISOString(),
     }, { onConflict: "id" }));
   }
-  if (error) return { ok: false, reason: "could not grant access", detail: error.message };
-
-  await admin.from("payments").upsert({
-    razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
-    amount, currency, status: "captured",
-  }, { onConflict: "razorpay_payment_id" });
+  if (error) {
+    // The money is recorded but access was not granted. Log loudly: the row is
+    // there so support can fix the account by hand.
+    console.error("payment recorded but grant failed", { userId, paymentId, error: error.message });
+    return { ok: false, reason: "could not grant access", detail: error.message };
+  }
 
   return { ok: true, paid_until: paidUntil.toISOString() };
 }
