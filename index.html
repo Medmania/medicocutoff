@@ -3627,8 +3627,19 @@ function normalizeCourseName(raw) {
             if (!box) return;
             if (q.length < 2) { box.innerHTML = ''; return; }
             const terms = searchTermsFor(q);
+            // A name that starts with a quota tag ('(AMU) QUOTA JAWAHARLAL NEHRU
+            // MEDICAL COLLEGE') is the same college with junk in front, and it used
+            // to lead the list. Sort by how well the name reads as a college name.
+            const nameScore = n => {
+                let score = 0;
+                if (/^\s*[([]/.test(n)) score += 3;
+                if (/\bQUOTA\b/i.test(n)) score += 3;
+                if (/^(GOVERNMENT|ALL INDIA)\b/i.test(n)) score += 1;
+                return score;
+            };
             const matches = allCleanColleges
                 .filter(n => terms.some(t => n.toLowerCase().includes(t)))
+                .sort((a, b) => nameScore(a) - nameScore(b) || a.length - b.length || a.localeCompare(b))
                 .slice(0, 8);
             if (!matches.length) {
                 box.innerHTML = '<p class="text-xs text-slate-500 px-2 py-2">No college matches that.</p>';
