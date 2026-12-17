@@ -3851,12 +3851,23 @@ function normalizeCourseName(raw) {
                 const hits = (allData || []).filter(r => inScope(r) && r.Opening_Rank && r.Closing_Rank &&
                         wanted >= r.Opening_Rank && wanted <= r.Closing_Rank)
                     .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank))
-                    .slice(0, 1);
-                if (hits.length) {
+                    .slice(0, 3);
+                if (hits.length === 1) {
                     const h = hits[0];
                     html = line(`Rank ${wanted.toLocaleString()} fell inside`,
                         esc(h.Display_Institute),
                         `${esc(h.Display_Course)} · open ${h.Opening_Rank.toLocaleString()} – close ${h.Closing_Rank.toLocaleString()}`);
+                } else if (hits.length > 1) {
+                    // INI-CET runs a medical list and a dental list, and both start
+                    // at rank 1, so one rank can belong to two different people.
+                    // Show every seat it was allotted to rather than picking one.
+                    html = `<div class="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2">
+                        <div class="text-[10px] font-bold uppercase tracking-wide text-indigo-600 mb-1">Rank ${wanted.toLocaleString()} fell inside ${hits.length} seats</div>
+                        ${hits.map(h => `<div class="mb-1 last:mb-0">
+                            <div class="text-sm font-bold text-slate-900 leading-tight">${esc(h.Display_Institute)}</div>
+                            <div class="text-[11px] text-slate-600">${esc(h.Display_Course)} · open ${h.Opening_Rank.toLocaleString()} – close ${h.Closing_Rank.toLocaleString()}</div>
+                        </div>`).join('')}
+                    </div>`;
                 } else {
                     html = `<div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
                         No seat at rank ${wanted.toLocaleString()} in this round.</div>`;
