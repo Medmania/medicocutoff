@@ -15,7 +15,7 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-razorpay-signature",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-const AMOUNT_PAISE = 9900; // ₹99, charged once a year
+const AMOUNT_PAISE = 1900; // ₹19, charged once a year
 const ACCESS_MONTHS = 12;
 
 const json = (b: unknown, s = 200) =>
