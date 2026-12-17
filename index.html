@@ -3346,13 +3346,11 @@ function normalizeCourseName(raw) {
 
             // A narrow search used to show nothing at all to an unpaid user: the more
             // precisely you filtered, the less you saw. Always show at least a few rows.
-            let freePreviewCount = 0;
-            if (!hasAnyFilter) freePreviewCount = 50;
-            else if (totalMatches <= 15) freePreviewCount = Math.min(totalMatches, 5);
-            else if (totalMatches <= 40) freePreviewCount = 5;
-            else if (totalMatches <= 100) freePreviewCount = 10;
-            else if (totalMatches <= 300) freePreviewCount = 20;
-            else freePreviewCount = 30;
+            // One number, not six. The allowance used to change with the query - 50 rows
+            // on the default view, 5 under a narrow filter, 20 here - so nobody could
+            // tell what Rs 19 actually bought. Twenty rows, always.
+            const FREE_ROWS = 20;
+            let freePreviewCount = Math.min(FREE_ROWS, totalMatches);
 
             // 200 rows was a hard stop even after paying.
             let displayData = data;
@@ -3485,9 +3483,13 @@ function normalizeCourseName(raw) {
             const toggle = (!isNaN(window.__userRank) && totalMatches)
                 ? ` <a href="#" id="rankScopeToggle" class="underline font-bold">${window.__rankNarrowed ? 'show all rows' : 'only rows my rank fits'}</a>`
                 : '';
+            // The line said 'Login & Unlock for full list' with nothing to click.
+            const unlockBtn = isPaywalled
+                ? ` <button onclick="triggerRazorpayPayment()" class="ml-1 align-middle bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg whitespace-nowrap">Unlock all &middot; ₹19</button>`
+                : '';
             resultsCount.innerHTML = (isPaywalled
-                ? `Showing preview (${freePreviewCount} of ${totalMatches.toLocaleString()})${rankNote} — Login &amp; Unlock for full list`
-                : `${totalMatches.toLocaleString()} results${rankNote}`) + toggle;
+                ? `Showing the first ${freePreviewCount} of ${totalMatches.toLocaleString()}${rankNote}`
+                : `${totalMatches.toLocaleString()} results${rankNote}`) + unlockBtn + toggle;
             const scopeToggle = document.getElementById('rankScopeToggle');
             if (scopeToggle) scopeToggle.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -4065,14 +4067,24 @@ function normalizeCourseName(raw) {
                 // seat from 2026 January.
                 const examSel = examFilter.value, yearSel = yearFilter.value, roundSel = roundFilter.value;
                 const streamSel2 = streamWanted();
+                // Read the same filters the list reads, so the card cannot answer
+                // with a seat the list is not showing.
+                const collegeQuery = (document.getElementById('collegeSearch')?.value || '').trim().toLowerCase();
+                const coursePicked = (typeof selectedCourseValue === 'string' ? selectedCourseValue : '').trim();
+                const quotaPicked = quotaFilter ? quotaFilter.value : '';
+                const categoryPicked = categoryFilter ? categoryFilter.value : '';
                 const inScope = r => (!examSel || r.Exam === examSel) &&
                                      (!yearSel || r.Year === yearSel) &&
                                      (!roundSel || r.Round === roundSel) &&
                                      (!streamSel2 || r.Stream === streamSel2);
-                const hits = (allData || []).filter(r => inScope(r) && r.Opening_Rank && r.Closing_Rank &&
-                        wanted >= r.Opening_Rank && wanted <= r.Closing_Rank)
-                    .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank))
-                    .slice(0, 3);
+                const allHits = (allData || []).filter(r => inScope(r) && r.Opening_Rank && r.Closing_Rank &&
+                        wanted >= r.Opening_Rank && wanted <= r.Closing_Rank &&
+                        (!collegeQuery || String(r.Display_Institute || '').toLowerCase().includes(collegeQuery)) &&
+                        (!coursePicked || r.Display_Course === coursePicked) &&
+                        (!quotaPicked || r.Display_Quota === quotaPicked) &&
+                        (!categoryPicked || String(r.Allotted_Category) === categoryPicked))
+                    .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank));
+                const hits = allHits.slice(0, 3);
                 if (hits.length === 1) {
                     const h = hits[0];
                     html = line(`Rank ${wanted.toLocaleString()} fell inside`,
@@ -4083,7 +4095,7 @@ function normalizeCourseName(raw) {
                     // at rank 1, so one rank can belong to two different people.
                     // Show every seat it was allotted to rather than picking one.
                     html = `<div class="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2">
-                        <div class="text-[10px] font-bold uppercase tracking-wide text-indigo-600 mb-1">Rank ${wanted.toLocaleString()} fell inside ${hits.length} seats</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wide text-indigo-600 mb-1">Rank ${wanted.toLocaleString()} fell inside ${allHits.length.toLocaleString()} seat${allHits.length === 1 ? '' : 's'}${allHits.length > 3 ? ' — showing 3' : ''}</div>
                         ${hits.map(h => `<div class="mb-1 last:mb-0">
                             <div class="text-sm font-bold text-slate-900 leading-tight">${esc(h.Display_Institute)}</div>
                             <div class="text-[11px] text-slate-600">${esc(h.Display_Course)} · open ${h.Opening_Rank.toLocaleString()} – close ${h.Closing_Rank.toLocaleString()}</div>
