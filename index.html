@@ -3841,7 +3841,14 @@ function normalizeCourseName(raw) {
             } catch (err) { /* fall through to the range answer */ }
 
             if (!html) {
-                const hits = (allData || []).filter(r => r.Opening_Rank && r.Closing_Rank &&
+                // Respect the filters on screen. This used to search every loaded
+                // row, so a rank typed under '2024 January' could answer with a
+                // seat from 2026 January.
+                const examSel = examFilter.value, yearSel = yearFilter.value, roundSel = roundFilter.value;
+                const inScope = r => (!examSel || r.Exam === examSel) &&
+                                     (!yearSel || r.Year === yearSel) &&
+                                     (!roundSel || r.Round === roundSel);
+                const hits = (allData || []).filter(r => inScope(r) && r.Opening_Rank && r.Closing_Rank &&
                         wanted >= r.Opening_Rank && wanted <= r.Closing_Rank)
                     .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank))
                     .slice(0, 1);
