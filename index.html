@@ -234,6 +234,10 @@
                     <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Year</label>
                     <select id="yearFilter" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Years</option></select>
                 </div>
+                <div id="streamWrap" class="hidden">
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Stream</label>
+                    <select id="streamFilter" onchange="filterAndRender()" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">Both streams</option></select>
+                </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-0.5">Round</label>
                     <select id="roundFilter" class="w-full p-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"><option value="">All Rounds</option></select>
@@ -1767,7 +1771,9 @@ function normalizeCourseName(raw) {
             { pattern: /JIPMER.*INTERNAL|JIPMER.*QUOTA/i, standard: 'INI-CET (JIPMER Internal Quota)' },
             { pattern: /NIMHANS.*DOMICILE|KARNATAKA.*DOMICILE/i, standard: 'INI-CET (NIMHANS Domicile Quota)' },
             { pattern: /RURAL\s*AREA\s*SERVICE|\bRAS\b/i, standard: 'INI-CET (Rural Area Service - RAS Quota)' },
-            { pattern: /INI-?CET.*OPEN|INI-?CET.*GENERAL/i, standard: 'INI-CET (Open Seat Quota)' },
+            // Both spellings are the same quota; one label, or the seat modal
+            // cannot match the rank index against the cutoff row.
+            { pattern: /INI-?CET.*OPEN|INI-?CET.*GENERAL/i, standard: 'INI-CET Open Quota' },
             { pattern: /^INI-?CET Quota$/i, standard: 'INI-CET Open Quota' },
             // MCC renamed the paid seats in 2025. 'Management/Paid Seats Quota' ran
             // 2022-2024, 'Self-Financed Merit Seat' from 2025; they are one quota,
@@ -2259,6 +2265,19 @@ function normalizeCourseName(raw) {
         function updateCascadingDropdowns() {
             if (!dataIndex) return;
             const exam = examFilter.value;
+            // The stream control only exists for INI-CET, which runs two merit
+            // lists; NEET UG and NEET PG have a single list each.
+            const streamWrap = document.getElementById('streamWrap');
+            const streamSel = document.getElementById('streamFilter');
+            if (streamWrap && streamSel) {
+                const isIni = exam === 'INI-CET';
+                streamWrap.classList.toggle('hidden', !isIni);
+                if (!isIni) streamSel.value = '';
+                else if (streamSel.options.length <= 1) {
+                    streamSel.innerHTML = '<option value="">Both streams</option>' +
+                        (dataIndex.streams || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+                }
+            }
             const files = dataIndex.files.filter(f => !exam || f.exam === exam);
 
             const years = new Set(files.map(f => f.year));
@@ -3037,6 +3056,9 @@ function normalizeCourseName(raw) {
                 if (exam && String(r.Exam) !== exam) continue;
                 if (year && String(r.Year) !== year) continue;
                 if (round && String(r.Round) !== round) continue;
+                // INI-CET runs a medical and a dental list; a rank only means
+                // something inside one of them.
+                if (streamWanted() && String(r.Stream || '') !== streamWanted()) continue;
 
                 const okQuota = !quota || r.Display_Quota === quota;
                 const okCat = !category || String(r.Allotted_Category) === category;
@@ -3100,6 +3122,11 @@ function normalizeCourseName(raw) {
             // using the full list, because it asks about other years on purpose.
             facetedColleges = [...state.collegeSet].sort();
             return false;
+        }
+
+        function streamWanted() {
+            const el = document.getElementById('streamFilter');
+            return el ? el.value : '';
         }
 
         async function filterAndRender() {
@@ -3845,9 +3872,11 @@ function normalizeCourseName(raw) {
                 // row, so a rank typed under '2024 January' could answer with a
                 // seat from 2026 January.
                 const examSel = examFilter.value, yearSel = yearFilter.value, roundSel = roundFilter.value;
+                const streamSel2 = streamWanted();
                 const inScope = r => (!examSel || r.Exam === examSel) &&
                                      (!yearSel || r.Year === yearSel) &&
-                                     (!roundSel || r.Round === roundSel);
+                                     (!roundSel || r.Round === roundSel) &&
+                                     (!streamSel2 || r.Stream === streamSel2);
                 const hits = (allData || []).filter(r => inScope(r) && r.Opening_Rank && r.Closing_Rank &&
                         wanted >= r.Opening_Rank && wanted <= r.Closing_Rank)
                     .sort((a, b) => (a.Closing_Rank - a.Opening_Rank) - (b.Closing_Rank - b.Opening_Rank))

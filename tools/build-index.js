@@ -70,7 +70,7 @@ function parseFileName(file) {
   return { exam, year, round };
 }
 
-const exams = new Set(), years = new Set(), rounds = new Set();
+const exams = new Set(), years = new Set(), rounds = new Set(), streams = new Set();
 const quotas = new Set(), categories = new Set(), institutes = new Set(), courses = new Set();
 const fileMeta = [];
 let totalRows = 0;
@@ -87,6 +87,7 @@ for (const file of files) {
     const { exam, year, round } = meta;
     exams.add(exam); years.add(year); rounds.add(round);
     if (r.Allotted_Quota) quotas.add(normalizeQuotaName(r.Allotted_Quota));
+    if (r.Stream) streams.add(r.Stream);
     if (r.Allotted_Category) categories.add(normalizeCategory(r.Allotted_Category));
     const inst = getCanonicalCollegeIdentity(r.Allotted_Institute);
     if (inst && inst !== 'N/A') {
@@ -226,6 +227,7 @@ const out = {
   years: [...years].sort(sortYears),
   rounds: [...rounds].sort(),
   quotas: [...quotas].sort(),
+  streams: [...streams].sort(),
   categories: [...categories].sort(),
   institutes: [...canonicalNames].sort(),
   college_map: collegeMap,
