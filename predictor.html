@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank Predictor - NEET PG, NEET UG &amp; INI-CET - MedicoCutoff</title>
+<meta name="description" content="Type your rank, category and quota to see every college and course that closed at your rank or worse in last year's counselling. Free, no login.">
+<link rel="canonical" href="https://medmania.github.io/medicocutoff/predictor.html">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+  :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#0d9488;--brand2:#14b8a6;--warn:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:var(--brand)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:20px}
+  header.top .wrap{padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--brand)}
+  .back{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+  .lede{color:var(--mut);font-size:15px;margin:0 0 22px;line-height:1.5}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:22px}}
+  label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--brand2);outline-offset:1px;border-color:var(--brand2)}
+  .row{margin-bottom:14px}
+  .hint{font-size:12px;color:var(--mut);margin-top:6px}
+  .go{width:100%;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+  .go:hover{background:#0b7c71}
+  .count{font-size:15px;font-weight:800;margin:0 0 4px}
+  .count b{color:var(--brand);font-size:20px}
+  .sub{font-size:13px;color:var(--mut);margin:0 0 16px}
+  ol.list{list-style:none;margin:0;padding:0}
+  ol.list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .who{min-width:0}
+  .coll{font-weight:700;font-size:14px;line-height:1.3;margin:0 0 3px}
+  .crs{font-size:13px;color:var(--mut);margin:0}
+  .num{text-align:right;white-space:nowrap}
+  .close{font-weight:800;font-size:16px;margin:0}
+  .margin{font-size:12px;color:var(--mut);margin:2px 0 0}
+  .tight .margin{color:#15803d;font-weight:700}
+  .empty{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:20px;text-align:center;color:var(--mut);font-size:14px;line-height:1.5}
+  .more{text-align:center;font-size:13px;color:var(--mut);margin-top:8px}
+  .note{font-size:12px;color:var(--warn);background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:16px;line-height:1.5}
+  footer{font-size:12px;color:var(--mut);line-height:1.6;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Medico<span>Cutoff</span></a>
+  <a class="back" href="./">&larr; Cutoff finder</a>
+</div></header>
+
+<div class="wrap">
+  <h1>What could I have got with my rank?</h1>
+  <p class="lede">Type your rank, category and quota. You get every college and course where last year's closing rank was your rank or worse &mdash; with the round and how close it was. Free, no login.</p>
+
+  <div class="card">
+    <div class="row">
+      <label for="rank">Your rank</label>
+      <input id="rank" type="number" inputmode="numeric" min="1" placeholder="e.g. 8000" autocomplete="off">
+    </div>
+    <div class="grid">
+      <div class="row">
+        <label for="cat">Category</label>
+        <select id="cat"></select>
+      </div>
+      <div class="row">
+        <label for="quota">Quota</label>
+        <select id="quota"></select>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="row">
+        <label for="exam">Exam</label>
+        <select id="exam"></select>
+      </div>
+      <div class="row">
+        <label for="round">Year and round</label>
+        <select id="round"></select>
+      </div>
+    </div>
+    <button class="go" id="go">Show my colleges</button>
+    <p class="hint">Closing rank is the worst rank that was allotted that seat. If your rank is at or better than it, you would have been in.</p>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    <p><strong>This is a lookup, not a prediction.</strong> It shows what actually happened in the round you pick, from MCC's own allotment PDFs. Next year's cutoffs will differ &mdash; seats, quotas and the number of candidates all change.</p>
+    <p>Ranks are the All India rank printed in the allotment list. Every figure here comes from the same data as the <a href="./">cutoff finder</a>.</p>
+  </footer>
+</div>
+
+<script>
+const ALIAS = {
+  cat: {
+    'ur':'Open','general':'Open','gen':'Open','open':'Open','unreserved':'Open',
+    'ur / general':'Open','ur/general':'Open','ur-general':'Open','general / ur':'Open',
+    'obc':'OBC','sc':'SC','st':'ST','ews':'EWS',
+    'obc pwd':'OBC PwD','sc pwd':'SC PwD','st pwd':'ST PwD','ews pwd':'EWS PwD','pwd':'Open PwD'
+  },
+  quota: {
+    'all india':'All India Quota (AIQ)','aiq':'All India Quota (AIQ)','all india quota':'All India Quota (AIQ)',
+    'dnb':'DNB Quota','deemed':'Deemed / Paid Seats Quota','management':'Management / Paid Seats Quota',
+    'paid':'Management / Paid Seats Quota','nri':'Non-Resident Indian (NRI) Quota',
+    'du':'Delhi University (DU) Quota','delhi university':'Delhi University (DU) Quota',
+    'ipu':'IP University (IPU) Quota','ip university':'IP University (IPU) Quota',
+    'amu':'Aligarh Muslim University (AMU) Quota','bhu':'Banaras Hindu University (BHU) Quota',
+    'esi':'Employees State Insurance Scheme (ESI)','afms':'Armed Forces Medical Services (AFMS)'
+  }
+};
+
+// Rounds run in this order; the last one present is the real final cutoff.
+const ROUND_ORDER = ['Mock Round','Open Round','Round 1','Round 2','Round 3','Mop-up Round','Stray Round','Special Stray Round'];
+
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => n.toLocaleString('en-IN');
+
+let IDX = null;
+
+function mapAlias(value, table) {
+  const v = String(value || '').trim().toLowerCase();
+  if (table[v]) return table[v];
+  // 'UR / General', 'OBC / OBC' - take the first part that names a real value
+  for (const part of v.split(/[\/,-]/)) {
+    const p = part.trim();
+    if (table[p]) return table[p];
+  }
+  return null;
+}
+
+function boot(index) {
+  IDX = index;
+
+  // exam choices, in the order the data has them
+  const exams = [...new Set(index.rounds.map(r => r.exam))];
+  el('exam').innerHTML = exams.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+
+  // categories: the real ones, plus the everyday words a student types
+  const catAliases = ['UR / General','OBC','SC','ST','EWS'];
+  const realCats = index.categories.filter(c => !/PwD|Unspecified|Institute|Institutional/.test(c));
+  el('cat').innerHTML =
+    catAliases.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('') +
+    realCats.filter(c => !catAliases.some(a => a.startsWith(c))).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') +
+    index.categories.filter(c => /PwD/.test(c)).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+  el('quota').innerHTML = index.quotas
+    .filter(q => q !== 'Other')
+    .map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join('');
+
+  el('exam').addEventListener('change', () => { refreshRounds(); run(); });
+  el('round').addEventListener('change', run);
+  el('cat').addEventListener('change', run);
+  el('quota').addEventListener('change', run);
+  el('go').addEventListener('click', run);
+  el('rank').addEventListener('input', () => { clearTimeout(window.__t); window.__t = setTimeout(run, 300); });
+  el('rank').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+
+  refreshRounds();
+
+  // a shared link should reproduce the same answer
+  const p = new URLSearchParams(location.search);
+  if (p.get('rank')) el('rank').value = p.get('rank');
+  if (p.get('cat')) { const m = mapAlias(p.get('cat'), ALIAS.cat) || p.get('cat'); if ([...el('cat').options].some(o => o.value === m)) el('cat').value = m; }
+  if (p.get('quota')) { const m = mapAlias(p.get('quota'), ALIAS.quota) || p.get('quota'); if ([...el('quota').options].some(o => o.value === m)) el('quota').value = m; }
+  if (p.get('exam') && exams.includes(p.get('exam'))) el('exam').value = p.get('exam');
+  refreshRounds();
+  // the option value is 'year|round', so a shared link needs both halves
+  const wantRound = (p.get('year') && p.get('round')) ? p.get('year') + '|' + p.get('round') : p.get('round');
+  if (wantRound && [...el('round').options].some(o => o.value === wantRound)) el('round').value = wantRound;
+  run();
+}
+
+function refreshRounds() {
+  const exam = el('exam').value;
+  const rounds = IDX.rounds.filter(r => r.exam === exam);
+  const years = [...new Set(rounds.map(r => r.year))].sort().reverse();
+  const latest = years[0];
+  const inYear = rounds.filter(r => r.year === latest);
+  inYear.sort((a, b) => ROUND_ORDER.indexOf(a.round) - ROUND_ORDER.indexOf(b.round));
+  // The stray and mop-up rounds only carry the seats nobody took, so they make a
+  // poor default: rank 50,000 in UG 2026 gives 37 seats there against thousands
+  // in Round 3. Default to the last main round.
+  const mainRounds = inYear.filter(r => /^Round \d$/.test(r.round));
+  const final = (mainRounds.length ? mainRounds : inYear)[(mainRounds.length ? mainRounds : inYear).length - 1];
+
+  const all = rounds.slice().sort((a, b) =>
+    a.year === b.year ? ROUND_ORDER.indexOf(a.round) - ROUND_ORDER.indexOf(b.round)
+                      : Number(b.year) - Number(a.year));
+  el('round').innerHTML = all.map(r => {
+    const label = `${r.year} - ${r.round}`;
+    const sel = (r.year === final.year && r.round === final.round) ? ' selected' : '';
+    return `<option value="${esc(r.year + '|' + r.round)}"${sel}>${esc(label)}</option>`;
+  }).join('');
+}
+
+function run() {
+  if (!IDX) return;
+  const rank = parseInt(el('rank').value, 10);
+  const out = el('out');
+  if (!rank || rank < 1) { out.innerHTML = ''; return; }
+
+  const catRaw = el('cat').value;
+  const cat = mapAlias(catRaw, ALIAS.cat) || catRaw;
+  const quota = el('quota').value;
+  const [year, roundName] = el('round').value.split('|');
+  const exam = el('exam').value;
+
+  const R = IDX.rounds.find(r => r.exam === exam && r.year === year && r.round === roundName);
+  if (!R) { out.innerHTML = '<div class="empty">That round is not in the data.</div>'; return; }
+
+  const ci = IDX.categories.indexOf(cat);
+  const qi = IDX.quotas.indexOf(quota);
+
+  const hits = [];
+  for (const row of R.rows) {
+    if (row[4] !== ci || row[3] !== qi) continue;
+    if (row[0] < rank) continue;             // closed better than your rank
+    hits.push(row);
+  }
+  hits.sort((a, b) => a[0] - b[0]);          // tightest fit first
+
+  if (!hits.length) {
+    // Rather than a dead end, say which quota does have seats at this rank.
+    const byQuota = new Map();
+    for (const row of R.rows) {
+      if (row[4] !== ci || row[0] < rank) continue;
+      byQuota.set(row[3], (byQuota.get(row[3]) || 0) + 1);
+    }
+    const alts = [...byQuota.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const altHtml = alts.length
+      ? `<p style="margin:12px 0 6px">At rank ${fmt(rank)} this round does have seats in:</p>
+         <ul style="list-style:none;padding:0;margin:0">
+         ${alts.map(([qi2, n]) => `<li style="margin:6px 0"><button data-quota="${esc(IDX.quotas[qi2])}"
+            style="background:#ccfbf1;border:1px solid #99f6e4;color:#0f766e;font-weight:800;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:14px">
+            ${esc(IDX.quotas[qi2])} &middot; ${fmt(n)} seat${n === 1 ? '' : 's'}</button></li>`).join('')}
+         </ul>`
+      : `<p style="margin-top:10px">No quota in this round has a seat at rank ${fmt(rank)} or worse. Try an earlier round or a different exam.</p>`;
+    out.innerHTML = `<div class="empty"><strong>Nothing closed at rank ${fmt(rank)} or worse</strong> for ${esc(cat)} in ${esc(quota)}, ${esc(exam)} ${esc(year)} ${esc(roundName)}.${altHtml}</div>`;
+    out.querySelectorAll('button[data-quota]').forEach(b => b.addEventListener('click', () => {
+      el('quota').value = b.dataset.quota; run();
+    }));
+    return;
+  }
+
+  const colleges = new Set(hits.map(h => h[1])).size;
+  const LIMIT = 300;
+  const shown = hits.slice(0, LIMIT);
+
+  const rows = shown.map(h => {
+    const margin = h[0] - rank;
+    const tight = margin <= 500 ? ' tight' : '';
+    const when = `${year} ${roundName}`;
+    return `<li class="${tight}">
+      <div class="who">
+        <p class="coll">${esc(IDX.institutes[h[1]])}</p>
+        <p class="crs">${esc(IDX.courses[h[2]])}</p>
+      </div>
+      <div class="num">
+        <p class="close">${fmt(h[0])}</p>
+        <p class="margin">${margin === 0 ? 'exactly your rank' : '+' + fmt(margin) + ' below you'} &middot; ${esc(when)}</p>
+      </div>
+    </li>`;
+  }).join('');
+
+  out.innerHTML = `
+    <div class="card">
+      <p class="count"><b>${fmt(hits.length)}</b> seat${hits.length === 1 ? '' : 's'} closed at rank ${fmt(rank)} or worse</p>
+      <p class="sub">${esc(cat)} &middot; ${esc(quota)} &middot; ${esc(exam)} ${esc(year)} ${esc(roundName)} &middot; across ${fmt(colleges)} college${colleges === 1 ? '' : 's'}</p>
+      <ol class="list">${rows}</ol>
+      ${hits.length > LIMIT ? `<p class="more">Showing the ${LIMIT} closest. Narrow it with a quota or category, or <a href="./?exam=${encodeURIComponent(exam)}&year=${encodeURIComponent(year)}&round=${encodeURIComponent(roundName)}">open the full cutoff list</a>.</p>` : ''}
+    </div>
+    <div class="note">Rank ${fmt(rank)} is <strong>All India rank</strong>. "Below you" means the seat closed at a worse rank, so you would have been inside it.</div>`;
+
+  // keep the URL shareable
+  const q = new URLSearchParams({ rank, cat, quota, exam, round: roundName, year });
+  history.replaceState(null, '', '?' + q.toString());
+}
+
+fetch('./rank_index.json').then(r => r.json()).then(boot).catch(() => {
+  el('out').innerHTML = '<div class="empty">Could not load the cutoff data. Please refresh.</div>';
+});
+</script>
+</body>
+</html>
