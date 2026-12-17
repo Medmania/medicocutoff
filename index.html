@@ -158,12 +158,12 @@
                     </button>
 
                     <button id="subBtn" onclick="triggerRazorpayPayment()" aria-label="Get 12 months of full access for 19 rupees"
-                            class="hidden items-center gap-1.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-70 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
+                            class="hidden items-center gap-1.5 whitespace-nowrap shrink-0 bg-amber-400 hover:bg-amber-300 disabled:opacity-70 text-slate-950 font-black px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
                         <span id="subBtnSpinner" class="hidden w-3.5 h-3.5 border-2 border-slate-900/30 border-t-slate-900 rounded-full animate-spin"></span>
                         <span id="subBtnLabel"><span class="sm:hidden">Go Pro</span><span class="hidden sm:inline">Go Pro · ₹19</span></span>
                     </button>
 
-                    <button id="login-btn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
+                    <button id="login-btn" onclick="openLoginModal()" class="whitespace-nowrap shrink-0 bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 font-black px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm transition-all shadow-lg shadow-teal-500/20 text-center whitespace-nowrap">
                         <span class="sm:hidden">Login</span><span class="hidden sm:inline">Login / Sign Up</span>
                     </button>
                     
@@ -864,7 +864,7 @@
                 <p class="font-semibold text-amber-800 mb-2">⚠️ Unofficial Student Reference Portal</p>
                 <p class="mb-2">This website is <strong>not affiliated</strong> with MCC, NBE, AIIMS or any government body.</p>
                 <p class="mb-2">Always verify final allotments on official websites.</p>
-                <p class="mb-2"><strong>What is free:</strong> search, filters, sorting and the first 50 rows of any list.
+                <p class="mb-2"><strong>What is free:</strong> search, filters, sorting and a preview of every list.
                 <strong>What costs ₹19 (once):</strong> the full list for a year. No subscription, no auto-renew.</p>
                 <p>By proceeding you accept the full Terms & Legal Disclaimer.</p>
             </div>
@@ -921,7 +921,7 @@
                 <div><h4 class="font-bold text-slate-800 text-sm mb-1">2. Limitation of Liability</h4><p>Data is compiled from public allotment PDFs. No guarantees of accuracy. Use at your own risk.</p></div>
                 <div><h4 class="font-bold text-slate-800 text-sm mb-1">3. Fair Use & Trademarks</h4><p>All trademarks belong to their respective owners and are used for reference only.</p></div>
                 <div><h4 class="font-bold text-slate-800 text-sm mb-1">4. Payments &amp; Access</h4>
-                <p>Searching, filtering and the first 50 rows of every list are free and need no account.
+                <p>Searching, filtering and a preview of every list are free and need no account.
                 A one-time payment of ₹19 opens the full lists for a year. It is not a subscription and does not renew.</p>
                 <p>It is a charge for access, not a donation — nothing is charged unless you choose to unlock.
                 Refunds and billing questions: use the contact link in the footer.</p></div>
@@ -2281,7 +2281,13 @@ function normalizeCourseName(raw) {
             const files = dataIndex.files.filter(f => !exam || f.exam === exam);
 
             const years = new Set(files.map(f => f.year));
-            const rounds = new Set(files.map(f => f.round));
+            // Only offer rounds that exist for the chosen year. NEET PG 2026 has
+            // just Round 1, and the menu was still listing Round 2, 3, Mop-up
+            // and Stray, all of which return nothing.
+            const yearNow = yearFilter.value;
+            const roundScope = yearNow ? files.filter(f => f.year === yearNow) : files;
+            const rounds = new Set(roundScope.map(f => f.round));
+            if (roundFilter.value && !rounds.has(roundFilter.value)) roundFilter.value = '';
             // Quotas and categories differ per exam: INI-CET has one quota and no PwD
             // rows, so showing NEET PG's list there offered filters that matched nothing.
             const quotas = new Set(files.flatMap(f => f.quotas || dataIndex.quotas));
@@ -2427,8 +2433,8 @@ function normalizeCourseName(raw) {
             body: 'Tap “Search a college” to see every round a college has appeared in, across all years, in one list.' },
           { icon: '📊', title: 'Rank lookup and Compare',
             body: 'Rank lookup answers “what did rank 5,000 get?”. Compare puts the same college side by side across years and shows what got easier or tougher.' },
-          { icon: '🔓', title: 'The first 50 rows are free',
-            body: 'Search, filters and the first 50 rows of any list cost nothing. ₹19 once unlocks everything for a year — no subscription, no auto-renew.' }
+          { icon: '🔓', title: 'Every list opens with a free preview',
+            body: 'Search and filters are free, and every list shows a preview of its first rows. ₹19 once unlocks the full lists for a year — no subscription, no auto-renew.' }
         ];
         let tourAt = 0;
 

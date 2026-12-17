@@ -119,7 +119,7 @@ tr:nth-child(even) td{{background:#f8fafc}}
 .num{{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}}
 .cta{{display:block;text-align:center;background:#4f46e5;color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;margin:22px 0}}
 .note{{font-size:.75rem;color:#64748b;margin-top:26px;border-top:1px solid #e2e8f0;padding-top:14px}}
-.scroll{{overflow-x:auto}}
+.scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(to left,rgba(0,0,0,.06),transparent 24px) right/24px 100% no-repeat}}
 @media(max-width:600px){{.stats{{grid-template-columns:1fr 1fr}}table{{font-size:.75rem}}th,td{{padding:6px 5px}}}}
 </style>
 {jsonld}
@@ -185,18 +185,19 @@ def main():
                 + (f", best closing rank {best:,}" if best else "") + ".")
 
         body = f"""<h1>{esc(name)} — Cutoffs</h1>
-<p class="sub">NEET PG and INI-CET seat allotment results, {esc(years[0])} to {esc(years[-1])}. Opening and closing All India ranks by course, quota and category.</p>
+<p class="sub">NEET UG, NEET PG and INI-CET seat allotment results, {esc(years[0])} to {esc(years[-1])}. Opening and closing All India ranks by course, quota and category.</p>
 <div class="stats">
   <div class="stat"><b>{len(rows)}</b><span>Cutoff rows</span></div>
   <div class="stat"><b>{seats:,}</b><span>Seats</span></div>
   <div class="stat"><b>{best:,}</b><span>Best closing rank</span></div>
 </div>
 <h2>Every round at {esc(name)}</h2>
+<p class="sub" style="margin:0 0 6px">Scroll the table sideways for the opening and closing ranks.</p>
 <div class="scroll">
 <table>
-<thead><tr><th>Year</th><th>Round</th><th>Course</th><th>Quota</th><th>Category</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Seats</th></tr></thead>
+<thead><tr><th>Exam</th><th>Year</th><th>Round</th><th>Course</th><th>Quota</th><th>Category</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Seats</th></tr></thead>
 <tbody>
-{''.join(f'<tr><td>{esc(r["Year"])}</td><td>{esc(r["Round"])}</td><td>{esc(r["Course"])}</td><td>{esc(r["Allotted_Quota"])}</td><td>{esc(r["Allotted_Category"])}</td><td class="num">{r["Opening_Rank"]:,}</td><td class="num">{r["Closing_Rank"]:,}</td><td class="num">{r["Total_Seats"]}</td></tr>' for r in shown)}
+{''.join(f'<tr><td>{esc(r["Exam"])}</td><td>{esc(r["Year"])}</td><td>{esc(r["Round"])}</td><td>{esc(r["Course"])}</td><td>{esc(r["Allotted_Quota"])}</td><td>{esc(r["Allotted_Category"])}</td><td class="num">{r["Opening_Rank"]:,}</td><td class="num">{r["Closing_Rank"]:,}</td><td class="num">{r["Total_Seats"]}</td></tr>' for r in shown)}
 </tbody></table>
 </div>
 {'<p class="sub" style="margin-top:10px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. Use the search below for the rest.</p>' if len(rows) > len(shown) else ''}
