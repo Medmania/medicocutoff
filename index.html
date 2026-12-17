@@ -747,9 +747,9 @@
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
                         📊 Year-over-Year Cutoff Comparison
-                        <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">PRO Feature</span>
+                        <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">Included in ₹19</span>
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">Compare opening & closing ranks of any college / course across years. Data auto-updates when new sessions are added.</p>
+                    <p class="text-xs text-slate-500 mt-1">Compare opening &amp; closing ranks of any college / course across years. Pick two or more years and a college or course. Data auto-updates when new sessions are added.</p>
                 </div>
                 <button onclick="closeComparePanel()" aria-label="Close comparison" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
             </div>
@@ -812,6 +812,21 @@
             </div>
 
             <!-- Results -->
+            <div id="cmpExample" class="rounded-xl border border-slate-200 bg-slate-50 p-3 mt-2">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wide bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Example</span>
+                    <span class="text-xs text-slate-500">ACSR Government Medical College, Nellore &middot; MD General Medicine &middot; All India / Open &middot; Round 3</span>
+                </div>
+                <table class="w-full text-xs">
+                    <thead><tr class="text-slate-500"><th class="text-left font-semibold pb-1">Year</th><th class="text-right font-semibold pb-1">Opening</th><th class="text-right font-semibold pb-1">Closing</th><th class="text-right font-semibold pb-1">Change</th></tr></thead>
+                    <tbody class="font-semibold text-slate-800">
+                        <tr><td class="py-0.5">2024</td><td class="text-right">3,827</td><td class="text-right">4,095</td><td class="text-right text-slate-400">&mdash;</td></tr>
+                        <tr><td class="py-0.5">2025</td><td class="text-right">2,435</td><td class="text-right">2,435</td><td class="text-right text-rose-600">&minus;1,660 tougher</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-[11px] text-slate-500 mt-2">Pick a college or course above and two or more years to run your own.</p>
+            </div>
+
             <div id="cmpResultsArea" class="hidden">
                 <div id="cmpSummary" class="flex flex-wrap gap-1.5 mb-3"></div>
 
@@ -2124,6 +2139,11 @@ function normalizeCourseName(raw) {
             if (name === 'college') ensureCollegeTabReady();
             if (name === 'compare') {
                 populateCompareDropdowns();
+                // Carry the college they were just reading instead of an empty form.
+                if (cmpSelectedColleges.length === 0 && typeof collegeName === 'string' && collegeName) {
+                    cmpSelectedColleges = [collegeName];
+                    if (typeof renderCmpSelectedColleges === 'function') renderCmpSelectedColleges();
+                }
                 if (cmpSelectedYears.size === 0 && dataIndex) {
                     defaultCmpYears().forEach(y => cmpSelectedYears.add(y));
                     renderCmpYears();
@@ -2670,22 +2690,57 @@ function normalizeCourseName(raw) {
         function renderCmpYears() {
             const examEl = document.getElementById('cmpExamFilter');
             const exam = examEl ? examEl.value : '';
-            const years = dataIndex
-                ? [...new Set(dataIndex.files.filter(f => !exam || f.exam === exam).map(f => f.year))].sort().reverse()
-                : [];
             const container = document.getElementById('cmpYearsContainer');
-            container.innerHTML = years.map(y => {
-                const checked = cmpSelectedYears.has(y) ? 'checked' : '';
-                const active = cmpSelectedYears.has(y) ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : '';
-                // With All Exams the bare year is ambiguous: '2026' is NEET PG while
-                // '2026 (July)' is an INI-CET session. Name the exam when it matters.
-                const label = exam ? y : (y.includes('(') ? `INI-CET ${y}` : `NEET PG ${y}`);
-                return `<label class="inline-flex items-center gap-1 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold cursor-pointer hover:border-indigo-400 ${active}">
-                    <input type="checkbox" value="${y}" ${checked} onchange="toggleCmpYear('${y}')" class="rounded text-indigo-600">
-                    ${label}
-                </label>`;
-            }).join('');
+            if (!dataIndex) { container.innerHTML = ''; return; }
+
+            const files = dataIndex.files.filter(f => !exam || f.exam === exam);
+            // Years were one flat list with INI-CET sessions interleaved among the
+            // NEET ones ('2026 (July)' sitting next to '2026'). Group them by exam,
+            // and let the student pick a span instead of ticking thirteen boxes.
+            const byExam = new Map();
+            for (const f of files) {
+                if (!byExam.has(f.exam)) byExam.set(f.exam, new Set());
+                byExam.get(f.exam).add(f.year);
+            }
+
+            const chip = (y, label) => {
+                const on = cmpSelectedYears.has(y);
+                return `<label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer border ${
+                    on ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'bg-white border-slate-200 text-slate-600'}">
+                    <input type="checkbox" value="${esc(y)}" ${on ? 'checked' : ''} onchange="toggleCmpYear('${esc(y)}')" class="rounded text-indigo-600">
+                    ${esc(label)}</label>`;
+            };
+
+            let html = `<div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="text-[11px] font-bold uppercase text-slate-500 mr-1">Quick pick</span>
+                <button type="button" onclick="pickCmpSpan(3)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-600 text-white">Last 3 years</button>
+                <button type="button" onclick="pickCmpSpan(2)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700">Last 2</button>
+                <button type="button" onclick="pickCmpSpan(0)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700">Clear</button>
+            </div>`;
+
+            for (const [ex, set] of byExam) {
+                const years = [...set].sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+                html += `<div class="mb-1.5"><span class="text-[10px] font-bold uppercase tracking-wide text-slate-400">${esc(ex)}</span>
+                    <div class="flex flex-wrap gap-1.5 mt-1">${years.map(y => chip(y, y)).join('')}</div></div>`;
+            }
+            container.innerHTML = html;
         }
+
+        // 'Last 3 years' rather than thirteen checkboxes: the recent years are what
+        // anyone comparing cutoffs actually wants.
+        window.pickCmpSpan = function (n) {
+            cmpSelectedYears.clear();
+            if (n > 0) {
+                const exam = document.getElementById('cmpExamFilter').value;
+                const years = [...new Set(dataIndex.files.filter(f => !exam || f.exam === exam).map(f => f.year))]
+                    .sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))
+                    .slice(0, n);
+                for (const y of years) cmpSelectedYears.add(y);
+            }
+            renderCmpYears();
+            const area = document.getElementById('cmpResultsArea');
+            if (area && !area.classList.contains('hidden')) runComparison();
+        };
 
         window.toggleCmpYear = function (year) {
             if (cmpSelectedYears.has(year)) cmpSelectedYears.delete(year);
@@ -2839,10 +2894,39 @@ function normalizeCourseName(raw) {
             }
 
             if (subset.length === 0) {
-                status.innerHTML = '<span class="text-rose-600">No matching records found for these filters</span>';
+                // Name the field that is actually empty rather than making the
+                // student guess which of six inputs is at fault.
+                const base = allData.filter(item => {
+                    if (exam && String(item.Exam) !== exam) return false;
+                    if (!years.includes(String(item.Year))) return false;
+                    return true;
+                });
+                let why = 'There are no rows for this exam in the years you picked.';
+                if (base.length) {
+                    const withCollege = cmpSelectedColleges.length
+                        ? base.filter(i => cmpSelectedColleges.includes(i.Display_Institute))
+                        : base;
+                    if (cmpSelectedColleges.length && !withCollege.length) {
+                        why = `No rows for ${cmpSelectedColleges.map(esc).join(', ')} in ${years.join(', ')}. Try another year.`;
+                    } else if (quota && !withCollege.some(i => i.Display_Quota === quota)) {
+                        why = `No rows in the <strong>${esc(quota)}</strong> quota for these years. Try All Quotas.`;
+                    } else if (category && !withCollege.some(i => String(i.Allotted_Category) === category)) {
+                        why = `No rows for the <strong>${esc(category)}</strong> category here. Try another category.`;
+                    } else if (round && !withCollege.some(i => String(i.Round) === round)) {
+                        why = `No rows in <strong>${esc(round)}</strong> for these years. Try All Rounds.`;
+                    } else if (cmpSelectedCourses.length) {
+                        why = `No rows for that course. Try a shorter search, e.g. "Radio".`;
+                    } else {
+                        why = 'No rows match this combination. Try All Quotas or All Rounds.';
+                    }
+                }
+                status.innerHTML = `<span class="text-rose-600">${why}</span>`;
                 document.getElementById('cmpResultsArea').classList.add('hidden');
                 return;
             }
+
+            const ex = document.getElementById('cmpExample');
+            if (ex) ex.classList.add('hidden');
 
             const groups = {};
             subset.forEach(item => {
