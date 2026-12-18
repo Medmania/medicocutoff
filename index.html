@@ -1114,7 +1114,11 @@
                     } else {
                         window.userHasPaid = false;
                         proBadge.classList.add('hidden');
-                        await supabaseClient.from('profiles').update({ is_paid: false }).eq('id', userId);
+                        // No write here: the browser may not touch the entitlement
+                        // columns. paid_until is the only truth, and this page
+                        // already treats a past date as expired. The trigger on
+                        // profiles rejects this update anyway, so it was a failed
+                        // round trip on every expired session.
                     }
                 } else {
                     window.userHasPaid = false;
