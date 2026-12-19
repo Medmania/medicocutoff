@@ -83,11 +83,75 @@ def slugify(name, seen):
     seen.add(s)
     return s
 
+PROFILES = {}
+_prof_path = os.path.join(os.path.dirname(__file__), 'college-profiles.json')
+if os.path.exists(_prof_path):
+    with open(_prof_path, encoding='utf-8') as _fh:
+        PROFILES = json.load(_fh)
+
 WEBSITES = {}
 _web_path = os.path.join(os.path.dirname(__file__), 'college-websites.json')
 if os.path.exists(_web_path):
     with open(_web_path, encoding='utf-8') as _fh:
         WEBSITES = json.load(_fh)
+
+
+def render_profile(p):
+    """The researched profile, in the order a student reads it: the numbers
+    first, then what the college is actually like, then the departments."""
+    if not p:
+        return ''
+    esc_ = lambda t: (str(t).replace('&', '&amp;').replace('<', '&lt;')
+                      .replace('>', '&gt;').replace('"', '&quot;'))
+    facts = [('State', p.get('state')), ('Beds', p.get('beds')),
+             ('PG stipend (Yr 1)', p.get('stipend')), ('Service bond', p.get('bond')),
+             ('Internal PG quota', p.get('internal_quota'))]
+    facts = [(k, v) for k, v in facts if v]
+    fact_html = ''
+    if facts:
+        cells = ''.join(f'<div class="fact"><span>{esc_(k)}</span><b>{esc_(v)}</b></div>'
+                        for k, v in facts)
+        fact_html = f'<div class="facts">{cells}</div>'
+
+    def block(title, body, tone=''):
+        if not body:
+            return ''
+        return (f'<div class="pblock {tone}"><h3>{esc_(title)}</h3>'
+                f'<p>{esc_(body)}</p></div>')
+
+    depts = [('Medicine & super-specialty', p.get('dept_medicine')),
+             ('General surgery & ortho', p.get('dept_surgery')),
+             ('Ophthalmology', p.get('dept_ophthal')),
+             ('OBGYN & paediatrics', p.get('dept_obgyn')),
+             ('Other highlights', p.get('dept_other'))]
+    dept_html = ''.join(f'<div class="dept"><h4>{esc_(t)}</h4><p>{esc_(b)}</p></div>'
+                        for t, b in depts if b)
+
+    culture = [('Ragging & enforcement', p.get('ragging')),
+               ('Senior-junior relations', p.get('seniors')),
+               ('Work-life balance', p.get('worklife')),
+               ('Learning environment', p.get('culture'))]
+    culture_html = ''.join(f'<div class="dept"><h4>{esc_(t)}</h4><p>{esc_(b)}</p></div>'
+                           for t, b in culture if b)
+
+    src = p.get('sources') or ''
+    meta = ' - '.join(x for x in [
+        (f"Verified {esc_(p.get('verified'))}" if p.get('verified') else ''),
+        (esc_(p.get('confidence')) if p.get('confidence') else '')] if x)
+
+    parts = ['<section class="profile">', '<h2>What this college is actually like</h2>', fact_html]
+    parts.append(block('What it does well', p.get('pros'), 'good'))
+    parts.append(block('What to know before you rank it', p.get('cons'), 'warn'))
+    if dept_html:
+        parts.append(f'<h3 class="sect">Departments</h3><div class="depts">{dept_html}</div>')
+    if culture_html:
+        parts.append(f'<h3 class="sect">Culture and day-to-day</h3><div class="depts">{culture_html}</div>')
+    if src:
+        parts.append(f'<p class="src"><b>Sources:</b> {esc_(src)}</p>')
+    if meta:
+        parts.append(f'<p class="src">{meta}</p>')
+    parts.append('</section>')
+    return ''.join(parts)
 
 def page_shell(title, description, canonical, body, jsonld=''):
     return f"""<!DOCTYPE html>
@@ -112,7 +176,23 @@ a{{color:#4f46e5}}h1{{font-size:1.5rem;line-height:1.25;margin:18px 0 6px}}h2{{f
 .stat{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}}
 .stat b{{display:block;font-size:1.15rem;color:#4338ca}}
 .stat span{{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}}
-.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}}
+  .profile{{margin:26px 0 8px}}
+  .facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}}
+  .fact{{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}}
+  .fact span{{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:3px}}
+  .fact b{{font-size:.85rem;color:#0f172a;line-height:1.35;display:block}}
+  .pblock{{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #6366f1;border-radius:10px;padding:12px 14px;margin:10px 0}}
+  .pblock.good{{border-left-color:#10b981}}
+  .pblock.warn{{border-left-color:#f59e0b}}
+  .pblock h3{{margin:0 0 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:#475569}}
+  .pblock p{{margin:0;font-size:.9rem;line-height:1.55;color:#334155}}
+  .sect{{margin:18px 0 8px;font-size:.95rem;color:#0f172a}}
+  .depts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}}
+  .dept{{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}}
+  .dept h4{{margin:0 0 4px;font-size:.78rem;color:#4338ca}}
+  .dept p{{margin:0;font-size:.84rem;line-height:1.5;color:#475569}}
+  .src{{font-size:.72rem;color:#94a3b8;margin:10px 0 0;line-height:1.5;word-break:break-word}}
+  .cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}}
 .card{{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;text-decoration:none;transition:border-color .15s,box-shadow .15s}}
 .card:hover{{border-color:#818cf8;box-shadow:0 2px 10px rgba(79,70,229,.12)}}
 .cname{{display:block;font-weight:700;font-size:.86rem;color:#1e293b;line-height:1.35}}
@@ -202,6 +282,8 @@ def main():
                 f"Opening and closing ranks by course, quota and category"
                 + (f", best closing rank {best:,}" if best else "") + ".")
 
+        profile_html = render_profile(PROFILES.get(original, {}))
+
         # The official site, where one is known. Only from a source we can name:
         # a guessed address is worse than no link.
         # The page shows a title-cased name; the map is keyed by the canonical one,
@@ -219,6 +301,7 @@ def main():
   <div class="stat"><b>{seats:,}</b><span>Seats</span></div>
   <div class="stat"><b>{best:,}</b><span>Best closing rank</span></div>
 </div>
+{profile_html}
 <h2>Every round at {esc(name)}</h2>
 {'<p class="sub" style="margin:0 0 8px">Showing the ' + str(len(shown)) + ' most recent of ' + str(len(rows)) + ' rows. The <a href="' + SITE + '/?tab=college&c=' + esc(name).replace('&', '%26') + '">full list in the app</a> has every row.</p>' if len(rows) > len(shown) else ''}
 <p class="sub scrollhint" style="margin:0 0 6px">Scroll the table sideways for the opening and closing ranks.</p>
