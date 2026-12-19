@@ -179,6 +179,11 @@
                                 <span id="valid-till" class="text-[10px] text-slate-300"></span>
                             </span>
                         </div>
+                        <button onclick="startTour()" title="Show the guide again" aria-label="Show the guide"
+                                class="bg-slate-700/60 hover:bg-slate-600/80 text-slate-100 border border-slate-500/60 text-xs font-bold w-7 h-7 rounded-lg transition">?</button>
+                        <button id="admin-btn" onclick="openAdmin()" class="hidden bg-slate-700/60 hover:bg-slate-600/80 text-slate-100 border border-slate-500/60 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                            Admin
+                        </button>
                         <button id="logout-btn" onclick="handleLogout()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition" aria-label="Log out">
                             Logout
                         </button>
@@ -864,8 +869,11 @@
 
 
     <!-- First-run guide: one card per feature, Next or Skip all. -->
-    <div id="tourOverlay" class="hidden fixed inset-0 z-[70] bg-slate-900/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6">
+    <div id="tourOverlay" class="hidden fixed inset-0 z-[70] p-4" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+        <!-- The dimming is the ring's own shadow, so whatever it points at stays lit. -->
+        <div id="tourSpot" class="absolute rounded-2xl pointer-events-none transition-all duration-300 ease-out"
+             style="box-shadow:0 0 0 9999px rgba(15,23,42,.78);"></div>
+        <div id="tourCard" class="absolute bg-white rounded-2xl shadow-2xl w-[calc(100%-2rem)] max-w-md p-5 sm:p-6 transition-all duration-300 ease-out">
             <div class="flex items-center justify-between mb-2">
                 <span id="tourStep" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Step 1 of 5</span>
                 <button onclick="endTour()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Skip all</button>
@@ -880,6 +888,33 @@
             <div class="flex gap-1.5 justify-center mt-3" id="tourDots"></div>
         </div>
     </div>
+    <!-- ==================== ADMIN ==================== -->
+    <!-- Only reachable by an account on the admins table; the function refuses
+         every action for anyone else, so hiding the button is convenience, not
+         the security. -->
+    <div id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center z-[65] p-3 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-slate-200">
+                <div>
+                    <h3 id="adminTitle" class="text-lg font-extrabold text-slate-900">Accounts</h3>
+                    <p id="adminSummary" class="text-xs text-slate-500 mt-0.5">Loading…</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="loadAdminUsers()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">Refresh</button>
+                    <button onclick="closeAdmin()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2">Close</button>
+                </div>
+            </div>
+            <div class="px-4 sm:px-5 pt-3">
+                <input id="adminSearch" type="text" placeholder="Filter by email…" oninput="renderAdminUsers()"
+                       class="w-full p-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+            <div id="adminList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2"></div>
+            <div class="px-4 sm:px-5 py-3 border-t border-slate-200 text-[11px] text-slate-500">
+                Granting records a ₹0 <code>admin_grant_…</code> row in the payments ledger, so a comped account is never mistaken for money received.
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODALS ==================== -->
     <div id="loginGateModal" role="dialog" aria-modal="true" aria-labelledby="loginGateTitle" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[55] p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
@@ -1090,6 +1125,9 @@
                 document.getElementById('user-info').classList.add('flex');
                 document.getElementById('user-email').innerText = session.user.email;
                 await checkPaymentStatus(session.user.id);
+                // The Admin button is the only thing this reveals; the function
+                // refuses every action for an account that is not an admin.
+                checkAdmin();
             } else {
                 document.getElementById('login-btn').classList.remove('hidden');
                 document.getElementById('user-info').classList.add('hidden');
@@ -2591,20 +2629,157 @@ function normalizeCourseName(raw) {
         };
 
 
+
+        // ========== ADMIN ==========
+        // Listing every account and handing out access are service-role actions:
+        // the trigger on profiles refuses entitlement writes from a browser, so
+        // both go through the admin-users function, which checks the caller
+        // against the admins table before doing anything.
+        let adminUsers = [];
+        let adminLoaded = false;
+
+        async function adminCall(payload) {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) throw new Error('not signed in');
+            const res = await fetch(SUPABASE_URL + '/functions/v1/admin-users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: 'Bearer ' + session.access_token,
+                    apikey: SUPABASE_ANON_KEY
+                },
+                body: JSON.stringify(payload)
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || body.ok === false) throw new Error(body.reason || ('HTTP ' + res.status));
+            return body;
+        }
+
+        // Called after sign-in: the button exists only for an admin.
+        window.checkAdmin = async function () {
+            const btn = document.getElementById('admin-btn');
+            if (!btn) return;
+            if (!supabaseClient) { btn.classList.add('hidden'); return; }
+            try {
+                const r = await adminCall({ action: 'whoami' });
+                btn.classList.toggle('hidden', !r.is_admin);
+            } catch (e) { btn.classList.add('hidden'); }
+        };
+
+        window.openAdmin = async function () {
+            const m = document.getElementById('adminModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            if (!adminLoaded) await loadAdminUsers();
+        };
+        window.closeAdmin = function () {
+            const m = document.getElementById('adminModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        };
+
+        window.loadAdminUsers = async function () {
+            const list = document.getElementById('adminList');
+            const sum = document.getElementById('adminSummary');
+            list.innerHTML = '<p class="text-sm text-slate-500">Loading…</p>';
+            try {
+                const r = await adminCall({ action: 'list' });
+                adminUsers = r.users || [];
+                adminLoaded = true;
+                const active = adminUsers.filter(u => u.active).length;
+                const paying = adminUsers.filter(u => u.payments > 0).length;
+                sum.textContent = `${adminUsers.length} accounts · ${active} with access · ${paying} with a payment on file`;
+                renderAdminUsers();
+            } catch (err) {
+                list.innerHTML = '<p class="text-sm text-rose-600">' + esc(err.message) + '</p>';
+                sum.textContent = 'Could not load';
+            }
+        };
+
+        const fmtDate = iso => {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        };
+
+        window.renderAdminUsers = function () {
+            const q = (document.getElementById('adminSearch').value || '').trim().toLowerCase();
+            const list = document.getElementById('adminList');
+            const rows = adminUsers.filter(u => !q || String(u.email || '').toLowerCase().includes(q));
+            if (!rows.length) { list.innerHTML = '<p class="text-sm text-slate-500">No account matches that.</p>'; return; }
+            list.innerHTML = rows.map(u => {
+                const who = u.email ? esc(u.email) : '<span class="text-slate-400">no email</span>';
+                const badge = u.active
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ACTIVE</span>'
+                    : (u.is_paid
+                        ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">EXPIRED</span>'
+                        : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">FREE</span>');
+                const money = u.payments
+                    ? `${u.payments} payment${u.payments > 1 ? 's' : ''} · ₹${u.paid_total}`
+                    : 'no payment on file';
+                return `<div class="border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-sm font-bold text-slate-900 truncate">${who}</span>${badge}
+                            ${u.is_self ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">YOU</span>' : ''}
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">
+                            joined ${fmtDate(u.joined)} · access until ${fmtDate(u.paid_until)} · ${esc(money)}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="adminGrant('${u.id}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Grant 12m</button>
+                        ${u.is_paid && !u.is_self ? `<button onclick="adminRevoke('${u.id}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Revoke</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        };
+
+        window.adminGrant = async function (userId) {
+            try {
+                const r = await adminCall({ action: 'grant', user_id: userId, months: 12 });
+                await loadAdminUsers();
+                setStatus(`Access granted to ${r.email || 'account'} until ${fmtDate(r.paid_until)}.`);
+            } catch (err) { setStatus('Could not grant: ' + err.message); }
+        };
+
+        window.adminRevoke = async function (userId) {
+            if (!confirm('Take access away from this account?')) return;
+            try {
+                await adminCall({ action: 'revoke', user_id: userId });
+                await loadAdminUsers();
+                setStatus('Access revoked.');
+            } catch (err) { setStatus('Could not revoke: ' + err.message); }
+        };
+
         // ========== FIRST-RUN GUIDE ==========
+        // Each step names the element it is talking about. The card dims everything
+        // else and lights that one up, so the guide points at the thing instead of
+        // describing it.
         const TOUR = [
-          { icon: '🎓', title: 'NEET UG and NEET PG, side by side',
-            body: 'Pick an exam at the top and the whole workspace follows — courses, rounds and years all change with it.' },
-          { icon: '🎯', title: 'Enter your rank',
+          { icon: '🎓', target: ['#ws-ug', '#ws-pg', '#ws-ini'], title: 'NEET UG and NEET PG, side by side',
+            body: 'Pick an exam here and the whole workspace follows — courses, rounds and years all change with it.' },
+          { icon: '🎯', target: ['#rankInput'], title: 'Enter your rank',
             body: 'Type your rank and every result that is within reach gets highlighted, so you can see where you stand at a glance.' },
-          { icon: '🔍', title: 'Or search a college',
-            body: 'Tap “Search a college” to see every round a college has appeared in, across all years, in one list.' },
-          { icon: '📊', title: 'Rank lookup and Compare',
+          { icon: '🔍', target: ['#collegeSearch'], title: 'Or search a college',
+            body: 'Start typing a college name here to see every round it has appeared in, across all years, in one list.' },
+          { icon: '📊', target: ['#tab-desktop-compare', '#tab-mobile-compare'], title: 'Rank lookup and Compare',
             body: 'Rank lookup answers “what did rank 5,000 get?”. Compare puts the same college side by side across years and shows what got easier or tougher.' },
-          { icon: '🔓', title: 'Every list opens with a free preview',
+          { icon: '🔓', target: ['#resultsCount'], title: 'Every list opens with a free preview',
             body: 'Search and filters are free, and every list shows a preview of its first rows. ₹19 once unlocks the full lists for a year — no subscription, no auto-renew.' }
         ];
         let tourAt = 0;
+
+        // The first selector in the list that is actually on screen. Some targets are
+        // desktop-only or mobile-only, and pointing at a hidden element would leave
+        // the spotlight with nothing to light.
+        function tourTarget(t) {
+            for (const sel of (t.target || [])) {
+                const el = document.querySelector(sel);
+                if (!el) continue;
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') return el;
+            }
+            return null;
+        }
 
         function paintTour() {
             const t = TOUR[tourAt];
@@ -2616,7 +2791,71 @@ function normalizeCourseName(raw) {
             document.getElementById('tourNext').textContent = tourAt === TOUR.length - 1 ? 'Got it' : 'Next';
             document.getElementById('tourDots').innerHTML = TOUR.map((_, i) =>
                 `<span class="w-1.5 h-1.5 rounded-full ${i === tourAt ? 'bg-indigo-600' : 'bg-slate-300'}"></span>`).join('');
+
+            // Bring the thing being described into view before measuring it, then
+            // place once the scroll has settled - otherwise the spotlight lands
+            // where the element used to be.
+            const el = tourTarget(TOUR[tourAt]);
+            if (el) {
+                const r = el.getBoundingClientRect();
+                if (r.top < 8 || r.bottom > window.innerHeight - 8) {
+                    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+            }
+            placeTour();
+            requestAnimationFrame(placeTour);
         }
+
+        function placeTour() {
+            const spot = document.getElementById('tourSpot');
+            const card = document.getElementById('tourCard');
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const pad = 8;
+
+            const el = tourTarget(TOUR[tourAt]);
+            let box = null;
+            if (el) {
+                const r = el.getBoundingClientRect();
+                box = {
+                    left: Math.max(pad, r.left - pad),
+                    top: Math.max(pad, r.top - pad),
+                    width: Math.min(vw - 2 * pad, r.width + pad * 2),
+                    height: Math.min(vh - 2 * pad, r.height + pad * 2)
+                };
+            }
+
+            if (box) {
+                Object.assign(spot.style, {
+                    left: box.left + 'px', top: box.top + 'px',
+                    width: box.width + 'px', height: box.height + 'px',
+                    boxShadow: '0 0 0 9999px rgba(15,23,42,.78)'
+                });
+                spot.classList.add('ring-4', 'ring-indigo-400');
+            } else {
+                // nothing to point at: dim the lot and centre the card
+                Object.assign(spot.style, { left: '0px', top: '0px', width: '100%', height: '100%', boxShadow: 'none' });
+                spot.classList.remove('ring-4', 'ring-indigo-400');
+            }
+
+            const cw = Math.min(448, vw - 32);
+            card.style.width = cw + 'px';
+            const ch = card.offsetHeight || 260;
+            let left, top;
+            if (box) {
+                left = Math.min(Math.max(16, box.left + box.width / 2 - cw / 2), vw - cw - 16);
+                const below = box.top + box.height + 16;
+                top = (below + ch <= vh - 16) ? below : Math.max(16, box.top - ch - 16);
+            } else {
+                left = (vw - cw) / 2;
+                top = Math.max(16, (vh - ch) / 2);
+            }
+            card.style.left = left + 'px';
+            card.style.top = top + 'px';
+        }
+        window.addEventListener('resize', () => {
+            const o = document.getElementById('tourOverlay');
+            if (o && !o.classList.contains('hidden')) placeTour();
+        });
         window.tourNext = function () {
             if (tourAt >= TOUR.length - 1) { endTour(); return; }
             tourAt++; paintTour();
