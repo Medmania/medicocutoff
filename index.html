@@ -94,10 +94,10 @@
         </div>
 
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="flex flex-row justify-between items-center gap-3 sm:gap-5">
+            <div class="flex flex-row flex-wrap justify-between items-center gap-3 sm:gap-5">
                 
                 <!-- Brand Title & Original Logo -->
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 min-w-0">
                     
                     <!-- Original Shield & Analytics Logo -->
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-950/80 flex items-center justify-center shadow-lg shadow-teal-500/10 border border-teal-400/30 shrink-0">
@@ -171,7 +171,7 @@
                         <span class="sm:hidden">Login</span><span class="hidden sm:inline">Login / Sign Up</span>
                     </button>
                     
-                    <div id="user-info" class="hidden items-center justify-end gap-2 sm:gap-3">
+                    <div id="user-info" class="hidden items-center justify-end gap-1.5 sm:gap-3 flex-wrap min-w-0">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 truncate">
                             <span id="user-email" class="hidden sm:inline text-xs sm:text-sm font-semibold text-teal-200 truncate max-w-[180px] sm:max-w-[220px]"></span>
                             <span id="pro-badge" class="hidden items-center gap-1 shrink-0">
@@ -181,10 +181,11 @@
                         </div>
                         <button onclick="startTour()" title="Show the guide again" aria-label="Show the guide"
                                 class="bg-slate-700/60 hover:bg-slate-600/80 text-slate-100 border border-slate-500/60 text-xs font-bold w-7 h-7 rounded-lg transition">?</button>
-                        <button id="admin-btn" onclick="openAdmin()" class="hidden bg-slate-700/60 hover:bg-slate-600/80 text-slate-100 border border-slate-500/60 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                            Admin
+                        <button id="admin-btn" onclick="openAdmin()" aria-label="Admin" title="Admin"
+                                class="hidden items-center justify-center bg-slate-700/60 hover:bg-slate-600/80 text-slate-100 border border-slate-500/60 text-xs font-bold w-7 h-7 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-lg transition shrink-0">
+                            <span class="sm:hidden">⚙</span><span class="hidden sm:inline">Admin</span>
                         </button>
-                        <button id="logout-btn" onclick="handleLogout()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition" aria-label="Log out">
+                        <button id="logout-btn" onclick="handleLogout()" class="shrink-0 bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition" aria-label="Log out">
                             Logout
                         </button>
                     </div>
