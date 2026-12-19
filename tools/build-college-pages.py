@@ -83,6 +83,12 @@ def slugify(name, seen):
     seen.add(s)
     return s
 
+WEBSITES = {}
+_web_path = os.path.join(os.path.dirname(__file__), 'college-websites.json')
+if os.path.exists(_web_path):
+    with open(_web_path, encoding='utf-8') as _fh:
+        WEBSITES = json.load(_fh)
+
 def page_shell(title, description, canonical, body, jsonld=''):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -196,7 +202,17 @@ def main():
                 f"Opening and closing ranks by course, quota and category"
                 + (f", best closing rank {best:,}" if best else "") + ".")
 
+        # The official site, where one is known. Only from a source we can name:
+        # a guessed address is worse than no link.
+        # The page shows a title-cased name; the map is keyed by the canonical one,
+        # so look up on a normalised form of both.
+        _key = re.sub(r'[^a-z0-9]+', ' ', re.sub(r'\[[^\]]*\]', ' ', str(original).lower())).strip()
+        site = WEBSITES.get(_key)
+        site_html = (f'<p class="sub" style="margin:6px 0 0"><a href="{esc(site)}" rel="nofollow noopener" '
+                     f'target="_blank">Official website &rarr;</a></p>') if site else ''
+
         body = f"""<h1>{esc(name)} — Cutoffs</h1>
+{site_html}
 <p class="sub">NEET UG, NEET PG and INI-CET seat allotment results, {esc(years[0])} to {esc(years[-1])}. Opening and closing All India ranks by course, quota and category.</p>
 <div class="stats">
   <div class="stat"><b>{len(rows)}</b><span>Cutoff rows</span></div>

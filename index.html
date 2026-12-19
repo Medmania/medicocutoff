@@ -542,7 +542,7 @@
                 <!-- prerender-cards:start -->
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">VMMC &amp; Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug"><a href="./colleges/vmmc-safdarjung-hospital-new-delhi-vmmc-safdarjung-110029.html" class="underline decoration-slate-300 decoration-1 underline-offset-2">VMMC &amp; Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)</a></div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Dermatology, Venereology &amp; Leprosy)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -558,7 +558,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">ABVIMS &amp; Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug"><a href="./colleges/abvims-dr-rml-hospital-new-delhi-abvims-rml-110001.html" class="underline decoration-slate-300 decoration-1 underline-offset-2">ABVIMS &amp; Dr. RML Hospital, New Delhi [ABVIMS / RML] (110001)</a></div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (General Medicine)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -574,7 +574,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">BJ MEDICAL COLLEGE, AHMEDABAD [MCA-A]</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug"><a href="./colleges/bj-medical-college-ahmedabad-mca-a.html" class="underline decoration-slate-300 decoration-1 underline-offset-2">BJ MEDICAL COLLEGE, AHMEDABAD [MCA-A]</a></div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Dermatology, Venereology &amp; Leprosy)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -590,7 +590,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">VMMC &amp; Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug"><a href="./colleges/vmmc-safdarjung-hospital-new-delhi-vmmc-safdarjung-110029.html" class="underline decoration-slate-300 decoration-1 underline-offset-2">VMMC &amp; Safdarjung Hospital, New Delhi [VMMC / Safdarjung] (110029)</a></div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Radiodiagnosis)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -622,7 +622,7 @@
                     </div>
                     <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">NEET PG · 2026 · Round 1</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA-A]</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug"><a href="./colleges/jawaharlal-nehru-medical-college-aligarh-jnmca-a.html" class="underline decoration-slate-300 decoration-1 underline-offset-2">JAWAHARLAL NEHRU MEDICAL COLLEGE, ALIGARH [JNMCA-A]</a></div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">MD (Radiodiagnosis)</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">All India Quota (AIQ)</span>
@@ -2355,6 +2355,11 @@ function normalizeCourseName(raw) {
             try {
                 COLLEGE_PAGES = await (await fetch('./college_pages.json', { cache: 'force-cache' })).json();
             } catch (e) { COLLEGE_PAGES = {}; }
+            // The first render can happen before this map arrives, which left every
+            // college name as plain text. Draw again now the names can link.
+            if (allData && allData.length && typeof filterAndRender === 'function') {
+                try { filterAndRender(); } catch (e) {}
+            }
             allCleanColleges = dataIndex.institutes.slice();
             filteredCoursesList = sortCourses(dataIndex.courses);
 
@@ -2919,6 +2924,15 @@ function normalizeCourseName(raw) {
         function collegePageUrl(name) {
             const slug = COLLEGE_PAGES[name];
             return slug ? './colleges/' + slug : '';
+        }
+
+        // The college name is the way into that college's own page. Colleges with
+        // no page of their own stay plain text rather than becoming a link that
+        // goes nowhere.
+        function collegeNameHtml(name) {
+            const url = collegePageUrl(name);
+            if (!url) return esc(name);
+            return `<a href="${url}" class="underline decoration-slate-300 decoration-1 underline-offset-2 hover:decoration-indigo-500 hover:text-indigo-700">${esc(name)}</a>`;
         }
 
         window.selectCourse = function(name) {
@@ -3731,7 +3745,7 @@ function normalizeCourseName(raw) {
                     <tr class="${rowBg} transition-colors">
                         <td class="py-3 px-4 sm:px-6"><span class="font-bold">${esc(item.Exam || 'NEET PG')}</span><span class="block text-xs text-slate-500">${esc(item.Year)}</span></td>
                         <td class="py-3 px-4 sm:px-6 text-xs font-semibold">${esc(item.Round)}</td>
-                        <td class="py-3 px-4 sm:px-6 font-medium">${esc(item.Display_Institute)}${badge}</td>
+                        <td class="py-3 px-4 sm:px-6 font-medium">${collegeNameHtml(item.Display_Institute)}${badge}</td>
                         <td class="py-3 px-4 sm:px-6">${esc(item.Display_Course)}</td>
                         <td class="py-3 px-4 sm:px-6 space-y-1">
                             <div><span class="inline-block px-2 py-0.5 text-xs bg-slate-100 rounded">${esc(item.Display_Quota)}</span></div>
@@ -3790,7 +3804,7 @@ function normalizeCourseName(raw) {
                                     ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">Match</span>'
                                     : (collegePageUrl(item.Display_Institute) ? `<a href="${collegePageUrl(item.Display_Institute)}" class="shrink-0 text-[10px] font-bold text-indigo-700 hover:text-indigo-900 whitespace-nowrap">All rounds →</a>` : '')}
                             </div>
-                            <div class="font-bold text-slate-900 text-sm leading-snug">${esc(item.Display_Institute)}</div>
+                            <div class="font-bold text-slate-900 text-sm leading-snug">${collegeNameHtml(item.Display_Institute)}</div>
                             <div class="text-indigo-700 text-xs font-semibold mt-0.5">${esc(item.Display_Course)}</div>
                             <div class="flex flex-wrap gap-1.5 mt-1.5">
                                 <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(item.Display_Quota)}</span>

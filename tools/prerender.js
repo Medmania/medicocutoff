@@ -21,6 +21,20 @@ src = src.replace('let COLLEGE_MAP = {};', 'let COLLEGE_MAP = ' + JSON.stringify
          .replace('let COURSE_MAP = {};', 'let COURSE_MAP = ' + JSON.stringify(index.course_map) + ';');
 const N = new Function(src + '\nreturn { getCanonicalCollegeIdentity, normalizeCourseName, normalizeQuotaName, normalizeCategory };')();
 
+const PAGES = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'college_pages.json'), 'utf8')); }
+  catch { return {}; }
+})();
+// The college name is the way into that college's own page, in the static first
+// paint as well as after the app takes over.
+const nameLink = (inst) => {
+  const slug = PAGES[inst];
+  const text = esc(inst);
+  return slug
+    ? `<a href="./colleges/${slug}" class="underline decoration-slate-300 decoration-1 underline-offset-2">${text}</a>`
+    : text;
+};
+
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // --- which view to pre-render ----------------------------------------------
@@ -60,7 +74,7 @@ const trs = rows.slice(0, TOP_ROWS).map(r => `                        <tr class=
 
 const cards = rows.slice(0, TOP_CARDS).map(r => `                    <div class="p-4">
                         <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">${esc(r.exam)} · ${esc(r.year)} · ${esc(r.round)}</div>
-                        <div class="font-bold text-slate-900 text-sm leading-snug">${esc(r.inst)}</div>
+                        <div class="font-bold text-slate-900 text-sm leading-snug">${nameLink(r.inst)}</div>
                         <div class="text-indigo-700 text-xs font-semibold mt-0.5">${esc(r.course)}</div>
                         <div class="flex flex-wrap gap-1.5 mt-2">
                             <span class="inline-block px-2 py-0.5 text-[11px] bg-slate-100 rounded">${esc(r.quota)}</span>
