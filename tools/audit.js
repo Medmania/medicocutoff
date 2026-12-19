@@ -113,8 +113,11 @@ if (fs.existsSync(pageDir)) {
     if (!m) { mismatch++; continue; }
     // Pages title-case the name for readability, so compare without case.
     const decode = (t) => t.replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    const name = decode(m[1].replace(/ — Cutoffs$/, '')).toLowerCase();
-    const match = [...known.institutes].some(n => n.toLowerCase() === name);
+    // The h1 is the plain college name; the code and pincode now sit in a badge
+    // row beneath it, so compare against the index names with those stripped.
+    const bare = (v) => decode(v).replace(/\s*\[[^\]]*\]/g, '').replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
+    const name = bare(m[1]);
+    const match = [...known.institutes].some(n => bare(n) === name);
     if (!match) { mismatch++; if (mismatch <= 3) add('college page name mismatch', `${p}: ${m[1]}`); }
   }
   if (mismatch) add('college pages', `${mismatch} of ${pages.length} pages use a name the app does not know`);
